@@ -355,6 +355,11 @@ function buildPrompt(){
     line("");
   }
 
+  line(`# 수식 표기 (필수 · 오류가 잦으므로 반드시 지킬 것)`);
+  bullets(PROMPT.math);
+  if(S.appType==="react") bullets([PROMPT.mathReact]);
+  line("");
+
   line(`# 수학 내용의 정확성`);
   bullets(PROMPT.accuracy.map(fill));
   line("");

@@ -292,7 +292,6 @@ const STORAGE = [
 
 // ── 7단계: 포함할 기능 (req: 프롬프트에 들어갈 문장) ──────────
 const FEATURES = [
-  {v:"katex", label:"수식 표시(KaTeX)", req:"수식은 KaTeX(CDN)로 교과서처럼 렌더링할 것. 극한 기호는 아래에 접근 조건(예: x→a)을 반드시 함께 표기할 것"},
   {v:"graph", label:"그래프·좌표평면", req:"좌표평면과 함수 그래프를 canvas 또는 SVG로 그리고, 눈금과 축 이름을 표시할 것. 그래프가 여러 개면 색뿐 아니라 선 모양(실선·점선 등)으로도 구분할 것"},
   {v:"geometry", label:"도형 조작(드래그)", req:"도형의 꼭짓점이나 점을 마우스·손가락으로 끌어 움직일 수 있게 하고, 관련 길이·각도·넓이가 실시간으로 바뀌어 보이게 할 것"},
   {v:"random", label:"무작위 문제 생성", req:"문제의 수치를 무작위로 바꿔 반복 연습할 수 있게 하되, 답이 지나치게 복잡한 수가 되지 않도록 범위를 제한할 것"},
@@ -364,10 +363,27 @@ const PROMPT = {
     "내가 승인하면 그때 생략 없는 전체 코드를 작성할 것"
   ],
   deliverPlanRef: " (레퍼런스가 첨부되지 않았다면 설계안보다 레퍼런스 요청을 먼저 할 것)",
+  // 수식 표기 규칙 — 선택과 상관없이 모든 프롬프트에 항상 들어갑니다.
+  math: [
+    "수식은 KaTeX(cdn.jsdelivr.net 또는 cdnjs.cloudflare.com, 버전 고정)로 렌더링하고, katex.min.css를 반드시 함께 불러올 것",
+    "수식은 인라인 \\( … \\), 블록 \\[ … \\] 구분자로 통일하고 auto-render 확장을 사용할 것. 달러 기호($)는 금액 표기와 충돌하므로 구분자로 쓰지 말 것",
+    "JavaScript 문자열 안의 LaTeX는 백슬래시를 두 번(\\\\frac) 쓰거나 String.raw를 사용할 것. 백슬래시 하나만 쓰면 \\f, \\t, \\n 등이 제어 문자로 바뀌어 \\frac, \\times, \\neq 같은 명령이 깨진다",
+    "문제·피드백·힌트처럼 화면 내용을 새로 바꿀 때마다 그 영역에 renderMathInElement를 다시 실행해 수식이 날것의 LaTeX로 남지 않게 할 것",
+    "KaTeX 옵션은 throwOnError: false로 두어 수식 하나가 틀려도 앱 전체가 멈추지 않게 할 것",
+    "극한은 \\lim_{x \\to a}처럼 lim 아래에 어디로 가까워지는지를 반드시 표기하고, 화면에서 아래첨자로 보이도록 블록 수식 또는 \\displaystyle을 사용할 것",
+    "분수는 \\frac, 곱셈·나눗셈은 \\times, \\div, 음수 부호와 뺄셈도 수식 구분자 안에 넣어 올바른 빼기 기호로 보이게 하고, 지수·첨자가 두 글자 이상이면 중괄호로 묶을 것(예: x^{10}, a_{n+1})",
+    "SVG·canvas 그래프 안에는 KaTeX가 렌더링되지 않으므로, 그래프 위의 수식 라벨은 HTML 요소를 겹쳐 올리거나 일반 텍스트(x², √ 등 유니코드)로 표기할 것",
+    "버튼, 입력창의 placeholder, alert 창처럼 KaTeX가 적용되지 않는 곳에는 LaTeX 명령을 넣지 말고 유니코드 기호로 쓸 것",
+    "학생이 답을 입력하는 칸은 LaTeX를 몰라도 입력할 수 있게 하고(예: 분수는 1/2, 거듭제곱은 x^2), 입력 예시를 칸 옆에 보여 줄 것",
+    "완성 후 모든 화면의 수식이 빨간 오류 글자나 날것의 \\ 명령 없이 정상 표시되는지 직접 점검할 것"
+  ],
+  mathReact: "React로 만든다면 katex.renderToString 결과를 dangerouslySetInnerHTML로 넣는 작은 수식 컴포넌트를 만들어 같은 규칙을 적용할 것",
+
   check: [
     "위 요구사항이 하나도 빠짐없이 반영되었는가",
     "처음 화면부터 마지막 화면까지 오류 없이 이어지는가(버튼이 눌리지 않거나 멈추는 곳이 없는가)",
     "정답 판정이 정확한가",
+    "모든 수식이 깨지지 않고 교과서처럼 표시되는가(날것의 LaTeX, 빨간 오류 글자가 없는가)",
     "학생 기기 화면 크기에서 내용이 잘리거나 겹치지 않는가"
   ]
 };
@@ -382,7 +398,7 @@ const SAMPLE = {
   level: "mixed", devices: ["chromebook", "board"], grouping: "pair", duration: "10",
   stages: ["intro"], n5: "앱 활동 후 교과서로 극한의 정의와 기호를 정리할 예정.",
   ai: "claude", mode: "direct",
-  appType: "single", storage: "none", features: ["katex", "graph", "hint", "feedback", "mobile", "bigscreen"],
+  appType: "single", storage: "none", features: ["graph", "hint", "feedback", "mobile", "bigscreen"],
   style: "game", refMode: "attach", refWhat: ["color", "widget"],
   refNote: "첨부한 캡처 이미지의 밝은 파스텔 색감과 둥근 버튼 모양을 참고.",
   n7: "첫 화면에는 제목 ‘가까이, 더 가까이!’와 시작 버튼만. 상단에 단계 진행 막대."
