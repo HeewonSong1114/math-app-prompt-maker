@@ -414,7 +414,7 @@ function buildPrompt(){
 
   if(cm!=="none"){
     line(`# 캐릭터`);
-    if(cm==="theme") bullets([PROMPT.charTheme.replace("{NAME}", th.character)]);
+    if(cm==="theme") bullets([PROMPT.charTheme.replaceAll("{NAME}", th.character)]);
     if(th && (cm==="attach"||cm==="describe")) bullets([PROMPT.charOverride]);
     if(cm==="attach") bullets(PROMPT.charAttach);
     if(cm==="describe") bullets([PROMPT.charDescribe]);

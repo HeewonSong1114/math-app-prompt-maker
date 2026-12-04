@@ -76,7 +76,47 @@
 <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="푸딩이 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="44" ry="8" fill="#fff" stroke="#E8C9BC" stroke-width="3"/><path d="M30 48 C28 72 30 92 36 104 L84 104 C90 92 92 72 90 48 Z" fill="#FFE39A" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M30 48 C32 38 88 38 90 48 C90 56 84 52 80 58 C76 64 72 54 66 60 C60 66 56 54 50 60 C44 66 40 54 36 58 C32 62 30 56 30 48Z" fill="#B5651D" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M60 34 C60 26 64 20 70 18" stroke="#3E7D4E" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="58" cy="36" r="8" fill="#E8434F" stroke="#A62B35" stroke-width="2"/><circle cx="55.5" cy="33.5" r="2.2" fill="#fff" opacity=".8"/><ellipse cx="40" cy="78" rx="4" ry="9" fill="#fff" opacity=".55"/><ellipse cx="42.0" cy="84.7" rx="5.7" ry="3.4" fill="#F7A1B0" opacity=".75"/><ellipse cx="78.1" cy="84.7" rx="5.7" ry="3.4" fill="#F7A1B0" opacity=".75"/><path d="M43.9 79.4 Q48.6 73.2 53.4 79.4" fill="none" stroke="#5A3E36" stroke-width="2.8" stroke-linecap="round"/><circle cx="71.4" cy="78.0" r="4.0" fill="#5A3E36"/><circle cx="72.7" cy="76.7" r="1.2" fill="#fff"/><path d="M53.4 84.7 Q60.0 93.2 66.7 84.7" stroke="#5A3E36" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M102 34 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/></svg>
 ```
 
-## 10. CSS (그대로 복사해서 사용)
+## 10. 아이템 (푸딩이 전용)
+상점, 보상, 먹이 주기, 꾸미기에 쓰는 아이템이다. 모두 viewBox 0 0 120 120으로 그렸다.
+‘착용’ 아이템은 캐릭터 SVG와 같은 좌표계라서, 캐릭터 SVG 위에 같은 크기·같은 위치로 겹쳐 놓으면(또는 캐릭터 <svg> 안에 내용을 이어 붙이면) 바로 착용한 모습이 된다.
+더 필요한 아이템은 이 아이템들과 어울리는 분위기로 새로 그려 추가한다.
+
+### 셰프 모자 · 착용(머리)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="셰프 모자" xmlns="http://www.w3.org/2000/svg"><path d="M42 44 L40 30 Q30 30 30 20 Q30 8 44 10 Q48 0 60 2 Q72 0 76 10 Q90 8 90 20 Q90 30 80 30 L78 44Z" fill="#FFFFFF" stroke="#B7794E" stroke-width="2.5" stroke-linejoin="round"/><rect x="41" y="38" width="38" height="9" rx="3" fill="#F7B8C4" stroke="#B7794E" stroke-width="2.5"/></svg>
+```
+
+### 딸기 리본 · 착용(몸)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="딸기 리본" xmlns="http://www.w3.org/2000/svg"><g transform="translate(84 62) rotate(-10)"><path d="M0 0 L-13 -8 L-13 8Z M0 0 L13 -8 L13 8Z" fill="#F7B8C4" stroke="#B7794E" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="#E8434F"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g></svg>
+```
+
+### 마카롱 · 먹이
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="마카롱" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="26" y="40" width="68" height="22" rx="11" fill="#F7B8C4" stroke="#B7794E" stroke-width="3"/><rect x="30" y="60" width="60" height="10" rx="5" fill="#FFF4F0"/><path d="M30 62 h60" stroke="#B7794E" stroke-width="2" stroke-dasharray="3 4"/><rect x="26" y="70" width="68" height="22" rx="11" fill="#F7B8C4" stroke="#B7794E" stroke-width="3"/><ellipse cx="42" cy="47" rx="8" ry="3" fill="#fff" opacity=".6"/></svg>
+```
+
+### 딸기 컵케이크 · 먹이
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="딸기 컵케이크" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><path d="M34 64 H86 L78 104 H42Z" fill="#A8DCC9" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M46 66 L50 102 M60 66 V102 M74 66 L70 102" stroke="#7CC6B0" stroke-width="2.5"/><path d="M30 66 Q28 50 42 48 Q42 34 60 34 Q78 34 78 48 Q92 50 90 66Z" fill="#FFF4F0" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M60 34 C50 34 50 20 60 18 C70 20 70 34 60 34Z" fill="#E8434F" stroke="#A62B35" stroke-width="2"/><path d="M56 18 l4 -6 4 6" fill="#5FB89A"/></svg>
+```
+
+### 찻잔 · 소품
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="찻잔" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="60" cy="100" rx="40" ry="7" fill="#FFFFFF" stroke="#B7794E" stroke-width="2.5"/><path d="M30 54 H86 Q86 96 58 96 Q30 96 30 54Z" fill="#FFFFFF" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M86 62 Q102 62 100 74 Q98 86 82 84" fill="none" stroke="#B7794E" stroke-width="3"/><ellipse cx="58" cy="56" rx="26" ry="5" fill="#D98E5B"/><path d="M48 44 q-4 -8 2 -14 M62 42 q-4 -8 2 -14" stroke="#E8C9BC" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 76 c-4 -4 -10 0 -5 5 l5 5 5 -5 c5 -5 -1 -9 -5 -5z" fill="#F7B8C4"/></svg>
+```
+
+### 케이크 진열대 · 소품
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="케이크 진열대" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="57" y="76" width="6" height="26" fill="#E8C9BC" stroke="#B7794E" stroke-width="2"/><ellipse cx="60" cy="104" rx="22" ry="5" fill="#fff" stroke="#B7794E" stroke-width="2.5"/><ellipse cx="60" cy="76" rx="40" ry="7" fill="#fff" stroke="#B7794E" stroke-width="2.5"/><path d="M36 74 V48 Q60 40 84 48 V74Z" fill="#FFE39A" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M36 50 Q42 58 48 50 Q54 58 60 50 Q66 58 72 50 Q78 58 84 50 V46 Q60 38 36 46Z" fill="#F7B8C4"/><circle cx="48" cy="40" r="5" fill="#E8434F"/><circle cx="60" cy="38" r="5" fill="#E8434F"/><circle cx="72" cy="40" r="5" fill="#E8434F"/></svg>
+```
+
+### 착용 예시 (캐릭터 + 착용 아이템 겹치기)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="푸딩이 착용 예시" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="44" ry="8" fill="#fff" stroke="#E8C9BC" stroke-width="3"/><path d="M30 48 C28 72 30 92 36 104 L84 104 C90 92 92 72 90 48 Z" fill="#FFE39A" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M30 48 C32 38 88 38 90 48 C90 56 84 52 80 58 C76 64 72 54 66 60 C60 66 56 54 50 60 C44 66 40 54 36 58 C32 62 30 56 30 48Z" fill="#B5651D" stroke="#B7794E" stroke-width="3" stroke-linejoin="round"/><path d="M60 34 C60 26 64 20 70 18" stroke="#3E7D4E" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="58" cy="36" r="8" fill="#E8434F" stroke="#A62B35" stroke-width="2"/><circle cx="55.5" cy="33.5" r="2.2" fill="#fff" opacity=".8"/><ellipse cx="40" cy="78" rx="4" ry="9" fill="#fff" opacity=".55"/><ellipse cx="42.0" cy="84.7" rx="5.7" ry="3.4" fill="#F7A1B0" opacity=".75"/><ellipse cx="78.1" cy="84.7" rx="5.7" ry="3.4" fill="#F7A1B0" opacity=".75"/><path d="M43.9 79.4 Q48.6 73.2 53.4 79.4" fill="none" stroke="#5A3E36" stroke-width="2.8" stroke-linecap="round"/><path d="M66.7 79.4 Q71.4 73.2 76.2 79.4" fill="none" stroke="#5A3E36" stroke-width="2.8" stroke-linecap="round"/><path d="M53.4 84.7 Q60.0 96.0 66.7 84.7 Z" fill="#5A3E36"/><ellipse cx="60.0" cy="89.9" rx="3.4" ry="2.1" fill="#E8616F"/><path d="M102 17 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#F7B8C4"/><path d="M22 30 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#F7B8C4"/><path d="M42 44 L40 30 Q30 30 30 20 Q30 8 44 10 Q48 0 60 2 Q72 0 76 10 Q90 8 90 20 Q90 30 80 30 L78 44Z" fill="#FFFFFF" stroke="#B7794E" stroke-width="2.5" stroke-linejoin="round"/><rect x="41" y="38" width="38" height="9" rx="3" fill="#F7B8C4" stroke="#B7794E" stroke-width="2.5"/><g transform="translate(84 62) rotate(-10)"><path d="M0 0 L-13 -8 L-13 8Z M0 0 L13 -8 L13 8Z" fill="#F7B8C4" stroke="#B7794E" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="#E8434F"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g></svg>
+```
+
+## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
   --bg:#FFF4F0; --card:#FFFFFF; --primary:#D98E5B; --primary-ink:#FFFFFF; --primary-dark:#B8703F;
@@ -111,7 +151,7 @@
 .t-title{font-weight:700}.t-card{border-top:10px solid #F7B8C4}.t-btn{border-radius:999px}
 ```
 
-## 11. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
+## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
 ```html
 <svg class="decor d1" viewBox="0 0 120 50"><path d="M0 0 H120 V20 Q110 34 100 20 Q90 34 80 20 Q70 34 60 20 Q50 34 40 20 Q30 34 20 20 Q10 34 0 20Z" fill="#F7B8C4"/></svg><svg class="decor d2" viewBox="0 0 120 50"><circle cx="30" cy="30" r="14" fill="#FFE39A" stroke="#B7794E" stroke-width="2.5"/><circle cx="30" cy="30" r="5" fill="#FFF4F0"/><path d="M70 40 h30 l-4 -22 h-22z" fill="#A8DCC9" stroke="#5FB89A" stroke-width="2"/><circle cx="85" cy="14" r="5" fill="#E8434F"/></svg>
 ```

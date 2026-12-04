@@ -9,7 +9,9 @@ THEMES 목록을 고치고 아래 명령을 실행하면 themes/ 폴더의
 
 썸네일(themes/thumbs/*.png)은 tools/make_thumbs.py 로 만듭니다.
 """
-import html, json, os, textwrap
+import html, json, os, sys, textwrap
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from theme_items import ITEMS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "themes")
@@ -371,6 +373,13 @@ h2{font-family:var(--fh);font-size:24px;margin:38px 0 12px}
 .chars figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
 .chars svg{width:100%;max-width:130px;height:auto}
 .chars figcaption{font-family:var(--fh)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.items figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:10px;text-align:center}
+.items svg{width:100%;max-width:110px;height:auto}
+.items figcaption b{display:block;font-family:var(--fh);font-weight:400}
+.items figcaption span{font-size:12.5px;opacity:.7}
+.items .worn{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;border-style:dashed}
+.items .worn svg{max-width:170px;margin:0 auto}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .sw{background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
 .sw i{display:block;height:54px}
@@ -394,6 +403,19 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 }
 """.strip()
 
+def item_svgs(t):
+    return [(n, k, svg_wrap(inner, n)) for n, k, inner in ITEMS[t["id"]]]
+
+def item_card_svg(t, n, k, inner):
+    # 착용 아이템은 흐린 캐릭터 위에 올려 위치를 보여 줌 (화면 표시용)
+    if k.startswith("착용"):
+        return svg_wrap(f'<g opacity=".22">{t["char"]["fn"]("basic")}</g>' + inner, n)
+    return svg_wrap(inner, n)
+
+def worn_svg(t):
+    wear = "".join(inner for n, k, inner in ITEMS[t["id"]] if k.startswith("착용"))
+    return svg_wrap(t["char"]["fn"]("happy") + wear, f'{t["char"]["name"]} 착용 예시')
+
 def spec_md(t, sv):
     p = t["palette"]; f = t["fonts"]
     lines = [f"# 디자인 레퍼런스: {t['name']}", "",
@@ -416,8 +438,15 @@ def spec_md(t, sv):
       "아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).", ""]
     for k, lab in EXPRS:
         lines += [f"### {lab} ({k})", "```svg", sv[k], "```", ""]
-    lines += ["## 10. CSS (그대로 복사해서 사용)", "```css", tokens_css(t), "", COMPONENT_CSS, t["extra_css"], "```", "",
-      "## 11. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)", "```html", t["decor"], "```", ""]
+    lines += [f"## 10. 아이템 ({t['char']['name']} 전용)",
+      "상점, 보상, 먹이 주기, 꾸미기에 쓰는 아이템이다. 모두 viewBox 0 0 120 120으로 그렸다.",
+      "‘착용’ 아이템은 캐릭터 SVG와 같은 좌표계라서, 캐릭터 SVG 위에 같은 크기·같은 위치로 겹쳐 놓으면(또는 캐릭터 <svg> 안에 내용을 이어 붙이면) 바로 착용한 모습이 된다.",
+      "더 필요한 아이템은 이 아이템들과 어울리는 분위기로 새로 그려 추가한다.", ""]
+    for n, k, code in item_svgs(t):
+        lines += [f"### {n} · {k}", "```svg", code, "```", ""]
+    lines += ["### 착용 예시 (캐릭터 + 착용 아이템 겹치기)", "```svg", worn_svg(t), "```", ""]
+    lines += ["## 11. CSS (그대로 복사해서 사용)", "```css", tokens_css(t), "", COMPONENT_CSS, t["extra_css"], "```", "",
+      "## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)", "```html", t["decor"], "```", ""]
     return "\n".join(lines)
 
 def page(t):
@@ -468,6 +497,13 @@ def page(t):
   <p>{html.escape(t['char']['desc'])}</p>
   <div class="chars">{chars}</div>
 
+  <h2>아이템 · 상점과 꾸미기용</h2>
+  <p>착용 아이템은 캐릭터와 같은 좌표로 그려져 있어 겹쳐 놓기만 하면 바로 입혀집니다.</p>
+  <div class="items">
+    <figure class="worn">{worn_svg(t)}<figcaption>착용 예시</figcaption></figure>
+    {"".join(f'<figure>{item_card_svg(t, n, k, inner)}<figcaption><b>{html.escape(n)}</b><span>{html.escape(k)}</span></figcaption></figure>' for n, k, inner in ITEMS[t["id"]])}
+  </div>
+
   <h2>색상 팔레트</h2>
   <div class="pal">{pal}</div>
 
@@ -502,6 +538,8 @@ def page(t):
   <pre>{code}</pre>
   <h2>코드 · 캐릭터 SVG</h2>
   <pre>{svgcode}</pre>
+  <h2>코드 · 아이템 SVG</h2>
+  <pre>{html.escape(chr(10).join(f"<!-- {n} ({k}) -->" + chr(10) + c + chr(10) for n, k, c in item_svgs(t)))}</pre>
 </div>
 </body>
 </html>
@@ -562,6 +600,7 @@ def main():
                                   f"글꼴: 제목 {t['fonts']['head']}, 본문 {t['fonts']['body']} ({t['fonts']['css']})",
                                   f"모양: 모서리 {t['radius']}, 테두리 {t['bw']}, 카드 그림자 {t['shadow']}",
                                   f"캐릭터 {t['char']['name']}: {t['char']['desc']}",
+                                  f"{t['char']['name']} 전용 아이템(사양 문서에 SVG 코드 있음): " + ", ".join(f"{n}({k})" for n, k, _ in ITEMS[t['id']]),
                                   "세계관 표현: " + ", ".join(f"{a}→{b}" for a, b in t["vocab"])]))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(gallery())
     open(os.path.join(OUT, "themes.json"), "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1))

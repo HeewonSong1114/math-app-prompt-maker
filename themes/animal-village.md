@@ -76,7 +76,47 @@
 <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M53.0 79.0 Q60.0 88.0 67.0 79.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/></svg>
 ```
 
-## 10. CSS (그대로 복사해서 사용)
+## 10. 아이템 (몽글이 전용)
+상점, 보상, 먹이 주기, 꾸미기에 쓰는 아이템이다. 모두 viewBox 0 0 120 120으로 그렸다.
+‘착용’ 아이템은 캐릭터 SVG와 같은 좌표계라서, 캐릭터 SVG 위에 같은 크기·같은 위치로 겹쳐 놓으면(또는 캐릭터 <svg> 안에 내용을 이어 붙이면) 바로 착용한 모습이 된다.
+더 필요한 아이템은 이 아이템들과 어울리는 분위기로 새로 그려 추가한다.
+
+### 꽃 머리핀 · 착용(머리)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="꽃 머리핀" xmlns="http://www.w3.org/2000/svg"><circle cx="43.0" cy="40.0" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="49.7" cy="44.8" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="47.1" cy="52.7" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="38.9" cy="52.7" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="36.3" cy="44.8" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="43" cy="47" r="4.2" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><path d="M50 52 l6 -2" stroke="#7CC6B8" stroke-width="3" stroke-linecap="round"/></svg>
+```
+
+### 민트 스카프 · 착용(몸)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="민트 스카프" xmlns="http://www.w3.org/2000/svg"><path d="M28 88 Q60 100 92 88 L93 97 Q60 110 27 97Z" fill="#7CC6B8" stroke="#6B4F4F" stroke-width="2.5" stroke-linejoin="round"/><path d="M74 96 l-4 16 9 -3 3 -12z" fill="#7CC6B8" stroke="#6B4F4F" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 92 h6 M46 96 h6 M58 98 h6 M70 96 h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+```
+
+### 아기 당근 · 먹이
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="아기 당근" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><path d="M60 104 L42 46 Q60 36 78 46 Z" fill="#FF9F43" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round"/><path d="M50 60 h8 M54 74 h7 M57 88 h5" stroke="#E57E25" stroke-width="2.5" stroke-linecap="round"/><path d="M60 42 Q52 20 44 18 Q56 24 60 40 Q62 16 70 12 Q66 28 62 42 Q72 26 82 24 Q72 34 64 44Z" fill="#7CC6B8" stroke="#6B4F4F" stroke-width="2.5" stroke-linejoin="round"/></svg>
+```
+
+### 딸기우유 · 먹이
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="딸기우유" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><path d="M38 40 L60 24 L82 40 L82 104 L38 104Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round"/><path d="M38 40 L82 40" stroke="#6B4F4F" stroke-width="3"/><path d="M60 24 L60 40" stroke="#6B4F4F" stroke-width="2"/><rect x="44" y="54" width="32" height="30" rx="8" fill="#FF8FAB"/><path d="M60 64 c-5 -6 -12 0 -6 6 l6 6 6 -6 c6 -6 -1 -12 -6 -6z" fill="#fff"/><path d="M70 24 L76 6" stroke="#6B4F4F" stroke-width="3" stroke-linecap="round"/></svg>
+```
+
+### 버섯 집 · 소품
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="버섯 집" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="40" y="58" width="40" height="46" rx="8" fill="#FFF7EC" stroke="#6B4F4F" stroke-width="3"/><rect x="54" y="78" width="13" height="26" rx="6" fill="#F2D9C9" stroke="#6B4F4F" stroke-width="2.5"/><circle cx="49" cy="70" r="5" fill="#BDE6F0" stroke="#6B4F4F" stroke-width="2"/><path d="M18 62 Q22 22 60 18 Q98 22 102 62 Z" fill="#FF8FAB" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="40" r="6" fill="#fff"/><circle cx="72" cy="32" r="5" fill="#fff"/><circle cx="84" cy="50" r="4" fill="#fff"/></svg>
+```
+
+### 꽃 화분 · 소품
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="꽃 화분" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><path d="M36 72 H84 L78 104 H42Z" fill="#F2B38B" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round"/><rect x="32" y="66" width="56" height="10" rx="4" fill="#E89C70" stroke="#6B4F4F" stroke-width="3"/><path d="M60 66 V40 M48 66 Q46 52 40 46 M72 66 Q74 52 80 46" stroke="#5DBB8A" stroke-width="3" fill="none"/><circle cx="60.0" cy="27.0" r="5.2" fill="#FF8FAB" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="66.7" cy="31.8" r="5.2" fill="#FF8FAB" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="64.1" cy="39.7" r="5.2" fill="#FF8FAB" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="55.9" cy="39.7" r="5.2" fill="#FF8FAB" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="53.3" cy="31.8" r="5.2" fill="#FF8FAB" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="60" cy="34" r="4.2" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="38.0" cy="38.5" r="4.1" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="43.2" cy="42.3" r="4.1" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="41.2" cy="48.4" r="4.1" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="34.8" cy="48.4" r="4.1" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="32.8" cy="42.3" r="4.1" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="38" cy="44" r="3.3" fill="#fff" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="82.0" cy="38.5" r="4.1" fill="#B9E3D9" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="87.2" cy="42.3" r="4.1" fill="#B9E3D9" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="85.2" cy="48.4" r="4.1" fill="#B9E3D9" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="78.8" cy="48.4" r="4.1" fill="#B9E3D9" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="76.8" cy="42.3" r="4.1" fill="#B9E3D9" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="82" cy="44" r="3.3" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/></svg>
+```
+
+### 착용 예시 (캐릭터 + 착용 아이템 겹치기)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 착용 예시" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M68.0 73.5 Q73.0 67.0 78.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M53.0 79.0 Q60.0 91.0 67.0 79.0 Z" fill="#4A3B3B"/><ellipse cx="60.0" cy="84.5" rx="3.6" ry="2.2" fill="#E8616F"/><path d="M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#FFC94D"/><path d="M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#FFC94D"/><circle cx="43.0" cy="40.0" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="49.7" cy="44.8" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="47.1" cy="52.7" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="38.9" cy="52.7" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="36.3" cy="44.8" r="5.2" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="1.8"/><circle cx="43" cy="47" r="4.2" fill="#FFC94D" stroke="#6B4F4F" stroke-width="1.8"/><path d="M50 52 l6 -2" stroke="#7CC6B8" stroke-width="3" stroke-linecap="round"/><path d="M28 88 Q60 100 92 88 L93 97 Q60 110 27 97Z" fill="#7CC6B8" stroke="#6B4F4F" stroke-width="2.5" stroke-linejoin="round"/><path d="M74 96 l-4 16 9 -3 3 -12z" fill="#7CC6B8" stroke="#6B4F4F" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 92 h6 M46 96 h6 M58 98 h6 M70 96 h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+```
+
+## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
   --bg:#FFF7EC; --card:#FFFFFF; --primary:#FF8FAB; --primary-ink:#FFFFFF; --primary-dark:#E86F8E;
@@ -111,7 +151,7 @@
 .t-card{box-shadow:0 6px 0 #F1D9C8}
 ```
 
-## 11. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
+## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
 ```html
 <svg class="decor d1" viewBox="0 0 120 50"><path d="M20 40 C6 40 6 22 20 22 C22 10 42 8 48 20 C54 6 80 8 80 24 C96 22 98 40 84 40Z" fill="#fff" stroke="#F2D9C9" stroke-width="2"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M0 40 C20 22 40 22 60 32 C80 20 100 22 120 40Z" fill="#CDEBD9"/><path d="M30 30 l4 -12 4 12" fill="#7CC6B8"/><path d="M86 30 l4 -10 4 10" fill="#7CC6B8"/></svg>
 ```

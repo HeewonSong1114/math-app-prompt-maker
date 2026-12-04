@@ -76,7 +76,47 @@
 <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="코코 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="112" rx="26" ry="4.5" fill="#000" opacity=".08"/><line x1="60" y1="14" x2="60" y2="24" stroke="#8B7CF6" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="11" r="5" fill="#FFB86B"/><rect x="38" y="80" width="44" height="28" rx="14" fill="#FFFFFF" stroke="#8B7CF6" stroke-width="3"/><circle cx="60" cy="94" r="5" fill="#5EC8E5"/><circle cx="60" cy="58" r="36" fill="#FFFFFF" stroke="#8B7CF6" stroke-width="3.5"/><rect x="32" y="38" width="56" height="44" rx="22" fill="#EAF2FF" stroke="#8B7CF6" stroke-width="2.5"/><path d="M40 48 q6 -8 16 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="43.8" cy="64.3" rx="5.4" ry="3.2" fill="#FFA8C5" opacity=".75"/><ellipse cx="76.2" cy="64.3" rx="5.4" ry="3.2" fill="#FFA8C5" opacity=".75"/><path d="M45.6 59.4 Q50.1 53.5 54.6 59.4" fill="none" stroke="#2F2A4A" stroke-width="2.7" stroke-linecap="round"/><circle cx="69.9" cy="58.0" r="3.8" fill="#2F2A4A"/><circle cx="71.2" cy="56.7" r="1.2" fill="#fff"/><path d="M53.7 64.3 Q60.0 72.4 66.3 64.3" stroke="#2F2A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/></svg>
 ```
 
-## 10. CSS (그대로 복사해서 사용)
+## 10. 아이템 (코코 전용)
+상점, 보상, 먹이 주기, 꾸미기에 쓰는 아이템이다. 모두 viewBox 0 0 120 120으로 그렸다.
+‘착용’ 아이템은 캐릭터 SVG와 같은 좌표계라서, 캐릭터 SVG 위에 같은 크기·같은 위치로 겹쳐 놓으면(또는 캐릭터 <svg> 안에 내용을 이어 붙이면) 바로 착용한 모습이 된다.
+더 필요한 아이템은 이 아이템들과 어울리는 분위기로 새로 그려 추가한다.
+
+### 별 헤어밴드 · 착용(머리)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="별 헤어밴드" xmlns="http://www.w3.org/2000/svg"><path d="M27 50 Q32 20 60 20 Q88 20 93 50" fill="none" stroke="#FFB86B" stroke-width="5" stroke-linecap="round"/><polygon points="84.0,18.0 86.6,24.4 93.5,24.9 88.3,29.4 89.9,36.1 84.0,32.5 78.1,36.1 79.7,29.4 74.5,24.9 81.4,24.4" fill="#FFD166" stroke="#6F5FE0" stroke-width="2" stroke-linejoin="round"/><polygon points="34.0,28.0 35.6,31.7 39.7,32.1 36.7,34.9 37.5,38.9 34.0,36.8 30.5,38.9 31.3,34.9 28.3,32.1 32.4,31.7" fill="#FFF1C1" stroke="#6F5FE0" stroke-width="1.5" stroke-linejoin="round"/></svg>
+```
+
+### 은하수 목도리 · 착용(몸)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="은하수 목도리" xmlns="http://www.w3.org/2000/svg"><path d="M36 78 Q60 90 84 78 L85 86 Q60 99 35 86Z" fill="#5EC8E5" stroke="#6F5FE0" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 86 l-6 22 10 -2 4 -18z" fill="#5EC8E5" stroke="#6F5FE0" stroke-width="2.5" stroke-linejoin="round"/><polygon points="52.0,82.5 52.9,84.7 55.3,84.9 53.5,86.5 54.1,88.8 52.0,87.6 49.9,88.8 50.5,86.5 48.7,84.9 51.1,84.7" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="68.0,82.0 68.8,83.9 70.9,84.1 69.3,85.4 69.8,87.4 68.0,86.4 66.2,87.4 66.7,85.4 65.1,84.1 67.2,83.9" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round"/></svg>
+```
+
+### 별 쿠키 · 먹이
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="별 쿠키" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><polygon points="60.0,22.0 72.9,44.2 98.0,49.6 80.9,68.8 83.5,94.4 60.0,84.0 36.5,94.4 39.1,68.8 22.0,49.6 47.1,44.2" fill="#F5C98B" stroke="#6F5FE0" stroke-width="3" stroke-linejoin="round"/><circle cx="54" cy="56" r="3" fill="#8B5E34"/><circle cx="68" cy="66" r="3" fill="#8B5E34"/><circle cx="58" cy="74" r="2.5" fill="#8B5E34"/><circle cx="70" cy="52" r="2" fill="#8B5E34"/></svg>
+```
+
+### 별사탕 병 · 먹이
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="별사탕 병" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="34" y="40" width="52" height="64" rx="14" fill="#EAF2FF" stroke="#6F5FE0" stroke-width="3"/><rect x="40" y="28" width="40" height="14" rx="5" fill="#B9AEF9" stroke="#6F5FE0" stroke-width="3"/><polygon points="48.0,75.0 50.0,79.2 54.7,79.8 51.2,83.1 52.1,87.7 48.0,85.4 43.9,87.7 44.8,83.1 41.3,79.8 46.0,79.2" fill="#FFB86B" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="66.0,83.0 68.0,87.2 72.7,87.8 69.2,91.1 70.1,95.7 66.0,93.4 61.9,95.7 62.8,91.1 59.3,87.8 64.0,87.2" fill="#F47C9C" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="70.0,61.0 72.0,65.2 76.7,65.8 73.2,69.1 74.1,73.7 70.0,71.4 65.9,73.7 66.8,69.1 63.3,65.8 68.0,65.2" fill="#5EC8E5" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="50.0,56.0 51.8,59.6 55.7,60.1 52.9,62.9 53.5,66.9 50.0,65.0 46.5,66.9 47.1,62.9 44.3,60.1 48.2,59.6" fill="#8B7CF6" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="62.0,70.0 63.8,73.6 67.7,74.1 64.9,76.9 65.5,80.9 62.0,79.0 58.5,80.9 59.1,76.9 56.3,74.1 60.2,73.6" fill="#FFD166" stroke="none" stroke-width="0" stroke-linejoin="round"/></svg>
+```
+
+### 꼬마 로켓 · 소품
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="꼬마 로켓" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><path d="M60 12 Q82 34 80 76 L40 76 Q38 34 60 12Z" fill="#FFFFFF" stroke="#6F5FE0" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="46" r="10" fill="#5EC8E5" stroke="#6F5FE0" stroke-width="3"/><path d="M40 60 L26 82 L42 78Z M80 60 L94 82 L78 78Z" fill="#8B7CF6" stroke="#6F5FE0" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 78 Q54 100 60 104 Q66 100 72 78Z" fill="#FFB86B"/><path d="M54 78 Q58 92 60 96 Q62 92 66 78Z" fill="#FFE29A"/></svg>
+```
+
+### 고리 행성 · 소품
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="고리 행성" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/><circle cx="60" cy="58" r="30" fill="#FFD3A8" stroke="#6F5FE0" stroke-width="3"/><path d="M44 46 q10 -8 24 -4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="62" rx="50" ry="12" fill="none" stroke="#B9AEF9" stroke-width="6" transform="rotate(-14 60 62)"/></svg>
+```
+
+### 착용 예시 (캐릭터 + 착용 아이템 겹치기)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="코코 착용 예시" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="112" rx="26" ry="4.5" fill="#000" opacity=".08"/><line x1="60" y1="14" x2="60" y2="24" stroke="#8B7CF6" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="11" r="5" fill="#FFB86B"/><rect x="38" y="80" width="44" height="28" rx="14" fill="#FFFFFF" stroke="#8B7CF6" stroke-width="3"/><circle cx="60" cy="94" r="5" fill="#5EC8E5"/><circle cx="60" cy="58" r="36" fill="#FFFFFF" stroke="#8B7CF6" stroke-width="3.5"/><rect x="32" y="38" width="56" height="44" rx="22" fill="#EAF2FF" stroke="#8B7CF6" stroke-width="2.5"/><path d="M40 48 q6 -8 16 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="43.8" cy="64.3" rx="5.4" ry="3.2" fill="#FFA8C5" opacity=".75"/><ellipse cx="76.2" cy="64.3" rx="5.4" ry="3.2" fill="#FFA8C5" opacity=".75"/><path d="M45.6 59.4 Q50.1 53.5 54.6 59.4" fill="none" stroke="#2F2A4A" stroke-width="2.7" stroke-linecap="round"/><path d="M65.4 59.4 Q69.9 53.5 74.4 59.4" fill="none" stroke="#2F2A4A" stroke-width="2.7" stroke-linecap="round"/><path d="M53.7 64.3 Q60.0 75.1 66.3 64.3 Z" fill="#2F2A4A"/><ellipse cx="60.0" cy="69.2" rx="3.2" ry="2.0" fill="#E8616F"/><path d="M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#FFB86B"/><path d="M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#FFB86B"/><path d="M27 50 Q32 20 60 20 Q88 20 93 50" fill="none" stroke="#FFB86B" stroke-width="5" stroke-linecap="round"/><polygon points="84.0,18.0 86.6,24.4 93.5,24.9 88.3,29.4 89.9,36.1 84.0,32.5 78.1,36.1 79.7,29.4 74.5,24.9 81.4,24.4" fill="#FFD166" stroke="#6F5FE0" stroke-width="2" stroke-linejoin="round"/><polygon points="34.0,28.0 35.6,31.7 39.7,32.1 36.7,34.9 37.5,38.9 34.0,36.8 30.5,38.9 31.3,34.9 28.3,32.1 32.4,31.7" fill="#FFF1C1" stroke="#6F5FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M36 78 Q60 90 84 78 L85 86 Q60 99 35 86Z" fill="#5EC8E5" stroke="#6F5FE0" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 86 l-6 22 10 -2 4 -18z" fill="#5EC8E5" stroke="#6F5FE0" stroke-width="2.5" stroke-linejoin="round"/><polygon points="52.0,82.5 52.9,84.7 55.3,84.9 53.5,86.5 54.1,88.8 52.0,87.6 49.9,88.8 50.5,86.5 48.7,84.9 51.1,84.7" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="68.0,82.0 68.8,83.9 70.9,84.1 69.3,85.4 69.8,87.4 68.0,86.4 66.2,87.4 66.7,85.4 65.1,84.1 67.2,83.9" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round"/></svg>
+```
+
+## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
   --bg:#F3F0FF; --card:#FFFFFF; --primary:#8B7CF6; --primary-ink:#FFFFFF; --primary-dark:#6F5FE0;
@@ -111,7 +151,7 @@
 .t-title{letter-spacing:.02em}.t-progress span{background:linear-gradient(90deg,#8B7CF6,#5EC8E5)}
 ```
 
-## 11. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
+## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
 ```html
 <svg class="decor d1" viewBox="0 0 120 80"><circle cx="60" cy="40" r="24" fill="#FFD3A8"/><ellipse cx="60" cy="42" rx="44" ry="10" fill="none" stroke="#B9AEF9" stroke-width="5" transform="rotate(-12 60 42)"/><circle cx="52" cy="32" r="4" fill="#fff" opacity=".7"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M20 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFB86B"/><path d="M70 6 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#8B7CF6"/><path d="M104 22 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#5EC8E5"/></svg>
 ```
