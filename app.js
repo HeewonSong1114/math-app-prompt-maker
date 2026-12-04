@@ -12,7 +12,7 @@ const blank = () => ({
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
   appType:"single", storage:"none", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
-  theme:"none", charMode:"none", charNote:"", n8:"",
+  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw",
   prompt:"", edited:false, maxStep:0
 });
 let S = blank();
@@ -146,6 +146,7 @@ function renderStep(){
       <p class="hint"><a href="themes/" target="_blank" rel="noopener">${esc(L.gallery)}</a></p>
       <div class="notice info" style="margin-top:8px">${L.themeTip}</div>`, L.themeNote);
     if(!themeOf()) body += group(L.style, optButtons("style", STYLES, {chips:true}));
+    body += group(L.art, optButtons("art", ARTMODES), L.artNote);
 
     const modes = CHARMODES.filter(m => m.v!=="theme" || themeOf())
                            .map(m => m.v==="theme" ? {...m, desc: `${themeOf().character} · ${m.desc}`} : m);
@@ -248,7 +249,7 @@ function bindStep(){
       const k=b.dataset.key, v=b.dataset.v, multi=b.dataset.multi==="true";
       if(multi){ S[k] = S[k].includes(v) ? S[k].filter(x=>x!==v) : [...S[k], v]; }
       else {
-        const keep = ["mode","appType","storage","style","refMode","charMode"].includes(k);
+        const keep = ["mode","appType","storage","style","refMode","charMode","art"].includes(k);
         S[k] = (S[k]===v && !keep) ? "" : v;
         if(k==="school"){ S.grade=""; S.subject=""; S.units=[]; }
         if(k==="grade" && S.school!=="high"){ S.units=[]; }
@@ -405,6 +406,10 @@ function buildPrompt(){
   line(`# 디자인`);
   bullets([`${th ? "위 테마 레퍼런스의 디자인" : (style?style.req:"밝고 깔끔한 디자인")}${PROMPT.darkRule}`, ...PROMPT.design]);
   if(S.n8.trim()) line(`- 꾸미기 추가 요청: ${S.n8.trim()}`);
+  line("");
+
+  line(`# 그림·소품`);
+  if(S.art==="min") bullets([PROMPT.illustrateMin]); else bullets(PROMPT.illustrate);
   line("");
 
   if(cm!=="none"){
