@@ -204,6 +204,48 @@
 <footer id="siteFooter"></footer>
 <div class="toast" id="toast"></div>
 
+<!-- ✏️ 수식 코드 틀: 모든 프롬프트의 '수식 표기' 항목에 그대로 들어갑니다. (textarea 안의 글만 고치세요) -->
+<textarea id="mathTemplate" hidden>
+<!-- ① <head> 안에 그대로 넣기 (버전 고정) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+<script>
+// ② 수식이 들어간 문자열은 예외 없이 TEX`…` 로 쓴다.
+//    일반 따옴표 "…", '…' 나 일반 템플릿 `…` 안에서는 \( \quad \frac 의 백슬래시가 사라져
+//    "(d)", "quad", "frac" 같은 깨진 글자가 그대로 화면에 나온다.
+const TEX = String.raw;
+
+// 예시: 문제·정의·힌트·피드백 데이터도 모두 이렇게 쓴다
+const DEFINITION = TEX`공차가 \(d\)인 등차수열 \(\{a_n\}\)에서 \[a_{n+1} = a_n + d \quad (n = 1, 2, 3, \cdots)\]`;
+const QUESTIONS = [
+  { q: TEX`첫째항이 \(3\), 공차가 \(4\)인 등차수열의 제\(8\)항은?`, answer: "31" }
+];
+
+// ③ 화면 내용을 바꾼 직후마다 호출한다 (처음 표시, 다음 문제, 힌트, 피드백 등)
+function renderMath(el = document.body) {
+  if (!window.renderMathInElement) { setTimeout(() => renderMath(el), 100); return; }
+  renderMathInElement(el, {
+    delimiters: [
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    throwOnError: false
+  });
+}
+
+// ④ 점검용: 렌더링되지 않은 수식 흔적이 화면에 남아 있으면 콘솔에 경고
+function checkMath() {
+  const c = document.body.cloneNode(true);
+  c.querySelectorAll(".katex, script, style").forEach(n => n.remove());
+  const left = c.textContent.match(/\\[a-zA-Z]+|\b(quad|cdots|frac|Longleftrightarrow)\b|[a-z]_\{/g);
+  if (left) console.warn("렌더링되지 않은 수식:", left);
+  return !left;
+}
+</script>
+</textarea>
+
 <script src="themes/themes.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
