@@ -120,6 +120,8 @@ function renderStep(){
   }
   if(step===5){
     body += group(L.ai, optButtons("ai", AIS));
+    const aiSel = find(AIS, S.ai);
+    if(aiSel && aiSel.tip) body += `<div class="notice info" style="margin-top:10px">💡 ${esc(aiSel.tip)}</div>`;
     body += group(L.mode, optButtons("mode", MODES));
     body += note("n6", st.note);
   }
@@ -171,7 +173,7 @@ function renderStep(){
     const att = attachList();
     if(att) body += `<div class="notice warn">${TEXT.attachReminder.replace("{LIST}", esc(att))}</div>`;
     const steps = TEXT.nextSteps.map((t,i) => (i===2 && att) ? TEXT.nextStepsAttach : t)
-                                .map(t => `<li>${t.replace("{AI}", esc(aiHome())).replace("{LIST}", esc(att))}</li>`).join("");
+                                .map(t => `<li>${t.replace("{AI}", esc(aiHome())).replace("{LIST}", esc(att)).replace("{TIP}", (find(AIS,S.ai)||{}).tip ? `<br><span class="muted">💡 ${esc(find(AIS,S.ai).tip)}</span>` : "")}</li>`).join("");
     const picked = [gradeText(), unitList().join(", "), labelsOf(FORMS,S.forms).join("+"), (find(AIS,S.ai)||{}).label].filter(Boolean).join(" · ");
     body += `<div class="result-bar">
         <button class="btn green" id="copyBtn">${esc(TEXT.copy)}</button>
@@ -436,6 +438,10 @@ function buildPrompt(){
   line("");
 
   if(S.n6.trim()){ line(`# 추가 요청`); line(S.n6.trim()); line(""); }
+
+  line(`# 결과물 전달 형식 (파일로 줄 것)`);
+  bullets([...PROMPT.fileDelivery, ...((ai && ai.file) || [])]);
+  line("");
 
   line(`# 결과물 제출 방식`);
   const ref = !!att;
