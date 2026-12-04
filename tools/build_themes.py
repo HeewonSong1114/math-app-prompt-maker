@@ -11,7 +11,7 @@ THEMES 목록을 고치고 아래 명령을 실행하면 themes/ 폴더의
 """
 import html, json, os, sys, textwrap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme_items import ITEMS
+from theme_items import ITEMS, pix_runs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "themes")
@@ -145,10 +145,7 @@ def ch_pixel(expr):
     grid = [list(r) for r in PIX_BASE]
     for x, y, c in PIX_FACE[expr]:
         grid[y][x] = c
-    px = 7
-    rects = [f'<rect x="{4+x*px}" y="{4+y*px}" width="{px}" height="{px}" fill="{PIX_COL[c]}"/>'
-             for y, row in enumerate(grid) for x, c in enumerate(row) if c != "."]
-    return f'<g shape-rendering="crispEdges">{"".join(rects)}</g>'
+    return pix_runs(grid, PIX_COL, 7, 4, 4)
 
 # 6. 푸딩 (디저트 카페)
 def ch_pudding(expr):
@@ -416,7 +413,7 @@ def worn_svg(t):
     wear = "".join(inner for n, k, inner in ITEMS[t["id"]] if k.startswith("착용"))
     return svg_wrap(t["char"]["fn"]("happy") + wear, f'{t["char"]["name"]} 착용 예시')
 
-def spec_md(t, sv):
+def spec_md(t, sv, compact=False):
     p = t["palette"]; f = t["fonts"]
     lines = [f"# 디자인 레퍼런스: {t['name']}", "",
       "이 문서는 수학 수업 웹앱을 만들 때 쓰는 디자인 사양이다. 아래 색, 글꼴, 구성 요소 CSS, 캐릭터 SVG를 그대로 가져다 쓰고,",
@@ -444,7 +441,8 @@ def spec_md(t, sv):
       "더 필요한 아이템은 이 아이템들과 어울리는 분위기로 새로 그려 추가한다.", ""]
     for n, k, code in item_svgs(t):
         lines += [f"### {n} · {k}", "```svg", code, "```", ""]
-    lines += ["### 착용 예시 (캐릭터 + 착용 아이템 겹치기)", "```svg", worn_svg(t), "```", ""]
+    if not compact:
+        lines += ["### 착용 예시 (캐릭터 + 착용 아이템 겹치기)", "```svg", worn_svg(t), "```", ""]
     lines += ["## 11. CSS (그대로 복사해서 사용)", "```css", tokens_css(t), "", COMPONENT_CSS, t["extra_css"], "```", "",
       "## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)", "```html", t["decor"], "```", ""]
     return "\n".join(lines)
@@ -594,6 +592,7 @@ def main():
         open(os.path.join(OUT, f"{t['id']}.html"), "w", encoding="utf-8").write(page(t))
         open(os.path.join(OUT, f"{t['id']}.md"), "w", encoding="utf-8").write(spec_md(t, sv))
         meta.append(dict(v=t["id"], label=t["name"], desc=t["short"], character=t["char"]["name"],
+                         specText=spec_md(t, sv, compact=True),
                          page=f"{BASE_URL}{t['id']}.html", spec=f"{BASE_URL}{t['id']}.md",
                          summary=[f"콘셉트: {t['concept']}",
                                   "색: " + ", ".join(f"{r} {h}" for r, _, h in t["palette"]),

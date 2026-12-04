@@ -12,7 +12,7 @@ const blank = () => ({
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
   appType:"single", storage:"none", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
-  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw",
+  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"inline",
   prompt:"", edited:false, maxStep:0
 });
 let S = blank();
@@ -145,6 +145,7 @@ function renderStep(){
         + card("none", L.themeNone, L.themeNoneDesc, "", "")}</div>
       <p class="hint"><a href="themes/" target="_blank" rel="noopener">${esc(L.gallery)}</a></p>
       <div class="notice info" style="margin-top:8px">${L.themeTip}</div>`, L.themeNote);
+    if(themeOf()) body += group(L.specMode, optButtons("specMode", SPECMODES), L.specModeNote);
     if(!themeOf()) body += group(L.style, optButtons("style", STYLES, {chips:true}));
     body += group(L.art, optButtons("art", ARTMODES), L.artNote);
 
@@ -249,7 +250,7 @@ function bindStep(){
       const k=b.dataset.key, v=b.dataset.v, multi=b.dataset.multi==="true";
       if(multi){ S[k] = S[k].includes(v) ? S[k].filter(x=>x!==v) : [...S[k], v]; }
       else {
-        const keep = ["mode","appType","storage","style","refMode","charMode","art"].includes(k);
+        const keep = ["mode","appType","storage","style","refMode","charMode","art","specMode"].includes(k);
         S[k] = (S[k]===v && !keep) ? "" : v;
         if(k==="school"){ S.grade=""; S.subject=""; S.units=[]; }
         if(k==="grade" && S.school!=="high"){ S.units=[]; }
@@ -397,9 +398,13 @@ function buildPrompt(){
 
   if(th){
     line(`# 테마와 꾸미기 (가장 중요하게 반영): ${th.label}`);
-    bullets(PROMPT.theme.map(t => t.replace("{PAGE}", th.page).replace("{SPEC}", th.spec)));
-    line(`## 핵심 사양 (링크를 열 수 없을 때도 이 값은 반드시 지킬 것)`);
-    bullets(th.summary.filter(x => cm==="theme" || !x.startsWith("캐릭터")));
+    if(S.specMode==="link"){
+      bullets(PROMPT.theme.map(t => t.replace("{PAGE}", th.page).replace("{SPEC}", th.spec)));
+      line(`## 핵심 사양 (링크를 열 수 없을 때도 이 값은 반드시 지킬 것)`);
+      bullets(th.summary.filter(x => cm==="theme" || !x.startsWith("캐릭터")));
+    } else {
+      bullets(PROMPT.themeInline.map(t => t.replace("{PAGE}", th.page)));
+    }
     line("");
   }
 
@@ -461,6 +466,12 @@ function buildPrompt(){
   line("");
   line(`# 완성 전 스스로 점검할 것`);
   bullets(PROMPT.check);
+
+  if(th && S.specMode!=="link" && th.specText){
+    line(""); line("---"); line("");
+    line(`# ${PROMPT.appendixTitle} (${th.label})`);
+    line(th.specText.replace(/^# .*\n/, "").trim());
+  }
   return L.join("\n");
 }
 

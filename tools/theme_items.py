@@ -22,13 +22,29 @@ def star(cx, cy, R, r, fill, line="none", sw=0):
         pts.append(f"{cx + rad*math.cos(a):.1f},{cy + rad*math.sin(a):.1f}")
     return f'<polygon points="{" ".join(pts)}" fill="{fill}" stroke="{line}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
-def pix(rows, colors, px=7, ox=4, oy=4):
-    out = []
-    for y, row in enumerate(rows):
-        for x, c in enumerate(row):
-            if c != ".":
-                out.append(f'<rect x="{ox+x*px}" y="{oy+y*px}" width="{px}" height="{px}" fill="{colors[c]}"/>')
+def pix_runs(grid, colors, px, ox, oy):
+    """같은 색 픽셀을 가로로 이어 붙이고, 위아래로 같은 띠는 하나로 합쳐 코드 길이를 줄임"""
+    runs = []
+    for y, row in enumerate(grid):
+        x = 0
+        while x < len(row):
+            c = row[x]
+            if c == ".": x += 1; continue
+            n = 1
+            while x + n < len(row) and row[x + n] == c: n += 1
+            runs.append([x, y, n, 1, c]); x += n
+    merged = []
+    for r in runs:
+        for m in merged:
+            if m[0] == r[0] and m[2] == r[2] and m[4] == r[4] and m[1] + m[3] == r[1]:
+                m[3] += 1; break
+        else:
+            merged.append(r)
+    out = [f'<rect x="{ox+x*px}" y="{oy+y*px}" width="{w*px}" height="{h*px}" fill="{colors[c]}"/>' for x, y, w, h, c in merged]
     return f'<g shape-rendering="crispEdges">{"".join(out)}</g>'
+
+def pix(rows, colors, px=7, ox=4, oy=4):
+    return pix_runs([list(r) for r in rows], colors, px, ox, oy)
 
 SH = '<ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".08"/>'
 
