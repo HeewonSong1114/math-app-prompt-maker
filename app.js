@@ -12,7 +12,7 @@ const blank = () => ({
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
   appType:"single", storage:"none", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
-  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"inline",
+  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"link",
   prompt:"", edited:false, maxStep:0
 });
 let S = blank();
@@ -51,6 +51,7 @@ function attachList(){
   const a = [];
   if(S.refMode==="attach") a.push(TEXT.attachNames.ref);
   if(charMode()==="attach") a.push(TEXT.attachNames.char);
+  if(themeOf() && S.specMode==="file") a.push(TEXT.attachNames.spec);
   return a.join(", ");
 }
 function aiHome(){ return TEXT.aiHome[S.ai] || TEXT.aiHome.other; }
@@ -145,7 +146,10 @@ function renderStep(){
         + card("none", L.themeNone, L.themeNoneDesc, "", "")}</div>
       <p class="hint"><a href="themes/" target="_blank" rel="noopener">${esc(L.gallery)}</a></p>
       <div class="notice info" style="margin-top:8px">${L.themeTip}</div>`, L.themeNote);
-    if(themeOf()) body += group(L.specMode, optButtons("specMode", SPECMODES), L.specModeNote);
+    if(themeOf()){
+      body += group(L.specMode, optButtons("specMode", SPECMODES), L.specModeNote);
+      if(S.specMode==="file") body += `<div class="notice info" style="margin-top:10px"><button class="btn small specDl" type="button">${esc(L.specDownload)}</button> ${esc(L.specFileTip)}</div>`;
+    }
     if(!themeOf()) body += group(L.style, optButtons("style", STYLES, {chips:true}));
     body += group(L.art, optButtons("art", ARTMODES), L.artNote);
 
@@ -180,6 +184,7 @@ function renderStep(){
     body += `<div class="result-bar">
         <button class="btn green" id="copyBtn">${esc(TEXT.copy)}</button>
         <button class="btn" id="dlBtn">${esc(TEXT.download)}</button>
+        ${themeOf() && S.specMode==="file" ? `<button class="btn specDl" type="button">${esc(STEPS[7].labels.specDownload)}</button>` : ""}
         <button class="btn" id="regenBtn">${esc(TEXT.regen)}</button>
         <span class="count" id="count"></span></div>
       <div class="result-grid">
@@ -272,6 +277,7 @@ function bindStep(){
   });
   $$("[data-goguide]").forEach(a=>a.onclick = e => { e.preventDefault(); openGuide(a.dataset.goguide); });
   $$("#stepCard [data-go]").forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
+  $$("#stepCard .specDl").forEach(b=>b.onclick=()=>{ const th=themeOf(); if(th) saveFile(th.specText, `${th.label} 디자인 사양.txt`); });
   const prev=$("#prevBtn"), next=$("#nextBtn"), reset=$("#resetBtn");
   if(prev) prev.onclick=()=>goStep(step-1);
   if(next) next.onclick=()=>goStep(step+1);
@@ -398,7 +404,9 @@ function buildPrompt(){
 
   if(th){
     line(`# 테마와 꾸미기 (가장 중요하게 반영): ${th.label}`);
-    if(S.specMode==="link"){
+    if(S.specMode==="file"){
+      bullets(PROMPT.themeFile.map(t => t.replace("{PAGE}", th.page)));
+    } else if(S.specMode==="link"){
       bullets(PROMPT.theme.map(t => t.replace("{PAGE}", th.page).replace("{SPEC}", th.spec)));
       line(`## 핵심 사양 (링크를 열 수 없을 때도 이 값은 반드시 지킬 것)`);
       bullets(th.summary.filter(x => cm==="theme" || !x.startsWith("캐릭터")));
@@ -467,7 +475,7 @@ function buildPrompt(){
   line(`# 완성 전 스스로 점검할 것`);
   bullets(PROMPT.check);
 
-  if(th && S.specMode!=="link" && th.specText){
+  if(th && S.specMode==="inline" && th.specText){
     line(""); line("---"); line("");
     line(`# ${PROMPT.appendixTitle} (${th.label})`);
     line(th.specText.replace(/^# .*\n/, "").trim());
@@ -491,6 +499,11 @@ function copyText(text){
   };
   if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(()=>toast(TEXT.copied), fallback);
   else fallback();
+}
+function saveFile(text, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"})); a.download = name.replace(/[\\/:*?"<>|]/g, " ");
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 function download(text){
   const name = (TEXT.fileName + " " + [gradeText(), unitList()[0]].filter(Boolean).join(" ")).replace(/[\\/:*?"<>|·]/g," ").replace(/\s+/g," ").trim() + ".txt";
