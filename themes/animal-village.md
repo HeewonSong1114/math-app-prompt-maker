@@ -1,0 +1,117 @@
+# 디자인 레퍼런스: 포근 동물 마을
+
+이 문서는 수학 수업 웹앱을 만들 때 쓰는 디자인 사양이다. 아래 색, 글꼴, 구성 요소 CSS, 캐릭터 SVG를 그대로 가져다 쓰고,
+문제 내용과 기능은 사용자의 프롬프트를 따른다.
+
+- 미리보기 페이지: https://heewonsong1114.github.io/math-app-prompt-maker/themes/animal-village.html
+
+## 1. 콘셉트
+작은 동물 마을을 여행하며 문제를 풀면 마을이 하나씩 밝아지는 세계. 모든 것이 말랑하고 둥글며, 따뜻한 크림색 바탕에 딸기우유·민트·꿀색이 포인트가 된다.
+
+## 2. 색상 팔레트 (역할 · 이름 · 코드)
+- 배경: 크림 `#FFF7EC`
+- 카드: 화이트 `#FFFFFF`
+- 주색: 딸기우유 `#FF8FAB`
+- 보조: 민트 `#7CC6B8`
+- 강조: 꿀 `#FFC94D`
+- 글자: 코코아 `#4A3B3B`
+- 선: 살구 테두리 `#F2D9C9`
+- 정답: 새싹 `#5DBB8A`
+- 오답: 산호 `#F28B82`
+
+## 3. 글꼴
+- 제목: Jua / 본문: Gowun Dodum
+- 불러오기: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">`
+
+## 4. 모양 규칙
+- 모서리 둥글기 22px, 테두리 2px, 카드 그림자 `0 6px 0 #F1D9C8`, 버튼 그림자 `0 5px 0 #E06A8A`
+- 배경: `background-color:#FFF7EC;background-image:radial-gradient(#F6E3D3 1.6px, transparent 1.7px);background-size:22px 22px;`
+
+## 5. 꼭 지킬 것
+- 모서리는 20px 이상으로 둥글게
+- 카드 아래에 살구색 ‘두께감’ 그림자(0 6px 0)
+- 배경에 작은 점무늬와 구름·풀잎 장식
+
+## 6. 피할 것
+- 어두운 배경, 회색 기본 버튼
+- 날카로운 모서리, 얇은 1px 선만 쓰기
+- 캐릭터를 이모지로 대신하기
+
+## 7. 세계관 표현 (일반 표현 → 이 테마에서)
+- 점수 → 별
+- 단계·레벨 → 마을
+- 시작하기 → 여행 떠나기
+- 다음 문제 → 다음 집으로
+- 정답 → 딩동! 맞았어요
+- 오답 → 다시 해 볼까?
+- 결과 화면 → 오늘의 마을 일기
+
+## 8. 움직임
+- 캐릭터는 평소 3초 주기로 위아래 4px 둥실(float)
+- 정답이면 캐릭터가 통통 2번 튀고(bounce) 별이 점수판으로 날아감
+- 오답이면 캐릭터가 고개를 좌우로 갸웃(tilt), 화면은 흔들지 않음
+- 버튼은 누르면 4px 아래로 쏙 들어감
+
+## 9. 캐릭터: 몽글이
+분홍빛 토끼 젤리. 긴 귀 두 개, 통통한 물방울 몸, 까만 점 눈, 분홍 볼터치. 진한 코코아색 3px 외곽선.
+아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).
+
+### 기본 (basic)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 기본" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><circle cx="47.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="48.4" cy="70.6" r="1.3" fill="#fff"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M55.0 80.0 Q60.0 85.0 65.0 80.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+```
+
+### 정답·기쁨 (happy)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 정답·기쁨" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M68.0 73.5 Q73.0 67.0 78.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M53.0 79.0 Q60.0 91.0 67.0 79.0 Z" fill="#4A3B3B"/><ellipse cx="60.0" cy="84.5" rx="3.6" ry="2.2" fill="#E8616F"/><path d="M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#FFC94D"/><path d="M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#FFC94D"/></svg>
+```
+
+### 오답·갸웃 (confused)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 오답·갸웃" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><circle cx="47.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="48.4" cy="70.6" r="1.3" fill="#fff"/><circle cx="73.0" cy="73.0" r="3.2" fill="#4A3B3B"/><circle cx="74.4" cy="71.6" r="1.3" fill="#fff"/><path d="M53.0 83.0 q3.0 -3.5 6.0 0 t6.0 0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="98" y="26" font-family="sans-serif" font-weight="700" font-size="24" fill="#4A3B3B" text-anchor="middle">?</text><path d="M92 38 q-4 7 0 9 q4 -2 0 -9z" fill="#9BD4F5"/></svg>
+```
+
+### 응원 (cheer)
+```svg
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M53.0 79.0 Q60.0 88.0 67.0 79.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/></svg>
+```
+
+## 10. CSS (그대로 복사해서 사용)
+```css
+:root{
+  --bg:#FFF7EC; --card:#FFFFFF; --primary:#FF8FAB; --primary-ink:#FFFFFF; --primary-dark:#E86F8E;
+  --secondary:#7CC6B8; --accent:#FFC94D; --ink:#4A3B3B; --line:#F2D9C9; --good:#5DBB8A; --bad:#F28B82;
+  --r:22px; --bw:2px; --shadow:0 6px 0 #F1D9C8; --btn-shadow:0 5px 0 #E06A8A;
+  --fh:'Jua', 'Gowun Dodum', sans-serif; --fb:'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+.t-app{font-family:var(--fb);color:var(--ink);border-radius:var(--r);border:var(--bw) solid var(--line);overflow:hidden;position:relative}
+.t-title{font-family:var(--fh);color:var(--ink);line-height:1.2}
+.t-card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.t-btn{font-family:var(--fh);font-size:18px;background:var(--primary);color:var(--primary-ink);border:var(--bw) solid var(--primary-dark);
+  border-radius:var(--r);box-shadow:var(--btn-shadow);padding:12px 22px;cursor:pointer;transition:transform .08s, box-shadow .08s}
+.t-btn:active{transform:translateY(4px);box-shadow:none}
+.t-btn.sub{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.t-choice{display:block;width:100%;text-align:left;font-family:var(--fb);font-size:16px;background:var(--card);color:var(--ink);
+  border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .7);padding:12px 14px;cursor:pointer}
+.t-choice.is-correct{border-color:var(--good);background:color-mix(in srgb, var(--good) 14%, white);font-weight:700}
+.t-choice.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, white)}
+.t-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:15px}
+.t-progress{height:14px;background:color-mix(in srgb, var(--line) 60%, white);border-radius:999px;overflow:hidden}
+.t-progress span{display:block;height:100%;background:var(--secondary);border-radius:inherit}
+.t-bubble{position:relative;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .8);padding:10px 14px;font-family:var(--fh);font-size:16px}
+.t-bubble::after{content:"";position:absolute;left:-9px;top:18px;width:14px;height:14px;background:var(--card);border-left:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);transform:rotate(45deg)}
+@keyframes t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes t-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes t-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.char{animation:t-float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-card{box-shadow:0 6px 0 #F1D9C8}
+```
+
+## 11. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
+```html
+<svg class="decor d1" viewBox="0 0 120 50"><path d="M20 40 C6 40 6 22 20 22 C22 10 42 8 48 20 C54 6 80 8 80 24 C96 22 98 40 84 40Z" fill="#fff" stroke="#F2D9C9" stroke-width="2"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M0 40 C20 22 40 22 60 32 C80 20 100 22 120 40Z" fill="#CDEBD9"/><path d="M30 30 l4 -12 4 12" fill="#7CC6B8"/><path d="M86 30 l4 -10 4 10" fill="#7CC6B8"/></svg>
+```

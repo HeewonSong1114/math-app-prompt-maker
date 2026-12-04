@@ -176,7 +176,9 @@ html,body{overflow-x:hidden}
   .stepper{position:static;padding:8px}
   .stepper ol{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;overflow-x:auto}
   .stepper li{flex:0 0 auto}
-  .stepper button{width:auto;padding:6px;gap:6px}
+  .stepper button{width:auto;padding:4px;gap:0}
+  .stepper .num{flex-basis:24px;width:24px;height:24px;font-size:12px}
+  .stepper ol{gap:0}
   .stepper .lbl{display:none}
   .stepper button.current .lbl{display:none}
   .stepper button.current{background:var(--accent-soft)}
@@ -208,3 +210,19 @@ html,body{overflow-x:hidden}
 }
 
 @media print{ header.top, .stepper, .summary, .navbtns, .result-bar{display:none} }
+
+
+/* ── 테마 선택 카드 ───────────────────────────────── */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.theme-card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .12s}
+.theme-card:hover{border-color:#a9b6d6}
+.theme-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.theme-card[aria-pressed="true"]::after{content:"✓ 선택";position:absolute;top:8px;left:8px;background:var(--accent-soft);color:var(--accent-ink);
+  border:1.5px solid var(--accent);font-weight:800;font-size:12.5px;padding:1px 8px;border-radius:99px}
+.theme-pick{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.theme-pick img,.theme-blank{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:top;background:#f2f0ea}
+.theme-blank{display:grid;place-items:center;font-size:30px;font-weight:800;color:#b8b2a4}
+.theme-pick b{display:block;padding:10px 12px 0;font-size:15.5px}
+.theme-pick span{display:block;padding:0 12px 34px;font-size:13px;color:var(--muted);line-height:1.45}
+.theme-link{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:700}
+@media (max-width:860px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.theme-pick span{display:none}.theme-pick b{padding-bottom:30px;font-size:14.5px}}

@@ -12,6 +12,7 @@ const blank = () => ({
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
   appType:"single", storage:"none", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
+  theme:"none", charMode:"none", charNote:"", n8:"",
   prompt:"", edited:false, maxStep:0
 });
 let S = blank();
@@ -43,6 +44,14 @@ function serverInfo(){
   if(S.storage==="collect" || S.appType==="gas") return {cls:"mid", text:TEXT.server.gas, guide:"g-gas"};
   if(S.appType==="react") return {cls:"mid", text:TEXT.server.react, guide:"g-react"};
   return {cls:"ok", text:TEXT.server.ok, guide:"g-pages"};
+}
+function themeOf(){ return (typeof THEMES!=="undefined" && THEMES.find(t=>t.v===S.theme)) || null; }
+function charMode(){ return (S.charMode==="theme" && !themeOf()) ? "none" : S.charMode; }
+function attachList(){
+  const a = [];
+  if(S.refMode==="attach") a.push(TEXT.attachNames.ref);
+  if(charMode()==="attach") a.push(TEXT.attachNames.char);
+  return a.join(", ");
 }
 function aiHome(){ return TEXT.aiHome[S.ai] || TEXT.aiHome.other; }
 function goStep(n){ step = n; renderStep(); window.scrollTo({top:0, behavior:"smooth"}); }
@@ -119,7 +128,33 @@ function renderStep(){
     body += group(L.storage, optButtons("storage", STORAGE));
     body += serverBox(L.guideLink);
     body += group(L.features, optButtons("features", FEATURES, {multi:true, chips:true}), TEXT.multi);
-    body += group(L.style, optButtons("style", STYLES, {chips:true}));
+    body += note("n7", st.note);
+  }
+  if(step===7){
+    const list = (typeof THEMES!=="undefined" ? THEMES : []);
+    const card = (v, label, desc, img, link) => `<div class="theme-card" aria-pressed="${S.theme===v}">
+        <button type="button" class="theme-pick" data-theme="${esc(v)}">
+          ${img ? `<img src="${esc(img)}" alt="${esc(label)} 미리보기" loading="lazy">` : `<div class="theme-blank">Aa</div>`}
+          <b>${esc(label)}</b><span>${esc(desc)}</span></button>
+        ${link ? `<a class="theme-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(L.themeOpen)}</a>` : ""}
+      </div>`;
+    body += group(L.theme, `<div class="theme-grid">${
+        list.map(t => card(t.v, t.label, t.desc, `themes/thumbs/${t.v}.png`, `themes/${t.v}.html`)).join("")
+        + card("none", L.themeNone, L.themeNoneDesc, "", "")}</div>
+      <p class="hint"><a href="themes/" target="_blank" rel="noopener">${esc(L.gallery)}</a></p>
+      <div class="notice info" style="margin-top:8px">${L.themeTip}</div>`, L.themeNote);
+    if(!themeOf()) body += group(L.style, optButtons("style", STYLES, {chips:true}));
+
+    const modes = CHARMODES.filter(m => m.v!=="theme" || themeOf())
+                           .map(m => m.v==="theme" ? {...m, desc: `${themeOf().character} · ${m.desc}`} : m);
+    if(S.charMode==="theme" && !themeOf()) S.charMode = "none";
+    body += group(L.char, optButtons("charMode", modes), L.charNote);
+    if(S.charMode==="attach" || S.charMode==="describe"){
+      body += `<label class="field">${esc(L.charDesc)} <small>(${esc(L.charDescNote)})</small>
+        <textarea data-note="charNote" rows="3" placeholder="${esc(L.charPlaceholder)}">${esc(S.charNote)}</textarea></label>`;
+      if(S.charMode==="attach") body += `<div class="notice info" style="margin-top:10px">${L.charTip}</div>`;
+    }
+
     body += group(L.ref, optButtons("refMode", REFMODES), L.refNote);
     if(S.refMode==="attach"){
       body += group(L.refWhat, optButtons("refWhat", REFWHAT, {multi:true, chips:true}), TEXT.multi);
@@ -127,15 +162,16 @@ function renderStep(){
         <textarea data-note="refNote" rows="3" placeholder="${esc(L.refPlaceholder)}">${esc(S.refNote)}</textarea></label>
         <div class="notice info" style="margin-top:10px">${L.refTip}</div>`;
     }
-    body += note("n7", st.note);
+    body += note("n8", st.note);
   }
   if(step===LAST){
     if(!S.prompt || !S.edited){ S.prompt = buildPrompt(); save(); }
     const missing = checkMissing();
     if(missing.length) body += `<div class="notice warn">${esc(TEXT.missing)} <b>${missing.map(esc).join(", ")}</b> · ${esc(TEXT.missingTail)}</div>`;
-    if(S.refMode==="attach") body += `<div class="notice warn">${TEXT.refReminder}</div>`;
-    const steps = TEXT.nextSteps.map((t,i) => (i===2 && S.refMode==="attach") ? TEXT.nextStepsRef : t)
-                                .map(t => `<li>${t.replace("{AI}", esc(aiHome()))}</li>`).join("");
+    const att = attachList();
+    if(att) body += `<div class="notice warn">${TEXT.attachReminder.replace("{LIST}", esc(att))}</div>`;
+    const steps = TEXT.nextSteps.map((t,i) => (i===2 && att) ? TEXT.nextStepsAttach : t)
+                                .map(t => `<li>${t.replace("{AI}", esc(aiHome())).replace("{LIST}", esc(att))}</li>`).join("");
     const picked = [gradeText(), unitList().join(", "), labelsOf(FORMS,S.forms).join("+"), (find(AIS,S.ai)||{}).label].filter(Boolean).join(" · ");
     body += `<div class="result-bar">
         <button class="btn green" id="copyBtn">${esc(TEXT.copy)}</button>
@@ -179,7 +215,7 @@ function stepDone(i){
   return [
     !!(S.school && S.grade && (S.school!=="high" || S.subject)),
     unitList().length>0, S.forms.length>0, !!S.level, S.stages.length>0, !!S.ai,
-    S.maxStep>=LAST, false
+    S.maxStep>=7, S.maxStep>=LAST, false
   ][i];
 }
 function renderStepper(){
@@ -199,6 +235,7 @@ function renderSummary(){
     ${row(R.stages, labelsOf(STAGES,S.stages).join(", "))}
     ${row(R.ai, (find(AIS,S.ai)||{}).label)}
     ${row(R.app, (find(APPTYPES,S.appType)||{}).label)}
+    ${row(R.theme, themeOf() ? themeOf().label : (S.maxStep>=7 ? (find(STYLES,S.style)||{}).label : ""))}
   </dl>
   <div class="server ${si.cls}">${esc(si.text)}</div>`;
 }
@@ -209,7 +246,7 @@ function bindStep(){
       const k=b.dataset.key, v=b.dataset.v, multi=b.dataset.multi==="true";
       if(multi){ S[k] = S[k].includes(v) ? S[k].filter(x=>x!==v) : [...S[k], v]; }
       else {
-        const keep = ["mode","appType","storage","style","refMode"].includes(k);
+        const keep = ["mode","appType","storage","style","refMode","charMode"].includes(k);
         S[k] = (S[k]===v && !keep) ? "" : v;
         if(k==="school"){ S.grade=""; S.subject=""; S.units=[]; }
         if(k==="grade" && S.school!=="high"){ S.units=[]; }
@@ -220,6 +257,11 @@ function bindStep(){
       }
       const y = window.scrollY; save(); renderStep(); window.scrollTo(0, y);
     };
+  });
+  $$("#stepCard .theme-pick").forEach(b=>{
+    b.onclick = () => { S.theme = b.dataset.theme; if(S.theme==="none" && S.charMode==="theme") S.charMode="none";
+      if(S.theme!=="none" && S.charMode==="none") S.charMode="theme";
+      const y = window.scrollY; save(); renderStep(); window.scrollTo(0, y); };
   });
   $$("#stepCard [data-note]").forEach(t=>{
     t.oninput = () => { S[t.dataset.note] = t.value; save(); renderSummary(); renderStepper(); };
@@ -278,7 +320,10 @@ function buildPrompt(){
   if(S.duration) env.push("활동 시간 " + find(DURATION,S.duration).label);
   if(env.length) line(`- 사용 환경: ${env.join(" / ")}`);
   line(`- 결과물: ${app.label}${stor?" · 데이터 "+stor.label:""}`);
-  line(`- 디자인 레퍼런스: ${S.refMode==="attach" ? "이 메시지에 함께 첨부함" : "없음(디자인 분위기 조건에 따라 제작)"}`);
+  const th = themeOf(), cm = charMode(), att = attachList();
+  line(`- 테마: ${th ? th.label + " (레퍼런스 링크 참고)" : (style ? style.label : "기본")}`);
+  line(`- 캐릭터: ${({none:"없음", theme: th ? th.character + " (테마 기본 캐릭터)" : "없음", attach:"첨부한 캐릭터 이미지 사용", describe:"설명대로 새로 그리기"})[cm]}`);
+  if(att) line(`- 함께 첨부한 자료: ${att}`);
   line("");
 
   if(S.n1.trim() || S.n2.trim()){
@@ -341,16 +386,42 @@ function buildPrompt(){
   bullets(tech);
   line("");
 
+  if(att){
+    line(`# 첨부 자료 확인 (코드 작성 전 반드시)`);
+    line(PROMPT.attachCheck.replaceAll("{LIST}", att));
+    line("");
+  }
+
+  if(th){
+    line(`# 테마와 꾸미기 (가장 중요하게 반영): ${th.label}`);
+    bullets(PROMPT.theme.map(t => t.replace("{PAGE}", th.page).replace("{SPEC}", th.spec)));
+    line(`## 핵심 사양 (링크를 열 수 없을 때도 이 값은 반드시 지킬 것)`);
+    bullets(th.summary.filter(x => cm==="theme" || !x.startsWith("캐릭터")));
+    line("");
+  }
+
   line(`# 디자인`);
-  bullets([`${style?style.req:"밝고 깔끔한 디자인"}${PROMPT.darkRule}`, ...PROMPT.design]);
+  bullets([`${th ? "위 테마 레퍼런스의 디자인" : (style?style.req:"밝고 깔끔한 디자인")}${PROMPT.darkRule}`, ...PROMPT.design]);
+  if(S.n8.trim()) line(`- 꾸미기 추가 요청: ${S.n8.trim()}`);
   line("");
+
+  if(cm!=="none"){
+    line(`# 캐릭터`);
+    if(cm==="theme") bullets([PROMPT.charTheme.replace("{NAME}", th.character)]);
+    if(th && (cm==="attach"||cm==="describe")) bullets([PROMPT.charOverride]);
+    if(cm==="attach") bullets(PROMPT.charAttach);
+    if(cm==="describe") bullets([PROMPT.charDescribe]);
+    if((cm==="attach"||cm==="describe") && S.charNote.trim()) line(`- 캐릭터 설명: ${S.charNote.trim()}`);
+    bullets([PROMPT.charCommon]);
+    line("");
+  }
 
   if(S.refMode==="attach"){
     const what = labelsOf(REFWHAT, S.refWhat);
-    line(`# 디자인 레퍼런스 (반드시 확인)`);
-    bullets([PROMPT.reference[0], PROMPT.reference[1],
+    line(`# 추가 디자인 레퍼런스 (첨부 이미지)`);
+    bullets([PROMPT.reference[0],
              `레퍼런스에서 참고할 점: ${what.length ? what.join(", ") : "전체 분위기"}`,
-             ...PROMPT.reference.slice(2)]);
+             ...(th ? [PROMPT.refWithTheme, PROMPT.reference[2]] : PROMPT.reference.slice(1))]);
     if(S.refNote.trim()) line(`- 레퍼런스 설명: ${S.refNote.trim()}`);
     line("");
   }
@@ -367,8 +438,9 @@ function buildPrompt(){
   if(S.n6.trim()){ line(`# 추가 요청`); line(S.n6.trim()); line(""); }
 
   line(`# 결과물 제출 방식`);
-  const ref = S.refMode==="attach";
+  const ref = !!att;
   if(S.mode==="plan") bullets(PROMPT.deliverPlan.map((t,i)=> i===0 && ref ? t + PROMPT.deliverPlanRef : t));
+  else if(S.mode==="design") bullets(PROMPT.deliverDesign.map((t,i)=> i===0 && ref ? t + PROMPT.deliverPlanRef : t));
   else bullets(PROMPT.deliverDirect.map((t,i)=> i===0 && ref ? PROMPT.deliverDirectRef : t));
   line("");
   line(`# 완성 전 스스로 점검할 것`);

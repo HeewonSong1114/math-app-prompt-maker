@@ -35,3 +35,12 @@
 
 ## 배포
 GitHub 저장소의 **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main / (root)`로 지정하면 공개됩니다.
+
+## 테마 레퍼런스 갤러리 (`themes/`)
+
+- 주소: https://heewonsong1114.github.io/math-app-prompt-maker/themes/
+- 테마마다 사람용 미리보기 페이지(`.html`)와 AI용 사양 원문(`.md`)이 있습니다. 프롬프트 메이커에서 테마를 고르면 두 링크와 핵심 사양이 프롬프트에 들어갑니다.
+- 테마를 고치거나 추가하려면 `tools/build_themes.py`의 `THEMES`를 고친 뒤 실행합니다.
+  - `python3 tools/build_themes.py` → 페이지·사양·갤러리·`themes/themes.js` 생성
+  - `python3 tools/make_thumbs.py` → 미리보기 이미지(`themes/thumbs/`) 생성
+- `.nojekyll` 파일은 `.md` 사양 파일이 원문 그대로 열리도록 하는 설정이니 지우지 마세요.

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학 수업 웹앱 테마 갤러리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F6F4EF;color:#1F2430;font-family:"Pretendard Variable",Pretendard,sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:-.02em}
+p.lead{color:#5D6472;margin:0 0 8px}
+a{color:#1A3F8F}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:22px}
+.card{display:block;background:#fff;border:1px solid #DEDAD0;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#eee}
+.card div{padding:14px 16px}
+.card b{display:block;font-size:18px}
+.card span{color:#5D6472;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>수학 수업 웹앱 테마 갤러리</h1>
+  <p class="lead">프롬프트 메이커에서 고른 테마의 링크가 프롬프트에 들어가면, 생성형 AI가 이 페이지의 색·글꼴·캐릭터·코드를 직접 참고합니다.</p>
+  <p><a href="../">← 프롬프트 메이커로 돌아가기</a></p>
+  <div class="grid">
+    <a class="card" href="animal-village.html">
+      <img src="thumbs/animal-village.png" alt="포근 동물 마을 미리보기" loading="lazy">
+      <div><b>포근 동물 마을</b><span>말랑한 파스텔, 둥근 카드, 토끼 젤리 친구</span></div>
+    </a>
+    <a class="card" href="pastel-space.html">
+      <img src="thumbs/pastel-space.png" alt="파스텔 우주 탐험 미리보기" loading="lazy">
+      <div><b>파스텔 우주 탐험</b><span>라벤더 하늘, 반짝이는 별, 꼬마 우주인</span></div>
+    </a>
+    <a class="card" href="forest-fantasy.html">
+      <img src="thumbs/forest-fantasy.png" alt="숲속 판타지 모험 미리보기" loading="lazy">
+      <div><b>숲속 판타지 모험</b><span>양피지 지도, 퀘스트 카드, 새싹 슬라임</span></div>
+    </a>
+    <a class="card" href="diary-deco.html">
+      <img src="thumbs/diary-deco.png" alt="다꾸 다이어리 미리보기" loading="lazy">
+      <div><b>다꾸 다이어리</b><span>모눈 종이, 마스킹테이프, 구름 스티커</span></div>
+    </a>
+    <a class="card" href="retro-pixel.html">
+      <img src="thumbs/retro-pixel.png" alt="레트로 픽셀 게임 미리보기" loading="lazy">
+      <div><b>레트로 픽셀 게임</b><span>밝은 연두 화면, 각진 픽셀, 8비트 친구</span></div>
+    </a>
+    <a class="card" href="dessert-cafe.html">
+      <img src="thumbs/dessert-cafe.png" alt="달콤 디저트 카페 미리보기" loading="lazy">
+      <div><b>달콤 디저트 카페</b><span>딸기크림, 캐러멜, 푸딩 친구</span></div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

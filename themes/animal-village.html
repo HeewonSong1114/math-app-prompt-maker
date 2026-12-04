@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포근 동물 마을 · 수학 웹앱 디자인 레퍼런스</title>
+<meta name="description" content="말랑한 파스텔, 둥근 카드, 토끼 젤리 친구">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<style>
+:root{
+  --bg:#FFF7EC; --card:#FFFFFF; --primary:#FF8FAB; --primary-ink:#FFFFFF; --primary-dark:#E86F8E;
+  --secondary:#7CC6B8; --accent:#FFC94D; --ink:#4A3B3B; --line:#F2D9C9; --good:#5DBB8A; --bad:#F28B82;
+  --r:22px; --bw:2px; --shadow:0 6px 0 #F1D9C8; --btn-shadow:0 5px 0 #E06A8A;
+  --fh:'Jua', 'Gowun Dodum', sans-serif; --fb:'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.t-app{font-family:var(--fb);color:var(--ink);border-radius:var(--r);border:var(--bw) solid var(--line);overflow:hidden;position:relative}
+.t-title{font-family:var(--fh);color:var(--ink);line-height:1.2}
+.t-card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.t-btn{font-family:var(--fh);font-size:18px;background:var(--primary);color:var(--primary-ink);border:var(--bw) solid var(--primary-dark);
+  border-radius:var(--r);box-shadow:var(--btn-shadow);padding:12px 22px;cursor:pointer;transition:transform .08s, box-shadow .08s}
+.t-btn:active{transform:translateY(4px);box-shadow:none}
+.t-btn.sub{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.t-choice{display:block;width:100%;text-align:left;font-family:var(--fb);font-size:16px;background:var(--card);color:var(--ink);
+  border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .7);padding:12px 14px;cursor:pointer}
+.t-choice.is-correct{border-color:var(--good);background:color-mix(in srgb, var(--good) 14%, white);font-weight:700}
+.t-choice.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, white)}
+.t-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:15px}
+.t-progress{height:14px;background:color-mix(in srgb, var(--line) 60%, white);border-radius:999px;overflow:hidden}
+.t-progress span{display:block;height:100%;background:var(--secondary);border-radius:inherit}
+.t-bubble{position:relative;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .8);padding:10px 14px;font-family:var(--fh);font-size:16px}
+.t-bubble::after{content:"";position:absolute;left:-9px;top:18px;width:14px;height:14px;background:var(--card);border-left:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);transform:rotate(45deg)}
+@keyframes t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes t-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes t-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.char{animation:t-float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-card{box-shadow:0 6px 0 #F1D9C8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.65;font-size:16px;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--primary-dark)}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-family:var(--fh);font-size:clamp(30px,5vw,46px);margin:0;line-height:1.1}
+.hero p{margin:6px 0 0;max-width:640px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{font-size:14px;background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink)}
+.ai-note{background:var(--card);border:var(--bw) dashed var(--primary);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:10px 0 26px}
+h2{font-family:var(--fh);font-size:24px;margin:38px 0 12px}
+.mock{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.screen{min-height:430px;padding:20px}
+.start{display:grid;place-items:center;text-align:center}
+.start-inner{position:relative;z-index:1}
+.quiz{display:flex;flex-direction:column;gap:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.qcard{position:relative;z-index:1}
+.q{font-size:17px;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.talk{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.char.big svg{width:150px;height:150px}
+.char.small svg{width:84px;height:84px}
+.decor{position:absolute;pointer-events:none;opacity:.95}
+.decor.d1{width:130px;top:14px;right:14px}
+.decor.d2{width:150px;bottom:10px;left:10px}
+.chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chars figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
+.chars svg{width:100%;max-width:130px;height:auto}
+.chars figcaption{font-family:var(--fh)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.sw i{display:block;height:54px}
+.sw div{padding:8px 10px}
+.sw code{font-size:13px}
+.parts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;padding:14px 18px}
+.box ul{margin:6px 0 0;padding-left:20px}
+table.voc{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+table.voc td,table.voc th{border:1px solid var(--line);padding:8px 12px;text-align:left}
+code{overflow-wrap:anywhere;word-break:break-all}
+pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;color:#333;white-space:pre-wrap;word-break:break-all}
+.fontdemo{display:flex;gap:16px;flex-wrap:wrap}
+.fontdemo .box{flex:1 1 260px}
+@media (max-width:760px){
+  .mock,.two{grid-template-columns:minmax(0,1fr)}
+  .chars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .screen{min-height:0}
+  .choices{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body style="background-color:#FFF7EC;background-image:radial-gradient(#F6E3D3 1.6px, transparent 1.7px);background-size:22px 22px;">
+<div class="wrap">
+  <header class="hero">
+    <div class="char big"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M53.0 79.0 Q60.0 88.0 67.0 79.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/></svg></div>
+    <div>
+      <h1>포근 동물 마을</h1>
+      <p>작은 동물 마을을 여행하며 문제를 풀면 마을이 하나씩 밝아지는 세계. 모든 것이 말랑하고 둥글며, 따뜻한 크림색 바탕에 딸기우유·민트·꿀색이 포인트가 된다.</p>
+      <div class="links">
+        <a href="./">← 테마 갤러리</a>
+        <a href="animal-village.md">AI용 사양 원문(.md)</a>
+        <a href="../">프롬프트 메이커로</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ai-note"><b>AI에게:</b> 이 페이지는 수학 수업 웹앱의 디자인 레퍼런스입니다. 아래 색상 코드, 글꼴, 구성 요소 CSS, 캐릭터 SVG 코드를 그대로 사용해 같은 분위기로 만들어 주세요. 같은 내용을 텍스트로 정리한 사양은 <a href="animal-village.md">https://heewonsong1114.github.io/math-app-prompt-maker/themes/animal-village.md</a> 에 있습니다. 화면 구성과 기능은 사용자의 프롬프트를 따릅니다.</div>
+
+  <h2>미리보기</h2>
+  
+<div class="mock" id="preview">
+  <div class="t-app screen start" style="background-color:#FFF7EC;background-image:radial-gradient(#F6E3D3 1.6px, transparent 1.7px);background-size:22px 22px;">
+    <svg class="decor d1" viewBox="0 0 120 50"><path d="M20 40 C6 40 6 22 20 22 C22 10 42 8 48 20 C54 6 80 8 80 24 C96 22 98 40 84 40Z" fill="#fff" stroke="#F2D9C9" stroke-width="2"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M0 40 C20 22 40 22 60 32 C80 20 100 22 120 40Z" fill="#CDEBD9"/><path d="M30 30 l4 -12 4 12" fill="#7CC6B8"/><path d="M86 30 l4 -10 4 10" fill="#7CC6B8"/></svg>
+    <div class="start-inner">
+      <div class="char big"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 기본" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><circle cx="47.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="48.4" cy="70.6" r="1.3" fill="#fff"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M55.0 80.0 Q60.0 85.0 65.0 80.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <h3 class="t-title" style="font-size:30px;margin:8px 0 4px">극한 나라 여행</h3>
+      <p style="margin:0 0 16px">몽글이와 함께 떠나요</p>
+      <button class="t-btn">여행 떠나기</button>
+    </div>
+  </div>
+  <div class="t-app screen quiz" style="background-color:#FFF7EC;background-image:radial-gradient(#F6E3D3 1.6px, transparent 1.7px);background-size:22px 22px;">
+    <div class="topbar">
+      <span class="t-chip">★ 12 별</span>
+      <span class="t-title" style="font-size:16px">마을 2 / 5</span>
+    </div>
+    <div class="t-progress"><span style="width:40%"></span></div>
+    <div class="t-card qcard">
+      <div class="t-title" style="font-size:15px;opacity:.75;margin-bottom:6px">문제 3</div>
+      <div class="q">x가 1에 가까워질 때<br>f(x) = x + 2 의 값은 어디로 가까워질까요?</div>
+      <div class="choices">
+        <button class="t-choice">① 1</button>
+        <button class="t-choice">② 2</button>
+        <button class="t-choice is-correct">③ 3</button>
+        <button class="t-choice">④ 없다</button>
+      </div>
+    </div>
+    <div class="talk">
+      <div class="char small"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 정답·기쁨" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M68.0 73.5 Q73.0 67.0 78.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M53.0 79.0 Q60.0 91.0 67.0 79.0 Z" fill="#4A3B3B"/><ellipse cx="60.0" cy="84.5" rx="3.6" ry="2.2" fill="#E8616F"/><path d="M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#FFC94D"/><path d="M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#FFC94D"/></svg></div>
+      <div class="t-bubble">딩동! 맞았어요 ★ +3</div>
+    </div>
+    <div style="text-align:right"><button class="t-btn">다음 집으로 →</button></div>
+  </div>
+</div>
+
+  <h2>캐릭터 · 몽글이</h2>
+  <p>분홍빛 토끼 젤리. 긴 귀 두 개, 통통한 물방울 몸, 까만 점 눈, 분홍 볼터치. 진한 코코아색 3px 외곽선.</p>
+  <div class="chars"><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 기본" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><circle cx="47.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="48.4" cy="70.6" r="1.3" fill="#fff"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M55.0 80.0 Q60.0 85.0 65.0 80.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><figcaption>기본</figcaption></figure><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 정답·기쁨" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M68.0 73.5 Q73.0 67.0 78.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><path d="M53.0 79.0 Q60.0 91.0 67.0 79.0 Z" fill="#4A3B3B"/><ellipse cx="60.0" cy="84.5" rx="3.6" ry="2.2" fill="#E8616F"/><path d="M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#FFC94D"/><path d="M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#FFC94D"/></svg><figcaption>정답·기쁨</figcaption></figure><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 오답·갸웃" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><circle cx="47.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="48.4" cy="70.6" r="1.3" fill="#fff"/><circle cx="73.0" cy="73.0" r="3.2" fill="#4A3B3B"/><circle cx="74.4" cy="71.6" r="1.3" fill="#fff"/><path d="M53.0 83.0 q3.0 -3.5 6.0 0 t6.0 0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="98" y="26" font-family="sans-serif" font-weight="700" font-size="24" fill="#4A3B3B" text-anchor="middle">?</text><path d="M92 38 q-4 7 0 9 q4 -2 0 -9z" fill="#9BD4F5"/></svg><figcaption>오답·갸웃</figcaption></figure><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="몽글이 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/><ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="#FFB3C6"/><ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="#FFB3C6"/><path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="#FFE0E8" stroke="#6B4F4F" stroke-width="3"/><ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/><ellipse cx="40.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><ellipse cx="80.0" cy="79.0" rx="6.0" ry="3.6" fill="#FF9EB5" opacity=".75"/><path d="M42.0 73.5 Q47.0 67.0 52.0 73.5" fill="none" stroke="#4A3B3B" stroke-width="3.0" stroke-linecap="round"/><circle cx="73.0" cy="72.0" r="4.2" fill="#4A3B3B"/><circle cx="74.4" cy="70.6" r="1.3" fill="#fff"/><path d="M53.0 79.0 Q60.0 88.0 67.0 79.0" stroke="#4A3B3B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/></svg><figcaption>응원</figcaption></figure></div>
+
+  <h2>색상 팔레트</h2>
+  <div class="pal"><div class="sw"><i style="background:#FFF7EC"></i><div><b>배경</b> · 크림<br><code>#FFF7EC</code></div></div><div class="sw"><i style="background:#FFFFFF"></i><div><b>카드</b> · 화이트<br><code>#FFFFFF</code></div></div><div class="sw"><i style="background:#FF8FAB"></i><div><b>주색</b> · 딸기우유<br><code>#FF8FAB</code></div></div><div class="sw"><i style="background:#7CC6B8"></i><div><b>보조</b> · 민트<br><code>#7CC6B8</code></div></div><div class="sw"><i style="background:#FFC94D"></i><div><b>강조</b> · 꿀<br><code>#FFC94D</code></div></div><div class="sw"><i style="background:#4A3B3B"></i><div><b>글자</b> · 코코아<br><code>#4A3B3B</code></div></div><div class="sw"><i style="background:#F2D9C9"></i><div><b>선</b> · 살구 테두리<br><code>#F2D9C9</code></div></div><div class="sw"><i style="background:#5DBB8A"></i><div><b>정답</b> · 새싹<br><code>#5DBB8A</code></div></div><div class="sw"><i style="background:#F28B82"></i><div><b>오답</b> · 산호<br><code>#F28B82</code></div></div></div>
+
+  <h2>글꼴</h2>
+  <div class="fontdemo">
+    <div class="box"><div class="t-title" style="font-size:28px">제목 · Jua</div><div>가나다 ABC 123 함수의 극한</div></div>
+    <div class="box"><div style="font-size:18px">본문 · Gowun Dodum</div><div>x가 1에 가까워질 때 f(x)의 값을 예측해 보세요.</div></div>
+  </div>
+
+  <h2>구성 요소</h2>
+  <div class="parts">
+    <button class="t-btn">여행 떠나기</button>
+    <button class="t-btn sub">힌트 보기</button>
+    <span class="t-chip">★ 12 별</span>
+    <div class="t-progress" style="width:200px"><span style="width:60%"></span></div>
+    <button class="t-choice is-correct" style="width:auto">정답 선택지</button>
+    <button class="t-choice is-wrong" style="width:auto">오답 선택지</button>
+    <div class="t-bubble" style="margin-left:10px">다시 해 볼까?</div>
+  </div>
+
+  <h2>세계관 표현</h2>
+  <table class="voc"><tr><th>일반 표현</th><th>이 테마에서는</th></tr><tr><td>점수</td><td><b>별</b></td></tr><tr><td>단계·레벨</td><td><b>마을</b></td></tr><tr><td>시작하기</td><td><b>여행 떠나기</b></td></tr><tr><td>다음 문제</td><td><b>다음 집으로</b></td></tr><tr><td>정답</td><td><b>딩동! 맞았어요</b></td></tr><tr><td>오답</td><td><b>다시 해 볼까?</b></td></tr><tr><td>결과 화면</td><td><b>오늘의 마을 일기</b></td></tr></table>
+
+  <h2>움직임 · 지킬 것 · 피할 것</h2>
+  <div class="two">
+    <div class="box"><b>움직임</b><ul><li>캐릭터는 평소 3초 주기로 위아래 4px 둥실(float)</li><li>정답이면 캐릭터가 통통 2번 튀고(bounce) 별이 점수판으로 날아감</li><li>오답이면 캐릭터가 고개를 좌우로 갸웃(tilt), 화면은 흔들지 않음</li><li>버튼은 누르면 4px 아래로 쏙 들어감</li></ul></div>
+    <div class="box"><b>꼭 지킬 것</b><ul><li>모서리는 20px 이상으로 둥글게</li><li>카드 아래에 살구색 ‘두께감’ 그림자(0 6px 0)</li><li>배경에 작은 점무늬와 구름·풀잎 장식</li></ul><b>피할 것</b><ul><li>어두운 배경, 회색 기본 버튼</li><li>날카로운 모서리, 얇은 1px 선만 쓰기</li><li>캐릭터를 이모지로 대신하기</li></ul></div>
+  </div>
+
+  <h2>코드 · CSS</h2>
+  <p>글꼴 불러오기: <code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;display=swap"&gt;</code></p>
+  <pre>:root{
+  --bg:#FFF7EC; --card:#FFFFFF; --primary:#FF8FAB; --primary-ink:#FFFFFF; --primary-dark:#E86F8E;
+  --secondary:#7CC6B8; --accent:#FFC94D; --ink:#4A3B3B; --line:#F2D9C9; --good:#5DBB8A; --bad:#F28B82;
+  --r:22px; --bw:2px; --shadow:0 6px 0 #F1D9C8; --btn-shadow:0 5px 0 #E06A8A;
+  --fh:&#x27;Jua&#x27;, &#x27;Gowun Dodum&#x27;, sans-serif; --fb:&#x27;Gowun Dodum&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, sans-serif;
+}
+
+.t-app{font-family:var(--fb);color:var(--ink);border-radius:var(--r);border:var(--bw) solid var(--line);overflow:hidden;position:relative}
+.t-title{font-family:var(--fh);color:var(--ink);line-height:1.2}
+.t-card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.t-btn{font-family:var(--fh);font-size:18px;background:var(--primary);color:var(--primary-ink);border:var(--bw) solid var(--primary-dark);
+  border-radius:var(--r);box-shadow:var(--btn-shadow);padding:12px 22px;cursor:pointer;transition:transform .08s, box-shadow .08s}
+.t-btn:active{transform:translateY(4px);box-shadow:none}
+.t-btn.sub{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.t-choice{display:block;width:100%;text-align:left;font-family:var(--fb);font-size:16px;background:var(--card);color:var(--ink);
+  border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .7);padding:12px 14px;cursor:pointer}
+.t-choice.is-correct{border-color:var(--good);background:color-mix(in srgb, var(--good) 14%, white);font-weight:700}
+.t-choice.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, white)}
+.t-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:15px}
+.t-progress{height:14px;background:color-mix(in srgb, var(--line) 60%, white);border-radius:999px;overflow:hidden}
+.t-progress span{display:block;height:100%;background:var(--secondary);border-radius:inherit}
+.t-bubble{position:relative;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .8);padding:10px 14px;font-family:var(--fh);font-size:16px}
+.t-bubble::after{content:&quot;&quot;;position:absolute;left:-9px;top:18px;width:14px;height:14px;background:var(--card);border-left:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);transform:rotate(45deg)}
+@keyframes t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes t-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes t-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.char{animation:t-float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-card{box-shadow:0 6px 0 #F1D9C8}</pre>
+  <h2>코드 · 캐릭터 SVG</h2>
+  <pre>&lt;!-- 기본 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;몽글이 기본&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&quot;60&quot; cy=&quot;110&quot; rx=&quot;30&quot; ry=&quot;5&quot; fill=&quot;#000&quot; opacity=&quot;.08&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(-12 42 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(12 78 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(-12 42 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(12 78 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;path d=&quot;M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;44&quot; cy=&quot;54&quot; rx=&quot;8&quot; ry=&quot;5&quot; fill=&quot;#fff&quot; opacity=&quot;.7&quot;/&gt;&lt;ellipse cx=&quot;40.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;ellipse cx=&quot;80.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;circle cx=&quot;47.0&quot; cy=&quot;72.0&quot; r=&quot;4.2&quot; fill=&quot;#4A3B3B&quot;/&gt;&lt;circle cx=&quot;48.4&quot; cy=&quot;70.6&quot; r=&quot;1.3&quot; fill=&quot;#fff&quot;/&gt;&lt;circle cx=&quot;73.0&quot; cy=&quot;72.0&quot; r=&quot;4.2&quot; fill=&quot;#4A3B3B&quot;/&gt;&lt;circle cx=&quot;74.4&quot; cy=&quot;70.6&quot; r=&quot;1.3&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M55.0 80.0 Q60.0 85.0 65.0 80.0&quot; stroke=&quot;#4A3B3B&quot; stroke-width=&quot;2.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;
+
+&lt;!-- 정답·기쁨 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;몽글이 정답·기쁨&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&quot;60&quot; cy=&quot;110&quot; rx=&quot;30&quot; ry=&quot;5&quot; fill=&quot;#000&quot; opacity=&quot;.08&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(-12 42 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(12 78 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(-12 42 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(12 78 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;path d=&quot;M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;44&quot; cy=&quot;54&quot; rx=&quot;8&quot; ry=&quot;5&quot; fill=&quot;#fff&quot; opacity=&quot;.7&quot;/&gt;&lt;ellipse cx=&quot;40.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;ellipse cx=&quot;80.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;path d=&quot;M42.0 73.5 Q47.0 67.0 52.0 73.5&quot; fill=&quot;none&quot; stroke=&quot;#4A3B3B&quot; stroke-width=&quot;3.0&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M68.0 73.5 Q73.0 67.0 78.0 73.5&quot; fill=&quot;none&quot; stroke=&quot;#4A3B3B&quot; stroke-width=&quot;3.0&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M53.0 79.0 Q60.0 91.0 67.0 79.0 Z&quot; fill=&quot;#4A3B3B&quot;/&gt;&lt;ellipse cx=&quot;60.0&quot; cy=&quot;84.5&quot; rx=&quot;3.6&quot; ry=&quot;2.2&quot; fill=&quot;#E8616F&quot;/&gt;&lt;path d=&quot;M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z&quot; fill=&quot;#FFC94D&quot;/&gt;&lt;path d=&quot;M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z&quot; fill=&quot;#FFC94D&quot;/&gt;&lt;/svg&gt;
+
+&lt;!-- 오답·갸웃 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;몽글이 오답·갸웃&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&quot;60&quot; cy=&quot;110&quot; rx=&quot;30&quot; ry=&quot;5&quot; fill=&quot;#000&quot; opacity=&quot;.08&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(-12 42 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(12 78 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(-12 42 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(12 78 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;path d=&quot;M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;44&quot; cy=&quot;54&quot; rx=&quot;8&quot; ry=&quot;5&quot; fill=&quot;#fff&quot; opacity=&quot;.7&quot;/&gt;&lt;ellipse cx=&quot;40.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;ellipse cx=&quot;80.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;circle cx=&quot;47.0&quot; cy=&quot;72.0&quot; r=&quot;4.2&quot; fill=&quot;#4A3B3B&quot;/&gt;&lt;circle cx=&quot;48.4&quot; cy=&quot;70.6&quot; r=&quot;1.3&quot; fill=&quot;#fff&quot;/&gt;&lt;circle cx=&quot;73.0&quot; cy=&quot;73.0&quot; r=&quot;3.2&quot; fill=&quot;#4A3B3B&quot;/&gt;&lt;circle cx=&quot;74.4&quot; cy=&quot;71.6&quot; r=&quot;1.3&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M53.0 83.0 q3.0 -3.5 6.0 0 t6.0 0&quot; stroke=&quot;#4A3B3B&quot; stroke-width=&quot;2.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; fill=&quot;none&quot;/&gt;&lt;text x=&quot;98&quot; y=&quot;26&quot; font-family=&quot;sans-serif&quot; font-weight=&quot;700&quot; font-size=&quot;24&quot; fill=&quot;#4A3B3B&quot; text-anchor=&quot;middle&quot;&gt;?&lt;/text&gt;&lt;path d=&quot;M92 38 q-4 7 0 9 q4 -2 0 -9z&quot; fill=&quot;#9BD4F5&quot;/&gt;&lt;/svg&gt;
+
+&lt;!-- 응원 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;몽글이 응원&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&quot;60&quot; cy=&quot;110&quot; rx=&quot;30&quot; ry=&quot;5&quot; fill=&quot;#000&quot; opacity=&quot;.08&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(-12 42 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;30&quot; rx=&quot;10&quot; ry=&quot;24&quot; transform=&quot;rotate(12 78 30)&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(-12 42 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;ellipse cx=&quot;78&quot; cy=&quot;32&quot; rx=&quot;4.5&quot; ry=&quot;15&quot; transform=&quot;rotate(12 78 32)&quot; fill=&quot;#FFB3C6&quot;/&gt;&lt;path d=&quot;M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z&quot; fill=&quot;#FFE0E8&quot; stroke=&quot;#6B4F4F&quot; stroke-width=&quot;3&quot;/&gt;&lt;ellipse cx=&quot;44&quot; cy=&quot;54&quot; rx=&quot;8&quot; ry=&quot;5&quot; fill=&quot;#fff&quot; opacity=&quot;.7&quot;/&gt;&lt;ellipse cx=&quot;40.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;ellipse cx=&quot;80.0&quot; cy=&quot;79.0&quot; rx=&quot;6.0&quot; ry=&quot;3.6&quot; fill=&quot;#FF9EB5&quot; opacity=&quot;.75&quot;/&gt;&lt;path d=&quot;M42.0 73.5 Q47.0 67.0 52.0 73.5&quot; fill=&quot;none&quot; stroke=&quot;#4A3B3B&quot; stroke-width=&quot;3.0&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;73.0&quot; cy=&quot;72.0&quot; r=&quot;4.2&quot; fill=&quot;#4A3B3B&quot;/&gt;&lt;circle cx=&quot;74.4&quot; cy=&quot;70.6&quot; r=&quot;1.3&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M53.0 79.0 Q60.0 88.0 67.0 79.0&quot; stroke=&quot;#4A3B3B&quot; stroke-width=&quot;2.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; fill=&quot;none&quot;/&gt;&lt;path d=&quot;M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z&quot; fill=&quot;#FF6B8B&quot;/&gt;&lt;/svg&gt;</pre>
+</div>
+</body>
+</html>
