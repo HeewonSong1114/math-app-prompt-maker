@@ -6,26 +6,76 @@
 - 미리보기 페이지: https://heewonsong1114.github.io/math-app-prompt-maker/themes/retro-pixel.html
 
 ## 1. 콘셉트
-옛날 휴대용 게임기 화면처럼 각진 픽셀 세계. 모든 상자는 굵은 테두리와 딱 떨어지는 그림자를 가진다. 밝은 연두색 화면 위에서 스테이지를 깨 나간다.
+작은 휴대용 게임기 속에 펼쳐진 초록빛 픽셀 세계. 주인공 픽셀이와 함께 수학 문제를 해결하고, 코인과 아이템을 모으며 새로운 스테이지로 나아간다. 다양한 아이템으로 픽셀이를 꾸미고 친구들과 모험할 수 있다.
+
+## 그림 파일 (가장 먼저 사용)
+이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
+그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
+그림 파일이 없는 아이템이나 소품만 테마 분위기에 맞게 새로 그린다.
+
+### 픽셀이 표정 (512×512, 투명 배경. 4장의 크기·위치가 같아서 src만 바꾸면 표정이 바뀜)
+- 기본(basic): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/char-basic.webp
+- 정답·기쁨(happy): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/char-happy.webp
+- 오답·갸웃(confused): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/char-confused.webp
+- 응원(cheer): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/char-cheer.webp
+
+### 착용 레이어 (512×512, 투명 배경)
+캐릭터 이미지와 같은 크기·같은 위치로 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
+‘앞 레이어’는 캐릭터 이미지 위(z-index 높게), ‘뒤 레이어’는 캐릭터 이미지 아래(z-index 낮게)에 깐다.
+- 픽셀 왕관 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/wear-1.webp
+- 모험가 고글 모자 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/wear-2.webp
+- 픽셀 스카프 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/wear-3.webp
+착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+
+### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/dressed.webp
+
+### 아이템 아이콘 (정사각형, 투명 배경)
+- 픽셀 왕관 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-1.webp
+- 모험가 고글 모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-2.webp
+- 픽셀 스카프 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-3.webp
+- 픽셀 사과 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-4.webp
+- 픽셀 우유 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-5.webp
+- 생명 하트 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-6.webp
+- 픽셀 보물상자 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-7.webp
+- 스테이지 깃발 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-8.webp
+- 골드 코인 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-9.webp
+
+### 등장인물 (정사각형, 투명 배경)
+- 냥픽(친구(픽셀 고양이)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/friend-1-basic.webp
+- 냥픽(친구(픽셀 고양이)) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/friend-1-happy.webp
+- 로보픽(친구(픽셀 로봇)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/friend-2-basic.webp
+- 로보픽(친구(픽셀 로봇)) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/friend-2-happy.webp
+
+### 배경 (4:3, 가운데가 비어 있음. background-size: cover): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/scene.webp
+
+### 사용 예
+```html
+<div class="hero" style="position:relative;width:200px;aspect-ratio:1">
+  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/char-basic.webp" alt="픽셀이" style="position:relative;z-index:1;width:100%">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/wear-2.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/wear-3.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+</div>
+```
 
 ## 2. 색상 팔레트 (역할 · 이름 · 코드)
-- 배경: 게임기 화면 `#E9F5D6`
-- 카드: 밝은 화면 `#F8FFF0`
-- 주색: 도트 초록 `#3A7D44`
-- 보조: 코인 노랑 `#F2C14E`
-- 강조: 하트 빨강 `#E4572E`
-- 글자: 진초록 `#1F3A2B`
-- 선: 진초록 테두리 `#1F3A2B`
-- 정답: 초록 `#3A7D44`
-- 오답: 빨강 `#E4572E`
+- 배경: 밝은 연두 `#E8F5C8`
+- 카드: 크림 아이보리 `#FFFBE8`
+- 주색: 픽셀이 연두 `#A8D85C`
+- 보조: 딸기 분홍 `#F5A4A8`
+- 강조: 골드 코인 `#F6CD46`
+- 글자: 짙은 초록 `#263D24`
+- 선: 진초록 외곽선 `#38572E`
+- 정답: 성공 초록 `#62B84E`
+- 오답: 하트 빨강 `#E65B59`
 
 ## 3. 글꼴
 - 제목: Galmuri11 / 본문: Galmuri11
 - 불러오기: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">`
 
 ## 4. 모양 규칙
-- 모서리 둥글기 0px, 테두리 3px, 카드 그림자 `4px 4px 0 #1F3A2B`, 버튼 그림자 `4px 4px 0 #1F3A2B`
-- 배경: `background-color:#E9F5D6;background-image:linear-gradient(rgba(31,58,43,.05) 50%, transparent 50%);background-size:100% 4px;`
+- 모서리 둥글기 0px, 테두리 3px, 카드 그림자 `4px 4px 0 #38572E`, 버튼 그림자 `4px 4px 0 #38572E`
+- 배경: `background-color:#E8F5C8;background-image:linear-gradient(rgba(56,87,46,.05) 50%, transparent 50%);background-size:100% 4px;`
 
 ## 5. 꼭 지킬 것
 - 둥근 모서리 0, 굵은 3px 테두리, 4px 딱 떨어지는 그림자
@@ -52,8 +102,8 @@
 - 오답이면 화면 테두리가 빨강으로 2번 깜빡
 - 글자는 한 글자씩 타자 치듯 나타남
 
-## 9. 캐릭터: 픽셀이
-16×16 픽셀로 그린 연두색 동글이. 진초록 1픽셀 외곽선, 2픽셀 점 눈, 분홍 볼. 모든 도형은 정사각형 픽셀로만.
+## 9. 캐릭터: 픽셀이 — SVG 예비 그림
+진초록 도트 외곽선에 동글동글한 연두색 몸, 머리 위 작은 새싹, 작은 팔다리, 까만 점 눈과 분홍색 볼을 가진 귀여운 픽셀 친구.
 아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).
 
 ### 기본 (basic)
@@ -106,9 +156,9 @@
 <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="픽셀 보물상자" xmlns="http://www.w3.org/2000/svg"><g shape-rendering="crispEdges"><rect x="28" y="28" width="64" height="8" fill="#1F3A2B"/><rect x="20" y="36" width="8" height="8" fill="#1F3A2B"/><rect x="28" y="36" width="64" height="8" fill="#8A5A2B"/><rect x="92" y="36" width="8" height="8" fill="#1F3A2B"/><rect x="12" y="44" width="8" height="8" fill="#1F3A2B"/><rect x="20" y="44" width="24" height="8" fill="#8A5A2B"/><rect x="44" y="44" width="8" height="8" fill="#F2C14E"/><rect x="52" y="44" width="16" height="8" fill="#8A5A2B"/><rect x="68" y="44" width="8" height="8" fill="#F2C14E"/><rect x="76" y="44" width="24" height="8" fill="#8A5A2B"/><rect x="100" y="44" width="8" height="8" fill="#1F3A2B"/><rect x="12" y="52" width="40" height="8" fill="#1F3A2B"/><rect x="52" y="52" width="16" height="16" fill="#F2C14E"/><rect x="68" y="52" width="40" height="8" fill="#1F3A2B"/><rect x="12" y="60" width="8" height="24" fill="#1F3A2B"/><rect x="20" y="60" width="24" height="8" fill="#8A5A2B"/><rect x="44" y="60" width="8" height="8" fill="#1F3A2B"/><rect x="68" y="60" width="8" height="8" fill="#1F3A2B"/><rect x="76" y="60" width="24" height="8" fill="#8A5A2B"/><rect x="100" y="60" width="8" height="24" fill="#1F3A2B"/><rect x="20" y="68" width="32" height="8" fill="#8A5A2B"/><rect x="52" y="68" width="16" height="8" fill="#1F3A2B"/><rect x="68" y="68" width="32" height="8" fill="#8A5A2B"/><rect x="20" y="76" width="80" height="8" fill="#8A5A2B"/><rect x="12" y="84" width="96" height="8" fill="#1F3A2B"/></g></svg>
 ```
 
-### 픽셀 깃발 · 소품
+### 스테이지 깃발 · 소품
 ```svg
-<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="픽셀 깃발" xmlns="http://www.w3.org/2000/svg"><g shape-rendering="crispEdges"><rect x="24" y="8" width="16" height="88" fill="#1F3A2B"/><rect x="40" y="16" width="40" height="8" fill="#E4572E"/><rect x="40" y="24" width="56" height="8" fill="#E4572E"/><rect x="40" y="32" width="72" height="8" fill="#E4572E"/><rect x="40" y="40" width="56" height="8" fill="#E4572E"/><rect x="40" y="48" width="40" height="8" fill="#E4572E"/><rect x="24" y="96" width="32" height="8" fill="#1F3A2B"/><rect x="24" y="104" width="48" height="8" fill="#1F3A2B"/></g></svg>
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="스테이지 깃발" xmlns="http://www.w3.org/2000/svg"><g shape-rendering="crispEdges"><rect x="24" y="8" width="16" height="88" fill="#1F3A2B"/><rect x="40" y="16" width="40" height="8" fill="#E4572E"/><rect x="40" y="24" width="56" height="8" fill="#E4572E"/><rect x="40" y="32" width="72" height="8" fill="#E4572E"/><rect x="40" y="40" width="56" height="8" fill="#E4572E"/><rect x="40" y="48" width="40" height="8" fill="#E4572E"/><rect x="24" y="96" width="32" height="8" fill="#1F3A2B"/><rect x="24" y="104" width="48" height="8" fill="#1F3A2B"/></g></svg>
 ```
 
 ### 착용 예시 (캐릭터 + 착용 아이템 겹치기)
@@ -119,9 +169,9 @@
 ## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
-  --bg:#E9F5D6; --card:#F8FFF0; --primary:#3A7D44; --primary-ink:#FFFFFF; --primary-dark:#1F3A2B;
-  --secondary:#F2C14E; --accent:#E4572E; --ink:#1F3A2B; --line:#1F3A2B; --good:#3A7D44; --bad:#E4572E;
-  --r:0px; --bw:3px; --shadow:4px 4px 0 #1F3A2B; --btn-shadow:4px 4px 0 #1F3A2B;
+  --bg:#E8F5C8; --card:#FFFBE8; --primary:#A8D85C; --primary-ink:#263D24; --primary-dark:#38572E;
+  --secondary:#F5A4A8; --accent:#F6CD46; --ink:#263D24; --line:#38572E; --good:#62B84E; --bad:#E65B59;
+  --r:0px; --bw:3px; --shadow:4px 4px 0 #38572E; --btn-shadow:4px 4px 0 #38572E;
   --fh:'Galmuri11', 'Gowun Dodum', sans-serif; --fb:'Galmuri11', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
@@ -148,10 +198,10 @@
 @keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .char{animation:t-float 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.t-chip,.t-bubble,.t-choice{border-radius:0}.t-card,.t-btn,.t-choice,.t-chip,.t-bubble{border-color:#1F3A2B}.t-btn{border-color:#1F3A2B}.t-title{font-size:1.05em;line-height:1.4}.t-progress{border:3px solid #1F3A2B;border-radius:0}.t-progress span{border-radius:0;background:repeating-linear-gradient(90deg,#3A7D44 0 10px,#2F6A38 10px 12px)}.char svg{image-rendering:pixelated}
+.t-chip,.t-bubble,.t-choice{border-radius:0}.t-card,.t-btn,.t-choice,.t-chip,.t-bubble{border-color:#38572E}.t-btn{border-color:#38572E}.t-title{font-size:1.05em;line-height:1.4}.t-progress{border:3px solid #38572E;border-radius:0}.t-progress span{border-radius:0;background:repeating-linear-gradient(90deg,#A8D85C 0 10px,#8FC447 10px 12px)}.char svg{image-rendering:pixelated}
 ```
 
 ## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
 ```html
-<svg class="decor d1" viewBox="0 0 120 40" shape-rendering="crispEdges"><g fill="#F2C14E" stroke="#1F3A2B" stroke-width="2"><rect x="10" y="10" width="16" height="16"/><rect x="40" y="10" width="16" height="16"/><rect x="70" y="10" width="16" height="16"/></g></svg><svg class="decor d2" viewBox="0 0 120 40" shape-rendering="crispEdges"><g fill="#E4572E"><rect x="10" y="10" width="6" height="6"/><rect x="22" y="10" width="6" height="6"/><rect x="4" y="16" width="30" height="6"/><rect x="10" y="22" width="18" height="6"/><rect x="16" y="28" width="6" height="6"/></g></svg>
+<svg class="decor d1" viewBox="0 0 120 40" shape-rendering="crispEdges"><g fill="#F6CD46" stroke="#38572E" stroke-width="2"><rect x="10" y="10" width="16" height="16"/><rect x="40" y="10" width="16" height="16"/><rect x="70" y="10" width="16" height="16"/></g></svg><svg class="decor d2" viewBox="0 0 120 40" shape-rendering="crispEdges"><g fill="#E65B59"><rect x="10" y="10" width="6" height="6"/><rect x="22" y="10" width="6" height="6"/><rect x="4" y="16" width="30" height="6"/><rect x="10" y="22" width="18" height="6"/><rect x="16" y="28" width="6" height="6"/></g></svg>
 ```
