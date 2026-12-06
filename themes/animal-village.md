@@ -8,6 +8,52 @@
 ## 1. 콘셉트
 작은 동물 마을을 여행하며 문제를 풀면 마을이 하나씩 밝아지는 세계. 모든 것이 말랑하고 둥글며, 따뜻한 크림색 바탕에 딸기우유·민트·꿀색이 포인트가 된다.
 
+## 그림 파일 (가장 먼저 사용)
+이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
+그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
+그림 파일이 없는 아이템이나 소품만 테마 분위기에 맞게 새로 그린다.
+
+### 몽글이 표정 (512×512, 투명 배경. 4장의 크기·위치가 같아서 src만 바꾸면 표정이 바뀜)
+- 기본(basic): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-basic.webp
+- 정답·기쁨(happy): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-happy.webp
+- 오답·갸웃(confused): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-confused.webp
+- 응원(cheer): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-cheer.webp
+
+### 착용 레이어 (512×512, 투명 배경)
+캐릭터 이미지와 같은 크기로 위에 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
+- 꽃 머리핀: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-1.webp
+- 밀짚모자: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-2.webp
+착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+
+### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/dressed.webp
+
+### 아이템 아이콘 (정사각형, 투명 배경)
+- 꽃 머리핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-1.webp
+- 밀짚모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-2.webp
+- 민트 스카프 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-3.webp
+- 아기 당근 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-4.webp
+- 딸기우유 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-5.webp
+- 네잎클로버 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-6.webp
+- 버섯 집 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-7.webp
+- 꽃 화분 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-8.webp
+- 도토리 배지 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-9.webp
+
+### 등장인물 (정사각형, 투명 배경)
+- 다람쥐 친구(친구) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/friend-1-basic.webp
+- 다람쥐 친구(친구) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/friend-1-happy.webp
+- 아기 곰 친구(친구) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/friend-2-basic.webp
+- 아기 곰 친구(친구) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/friend-2-happy.webp
+
+### 배경 (4:3, 가운데가 비어 있음. background-size: cover): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/scene.webp
+
+### 사용 예
+```html
+<div class="hero" style="position:relative;width:200px;aspect-ratio:1">
+  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-basic.webp" alt="몽글이" style="width:100%">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%">
+</div>
+```
+
 ## 2. 색상 팔레트 (역할 · 이름 · 코드)
 - 배경: 크림 `#FFF7EC`
 - 카드: 화이트 `#FFFFFF`
@@ -52,8 +98,8 @@
 - 오답이면 캐릭터가 고개를 좌우로 갸웃(tilt), 화면은 흔들지 않음
 - 버튼은 누르면 4px 아래로 쏙 들어감
 
-## 9. 캐릭터: 몽글이
-분홍빛 토끼 젤리. 긴 귀 두 개, 통통한 물방울 몸, 까만 점 눈, 분홍 볼터치. 진한 코코아색 3px 외곽선.
+## 9. 캐릭터: 몽글이 — SVG 예비 그림
+분홍빛 토끼 젤리. 긴 귀 두 개, 반질반질 윤기 나는 통통한 몸, 까만 점 눈, 분홍 볼터치. 진한 코코아색 외곽선.
 아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).
 
 ### 기본 (basic)

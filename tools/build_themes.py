@@ -21,7 +21,7 @@ BASE_URL = "https://heewonsong1114.github.io/math-app-prompt-maker/themes/"
 EXPRS = [("basic", "기본"), ("happy", "정답·기쁨"), ("confused", "오답·갸웃"), ("cheer", "응원")]
 ROLES = ["배경", "카드", "주색", "보조", "강조", "글자", "선", "정답", "오답"]
 VOCAB_KEYS = ["점수", "단계·레벨", "시작하기", "다음 문제", "정답", "오답", "결과 화면"]
-KINDS = ["착용(머리)", "착용(몸)", "먹이", "소품"]
+KINDS = ["착용(머리)", "착용(몸)", "먹이", "능력", "소품", "보상"]
 
 def svg_wrap(inner, label):
     return f'<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>'
@@ -76,8 +76,18 @@ def load_theme(path):
     for k in VOCAB_KEYS:
         if k not in vk: errs.append(f"세계관 표현 없음: {k}")
     if len(d["items"]) < 4: warns.append("아이템이 4개 미만이에요")
+    adir = os.path.join(OUT, "assets", d["id"])
+    def need_file(f, what):
+        if f and not os.path.isfile(os.path.join(adir, f)): errs.append(f"그림 파일 없음({what}): themes/assets/{d['id']}/{f}")
     for it in d["items"]:
         if it.get("kind") not in KINDS: errs.append(f"아이템 종류 오류: {it.get('name')} → {KINDS} 중 하나")
+        if not it.get("svg") and not it.get("img"): errs.append(f"아이템에 svg나 img가 없음: {it.get('name')}")
+        need_file(it.get("img"), it.get("name")); need_file(it.get("overlay"), it.get("name") + " 착용 레이어")
+    im = d.get("images") or {}
+    for k, f in (im.get("character") or {}).items(): need_file(f, "캐릭터 " + k)
+    need_file(im.get("dressed"), "꾸민 모습"); need_file(im.get("scene"), "배경")
+    for c in d.get("cast", []):
+        for k, f in c.get("img", {}).items(): need_file(f, c["name"] + " " + k)
     blob = json.dumps(d, ensure_ascii=False)
     if re.search(r'<image|href=\\?"http|xlink:href|<script|url\(http', re.sub(r'"css": "[^"]*"', "", blob)):
         errs.append("외부 이미지·스크립트 링크는 쓸 수 없어요(SVG 도형으로 직접 그리기)")
@@ -88,7 +98,9 @@ def load_theme(path):
     t["extra_css"] = d.get("extra_css", ""); t["decor"] = d.get("decor", ""); t["scene"] = strip_svg(d.get("scene", ""))
     svg = {k: strip_svg(v) for k, v in ch["svg"].items()}
     t["char"] = dict(name=ch["name"], desc=ch["desc"], fn=lambda k, svg=svg: svg[k])
-    t["item_list"] = [(it["name"], it["kind"], strip_svg(it["svg"])) for it in d["items"]]
+    t["item_list"] = [(it["name"], it["kind"], strip_svg(it["svg"])) for it in d["items"] if it.get("svg")]
+    t["items_full"] = d["items"]; t["images"] = d.get("images") or {}; t["cast"] = d.get("cast", [])
+    t["has_img"] = bool(t["images"].get("character"))
     return t, errs, warns
 
 def load_all():
@@ -149,6 +161,15 @@ def tokens_css(t):
 def char_svgs(t):
     return {k: svg_wrap(t["char"]["fn"](k), f'{t["char"]["name"]} {lab}') for k, lab in EXPRS}
 
+def rel(t, f):  return f"assets/{t['id']}/{f}"            # 페이지에서 쓰는 상대 주소
+def url(t, f):  return f"{BASE_URL}assets/{t['id']}/{f}"   # AI에게 주는 절대 주소
+
+def char_view(t, sv, k):
+    """그림 파일이 있으면 이미지, 없으면 SVG"""
+    f = (t["images"].get("character") or {}).get(k)
+    if f: return f'<img src="{rel(t, f)}" alt="{html.escape(t["char"]["name"])} {dict(EXPRS)[k]}">'
+    return sv[k]
+
 # ────────────────────────────────────────────────────────────
 #  미리보기 목업 (썸네일도 여기서 찍음)
 # ────────────────────────────────────────────────────────────
@@ -156,10 +177,10 @@ def mock(t, sv):
     v = dict(t["vocab"])
     return f"""
 <div class="mock" id="preview">
-  <div class="t-app screen start" style="{t['bg_css']}">
-    {f'<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{t["scene"]}</svg>' if t.get("scene") else t['decor']}
+  <div class="t-app screen start" style="{t['bg_css']}{f"background:url({rel(t, t['images']['scene'])}) center/cover;" if t['images'].get('scene') else ''}">
+    {'' if t['images'].get('scene') else (f'<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{t["scene"]}</svg>' if t.get("scene") else t['decor'])}
     <div class="start-inner">
-      <div class="char big">{sv['basic']}</div>
+      <div class="char big">{char_view(t, sv, 'basic')}</div>
       <h3 class="t-title" style="font-size:30px;margin:8px 0 4px">극한 나라 여행</h3>
       <p style="margin:0 0 16px">{html.escape(t['char']['name'])}와 함께 떠나요</p>
       <button class="t-btn">{html.escape(v['시작하기'])}</button>
@@ -182,7 +203,7 @@ def mock(t, sv):
       </div>
     </div>
     <div class="talk">
-      <div class="char small">{sv['happy']}</div>
+      <div class="char small">{char_view(t, sv, 'happy')}</div>
       <div class="t-bubble">{html.escape(v['정답'])} ★ +3</div>
     </div>
     <div style="text-align:right"><button class="t-btn">{html.escape(v['다음 문제'])} →</button></div>
@@ -211,8 +232,16 @@ h2{font-family:var(--fh);font-size:24px;margin:38px 0 12px}
 .q{font-size:17px;margin-bottom:12px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .talk{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.char.big svg{width:150px;height:150px}
-.char.small svg{width:84px;height:84px}
+.char.big svg,.char.big img{width:150px;height:150px;display:block;margin:0 auto}
+.char.small svg,.char.small img{width:84px;height:84px;display:block}
+.start-inner{background:color-mix(in srgb, var(--card) 72%, transparent);border-radius:var(--r);padding:16px 22px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.imgs figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:10px;text-align:center}
+.imgs img{width:100%;height:auto;display:block}
+.imgs figcaption b{display:block;font-family:var(--fh);font-weight:400}
+.imgs figcaption span{font-size:12.5px;opacity:.7;word-break:break-all}
+.stack{position:relative}.stack img+img{position:absolute;inset:0}
+.fallback{opacity:.9}.fallback summary{cursor:pointer;font-family:var(--fh);font-size:18px;margin:26px 0 8px}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .decor{position:absolute;pointer-events:none;opacity:.95}
 .decor.d1{width:130px;top:14px;right:14px}
@@ -264,13 +293,46 @@ def worn_svg(t):
     wear = "".join(inner for n, k, inner in t["item_list"] if k.startswith("착용"))
     return svg_wrap(t["char"]["fn"]("happy") + wear, f'{t["char"]["name"]} 착용 예시')
 
+def image_md(t):
+    if not t["has_img"]: return []
+    im = t["images"]; ch = im["character"]; n = t["char"]["name"]
+    L = ["## 그림 파일 (가장 먼저 사용)",
+         "이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src=\"…\">(배경은 CSS background)로 그대로 쓴다.",
+         "그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.",
+         "그림 파일이 없는 아이템이나 소품만 테마 분위기에 맞게 새로 그린다.", "",
+         f"### {n} 표정 (512×512, 투명 배경. 4장의 크기·위치가 같아서 src만 바꾸면 표정이 바뀜)"]
+    L += [f"- {lab}({k}): {url(t, ch[k])}" for k, lab in EXPRS if k in ch]
+    ov = [it for it in t["items_full"] if it.get("overlay")]
+    if ov:
+        L += ["", "### 착용 레이어 (512×512, 투명 배경)",
+              "캐릭터 이미지와 같은 크기로 위에 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다."]
+        L += [f"- {it['name']}: {url(t, it['overlay'])}" for it in ov]
+        L += ["착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다."]
+    if im.get("dressed"): L += ["", f"### 꾸민 모습: {url(t, im['dressed'])}"]
+    L += ["", "### 아이템 아이콘 (정사각형, 투명 배경)"]
+    L += [f"- {it['name']} · {it['kind']}: {url(t, it['img'])}" for it in t["items_full"] if it.get("img")]
+    if t["cast"]:
+        L += ["", "### 등장인물 (정사각형, 투명 배경)"]
+        for c in t["cast"]:
+            L += [f"- {c['name']}({c.get('role','')}) {k}: {url(t, f)}" for k, f in c["img"].items()]
+    if im.get("scene"):
+        L += ["", f"### 배경 (4:3, 가운데가 비어 있음. background-size: cover): {url(t, im['scene'])}"]
+    L += ["", "### 사용 예",
+          "```html",
+          f'<div class="hero" style="position:relative;width:200px;aspect-ratio:1">',
+          f'  <img id="heroFace" src="{url(t, ch["basic"])}" alt="{n}" style="width:100%">',
+          (f'  <img src="{url(t, ov[0]["overlay"])}" alt="" style="position:absolute;inset:0;width:100%">' if ov else ""),
+          "</div>",
+          "```", ""]
+    return L
+
 def spec_md(t, sv, compact=False):
     p = t["palette"]; f = t["fonts"]
     lines = [f"# 디자인 레퍼런스: {t['name']}", "",
       "이 문서는 수학 수업 웹앱을 만들 때 쓰는 디자인 사양이다. 아래 색, 글꼴, 구성 요소 CSS, 캐릭터 SVG를 그대로 가져다 쓰고,",
       "문제 내용과 기능은 사용자의 프롬프트를 따른다.", "",
       f"- 미리보기 페이지: {BASE_URL}{t['id']}.html", "",
-      "## 1. 콘셉트", t["concept"], "",
+      "## 1. 콘셉트", t["concept"], ""] + image_md(t) + [
       "## 2. 색상 팔레트 (역할 · 이름 · 코드)"]
     lines += [f"- {r}: {n} `{h}`" for r, n, h in p]
     lines += ["", "## 3. 글꼴",
@@ -282,7 +344,7 @@ def spec_md(t, sv, compact=False):
     lines += ["## 5. 꼭 지킬 것"] + [f"- {x}" for x in t["dos"]] + ["", "## 6. 피할 것"] + [f"- {x}" for x in t["donts"]]
     lines += ["", "## 7. 세계관 표현 (일반 표현 → 이 테마에서)"] + [f"- {a} → {b}" for a, b in t["vocab"]]
     lines += ["", "## 8. 움직임"] + [f"- {x}" for x in t["motion"]]
-    lines += ["", f"## 9. 캐릭터: {t['char']['name']}", t["char"]["desc"],
+    lines += ["", f"## 9. 캐릭터: {t['char']['name']}" + (" — SVG 예비 그림" if t["has_img"] else ""), t["char"]["desc"],
       "아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).", ""]
     for k, lab in EXPRS:
         lines += [f"### {lab} ({k})", "```svg", sv[k], "```", ""]
@@ -300,6 +362,33 @@ def spec_md(t, sv, compact=False):
         lines += ["## 13. 배경 장면 SVG (시작 화면·캐릭터 화면 배경, viewBox 0 0 400 300, preserveAspectRatio=\"xMidYMid slice\"로 화면을 꽉 채움)",
                   "```svg", f'<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">{t["scene"]}</svg>', "```", ""]
     return "\n".join(lines)
+
+def image_section(t):
+    """그림 파일이 있는 테마: 캐릭터·착용·아이템·등장인물·배경 이미지 블록"""
+    if not t["has_img"]: return ""
+    im = t["images"]; ch = im["character"]; name = html.escape(t["char"]["name"])
+    fig = lambda src, b, sub="": f'<figure><img src="{src}" alt="{html.escape(b)}" loading="lazy"><figcaption><b>{html.escape(b)}</b>{f"<span>{html.escape(sub)}</span>" if sub else ""}</figcaption></figure>'
+    faces = "".join(fig(rel(t, ch[k]), lab, ch[k]) for k, lab in EXPRS if k in ch)
+    overlays = [it for it in t["items_full"] if it.get("overlay")]
+    wear = ""
+    if overlays:
+        layers = "".join(f'<img src="{rel(t, it["overlay"])}" alt="">' for it in overlays[-1:])
+        wear += f'<figure><div class="stack"><img src="{rel(t, ch["basic"])}" alt="{name}">{layers}</div><figcaption><b>착용 레이어 겹치기</b><span>{html.escape(overlays[-1]["name"])}</span></figcaption></figure>'
+        wear += "".join(fig(rel(t, it["overlay"]), it["name"] + " 착용 레이어", it["overlay"]) for it in overlays)
+    if im.get("dressed"): wear += fig(rel(t, im["dressed"]), "꾸민 모습", im["dressed"])
+    items = "".join(fig(rel(t, it["img"]), it["name"], it["kind"]) for it in t["items_full"] if it.get("img"))
+    cast = "".join(fig(rel(t, f), f'{c["name"]} {k}', c.get("role", "")) for c in t["cast"] for k, f in c["img"].items())
+    scene = f'<figure style="grid-column:1/-1"><img src="{rel(t, im["scene"])}" alt="배경"><figcaption><b>배경</b><span>{im["scene"]}</span></figcaption></figure>' if im.get("scene") else ""
+    return f"""
+  <h2>그림 파일 · 캐릭터 {name}</h2>
+  <p>그림은 이미지 주소로 바로 쓸 수 있습니다. 표정 4장은 크기와 위치가 같아서 표정만 바꿔 끼우면 됩니다.</p>
+  <div class="imgs">{faces}</div>
+  {f'<h2>착용 · 꾸민 모습</h2><p>착용 레이어는 캐릭터 그림 위에 같은 크기로 겹치면 입은 모습이 됩니다.</p><div class="imgs">{wear}</div>' if wear else ''}
+  <h2>아이템</h2>
+  <div class="imgs">{items}</div>
+  {f'<h2>등장인물</h2><div class="imgs">{cast}</div>' if cast else ''}
+  {f'<h2>배경</h2><div class="imgs">{scene}</div>' if scene else ''}
+"""
 
 def page(t):
     sv = char_svgs(t); f = t["fonts"]
@@ -328,7 +417,7 @@ def page(t):
 <body style="{t['bg_css']}">
 <div class="wrap">
   <header class="hero">
-    <div class="char big">{sv['cheer']}</div>
+    <div class="char big">{char_view(t, sv, 'cheer')}</div>
     <div>
       <h1>{html.escape(t['name'])}</h1>
       <p>{html.escape(t['concept'])}</p>
@@ -345,16 +434,19 @@ def page(t):
   <h2>미리보기</h2>
   {mock(t, sv)}
 
-  <h2>캐릭터 · {html.escape(t['char']['name'])}</h2>
+  {image_section(t)}
+  {'<details class="fallback"><summary>SVG 예비 그림 (그림 파일을 불러오지 못할 때 사용)</summary>' if t["has_img"] else ''}
+  <h2>캐릭터 · {html.escape(t['char']['name'])}{' (SVG)' if t["has_img"] else ''}</h2>
   <p>{html.escape(t['char']['desc'])}</p>
   <div class="chars">{chars}</div>
 
-  <h2>아이템 · 상점과 꾸미기용</h2>
+  <h2>아이템{' (SVG)' if t["has_img"] else ' · 상점과 꾸미기용'}</h2>
   <p>착용 아이템은 캐릭터와 같은 좌표로 그려져 있어 겹쳐 놓기만 하면 바로 입혀집니다.</p>
   <div class="items">
     <figure class="worn">{worn_svg(t)}<figcaption>착용 예시</figcaption></figure>
     {"".join(f'<figure>{item_card_svg(t, n, k, inner)}<figcaption><b>{html.escape(n)}</b><span>{html.escape(k)}</span></figcaption></figure>' for n, k, inner in t["item_list"])}
   </div>
+  {'</details>' if t["has_img"] else ''}
 
   <h2>색상 팔레트</h2>
   <div class="pal">{pal}</div>
@@ -440,6 +532,18 @@ a{{color:#1A3F8F}}
 </html>
 """
 
+def image_summary(t):
+    if not t["has_img"]: return []
+    im = t["images"]; ch = im["character"]
+    out = [f"{t['char']['name']} 표정 이미지(512×512 투명, 4장 위치 동일 → src만 바꿈): " + ", ".join(f"{lab} {url(t, ch[k])}" for k, lab in EXPRS if k in ch)]
+    ov = [it for it in t["items_full"] if it.get("overlay")]
+    if ov: out.append("착용 레이어(캐릭터 이미지 위에 같은 크기로 겹침): " + ", ".join(f"{it['name']} {url(t, it['overlay'])}" for it in ov))
+    if im.get("dressed"): out.append(f"꾸민 모습: {url(t, im['dressed'])}")
+    out.append("아이템 아이콘: " + ", ".join(f"{it['name']} {url(t, it['img'])}" for it in t["items_full"] if it.get("img")))
+    if t["cast"]: out.append("등장인물: " + ", ".join(f"{c['name']} {k} {url(t, f)}" for c in t["cast"] for k, f in c["img"].items()))
+    if im.get("scene"): out.append(f"배경(4:3, background-size:cover): {url(t, im['scene'])}")
+    return out
+
 def main():
     global THEMES_
     THEMES_ = load_all()
@@ -457,8 +561,9 @@ def main():
                                   f"글꼴: 제목 {t['fonts']['head']}, 본문 {t['fonts']['body']} ({t['fonts']['css']})",
                                   f"모양: 모서리 {t['radius']}, 테두리 {t['bw']}, 카드 그림자 {t['shadow']}",
                                   f"캐릭터 {t['char']['name']}: {t['char']['desc']}",
-                                  f"{t['char']['name']} 전용 아이템(사양 문서에 SVG 코드 있음): " + ", ".join(f"{n}({k})" for n, k, _ in t['item_list']),
-                                  "세계관 표현: " + ", ".join(f"{a}→{b}" for a, b in t["vocab"])]))
+                                  f"{t['char']['name']} 전용 아이템: " + ", ".join(f"{it['name']}({it['kind']})" for it in t['items_full']),
+                                  "세계관 표현: " + ", ".join(f"{a}→{b}" for a, b in t["vocab"])] + image_summary(t),
+                         hasImages=t["has_img"]))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(gallery())
     open(os.path.join(OUT, "themes.json"), "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1))
     open(os.path.join(OUT, "themes.js"), "w", encoding="utf-8").write(

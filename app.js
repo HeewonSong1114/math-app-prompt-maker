@@ -404,6 +404,7 @@ function buildPrompt(){
 
   if(th){
     line(`# 테마와 꾸미기 (가장 중요하게 반영): ${th.label}`);
+    if(th.hasImages) bullets(PROMPT.themeImages);
     if(S.specMode==="file"){
       bullets(PROMPT.themeFile.map(t => t.replace("{PAGE}", th.page)));
     } else if(S.specMode==="link"){
