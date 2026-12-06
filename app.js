@@ -400,11 +400,11 @@ function buildPrompt(){
   if(level || S.devices.length || S.grouping || S.duration || S.n4.trim()){
     line(`# 학습자 수준과 사용 환경`);
     if(level) bullets(level.req);
-    if(S.devices.includes("phone") || S.devices.includes("tablet")) line(`- 터치 화면에서 쓰기 편하도록 버튼과 입력 영역을 충분히 크게 만들 것`);
-    if(S.devices.includes("board")) line(`- 전자칠판에 띄웠을 때 교실 뒤에서도 보이도록 핵심 내용의 글씨를 크게 할 것`);
-    if(S.grouping==="team"||S.grouping==="pair") line(`- 여러 학생이 한 화면을 함께 보며 이야기 나누기 좋게 구성할 것`);
-    if(S.grouping==="whole") line(`- 학급 전체가 큰 화면 하나를 함께 보며 참여하는 상황을 고려할 것`);
-    if(S.duration) line(`- 전체 활동이 ${find(DURATION,S.duration).label} 안에 끝나도록 분량을 조절할 것`);
+    if(S.devices.includes("phone") || S.devices.includes("tablet")) line(`- ${PROMPT.env.touch}`);
+    if(S.devices.includes("board")) line(`- ${PROMPT.env.board}`);
+    if(S.grouping==="team"||S.grouping==="pair") line(`- ${PROMPT.env.group}`);
+    if(S.grouping==="whole") line(`- ${PROMPT.env.whole}`);
+    if(S.duration) line(`- ${PROMPT.env.duration.replace("{TIME}", find(DURATION,S.duration).label)}`);
     if(S.n4.trim()) line(`- 추가 정보: ${S.n4.trim()}`);
     line("");
   }
@@ -416,22 +416,22 @@ function buildPrompt(){
 
   line(`# 기술 조건`);
   const tech = [];
-  if(S.appType==="single") tech.push("HTML, CSS, JavaScript를 하나의 index.html 파일에 모두 담아, 파일을 열기만 하면 바로 실행되게 할 것", "빌드 과정이나 설치가 필요 없게 할 것");
-  if(S.appType==="static") tech.push("index.html, style.css, script.js로 파일을 나누고, 각 파일의 전체 내용을 따로 제시할 것", "빌드 과정 없이 GitHub Pages에 올리면 바로 실행되게 할 것");
-  if(S.appType==="react") tech.push("React 함수형 컴포넌트 하나로 작성하고, 상태 관리는 React 훅으로 할 것", "추가 설치가 필요한 라이브러리는 최소화할 것");
+  if(S.appType==="single") tech.push(...PROMPT.tech.single);
+  if(S.appType==="static") tech.push(...PROMPT.tech.static);
+  if(S.appType==="react") tech.push(...PROMPT.tech.react);
   const gasLater = (S.appType==="gas" || S.storage==="collect") && S.gasMode!=="now";
   if(gasLater) tech.push(...GAS_LATER);
-  if(S.appType==="gas" && !gasLater) tech.push("Google Apps Script 웹앱으로 만들 것: 서버 코드(Code.gs)와 화면(index.html)을 각각 전체 코드로 제시할 것", "Code.gs의 doGet으로 화면을 띄우고, google.script.run으로 학생 응답을 현재 스프레드시트의 시트에 한 줄씩 기록할 것", "기록할 열(제출 시각, 번호 또는 별명, 응답, 점수 등)과 시트 이름을 명확히 정하고, 시트가 없으면 자동으로 만들 것", "코드 아래에 구글 시트에서 Apps Script를 열고 웹 앱으로 배포하는 과정을 단계별로 안내할 것");
-  if(S.storage==="none") tech.push("데이터 저장 기능은 넣지 말고, 새로고침하면 처음 상태로 돌아가게 할 것");
-  if(S.storage==="local") tech.push("학생의 진행 상황과 기록은 localStorage에 저장하고, 기록 초기화 버튼을 둘 것");
-  if(S.storage==="collect" && S.appType!=="gas" && !gasLater) tech.push("학생 결과는 Google Apps Script를 통해 교사의 구글 시트에 저장할 것: 화면 코드와 함께 Apps Script 코드(Code.gs)를 제시하고, 웹 앱 URL을 넣을 자리를 코드 위쪽 상수로 비워 둘 것");
-  if(S.storage==="realtime") tech.push("실시간 데이터 공유는 Firebase(Firestore 또는 Realtime Database)를 사용하고, 설정값을 넣을 자리를 코드 위쪽에 비워 둘 것", "Firebase 프로젝트 생성, 설정값 복사, 보안 규칙 설정 방법을 단계별로 안내하고, 학생 누구나 데이터를 지울 수 없는 보안 규칙 예시를 함께 줄 것");
+  if(S.appType==="gas" && !gasLater) tech.push(...PROMPT.tech.gasNow);
+  if(S.storage==="none") tech.push(...PROMPT.tech.storageNone);
+  if(S.storage==="local") tech.push(...PROMPT.tech.storageLocal);
+  if(S.storage==="collect" && S.appType!=="gas" && !gasLater) tech.push(...PROMPT.tech.collectOnly);
+  if(S.storage==="realtime") tech.push(...PROMPT.tech.realtime);
   if(ai){
     if(S.appType==="single" || gasLater) tech.push(...ai.single);
-    if(S.appType==="react" && ["claude","chatgpt","gemini"].includes(S.ai)) tech.push(`${ai.label} 화면에서 바로 미리보기할 수 있는 React 컴포넌트로 작성할 것`);
+    if(S.appType==="react" && ["claude","chatgpt","gemini"].includes(S.ai)) tech.push(PROMPT.tech.reactPreview.replace("{AI}", ai.label));
     tech.push(...ai.common);
   }
-  if((S.appType==="gas" || S.storage==="collect") && !gasLater) tech.push("AI 미리보기나 일반 브라우저처럼 Apps Script 밖에서 열었을 때도 화면이 동작하도록, 저장 기능만 건너뛰는 ‘미리보기 모드’를 넣을 것");
+  if((S.appType==="gas" || S.storage==="collect") && !gasLater) tech.push(...PROMPT.tech.previewMode);
   PROMPT.techCommon.forEach((t,i) => tech.push(t + (i===0 && S.storage==="realtime" ? " (Firebase 설정값 제외)" : "")));
   bullets(tech);
   line("");
