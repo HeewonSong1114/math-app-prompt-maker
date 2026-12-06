@@ -1,0 +1,204 @@
+{
+ "id": "magic-academy",
+ "order": 7,
+ "name": "별빛 수학 아카데미",
+ "short": "수학 주문으로 장난꾸러기 어둠의 마법사들을 물리치는 마법 학교",
+ "concept": "햇살과 별빛 마법이 가득한 학교에서는 수학의 원리가 특별한 마법 주문이 된다. 장난꾸러기 어둠의 마법사들이 학교 곳곳에 마법을 걸어 놓자, 학생은 견습 마법사가 되어 수학 문제를 풀고 올바른 주문을 완성해 학교의 평화를 되찾는다.",
+ "palette": [
+  {
+   "role": "배경",
+   "name": "라벤더 밀크",
+   "hex": "#F3EDFF"
+  },
+  {
+   "role": "카드",
+   "name": "바닐라 크림",
+   "hex": "#FFF8E7"
+  },
+  {
+   "role": "주색",
+   "name": "별빛 라벤더",
+   "hex": "#A58AE8"
+  },
+  {
+   "role": "보조",
+   "name": "마법 하늘색",
+   "hex": "#92CDED"
+  },
+  {
+   "role": "강조",
+   "name": "금빛 별",
+   "hex": "#FFD36B"
+  },
+  {
+   "role": "글자",
+   "name": "딥 플럼",
+   "hex": "#352343"
+  },
+  {
+   "role": "선",
+   "name": "진한 보라",
+   "hex": "#513568"
+  },
+  {
+   "role": "정답",
+   "name": "마법 민트",
+   "hex": "#65C99A"
+  },
+  {
+   "role": "오답",
+   "name": "코랄 레드",
+   "hex": "#E87985"
+  }
+ ],
+ "primary_ink": "#352343",
+ "primary_dark": "#7E63C9",
+ "fonts": {
+  "head": "Jua",
+  "body": "Gowun Dodum",
+  "css": "https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap"
+ },
+ "radius": "20px",
+ "bw": "2.5px",
+ "shadow": "0 6px 0 #DCCEF7",
+ "btn_shadow": "0 5px 0 #7E63C9",
+ "bg_css": "background-color:#F3EDFF;background-image:radial-gradient(#E2D7FB 1.4px, transparent 1.6px);background-size:24px 24px;",
+ "extra_css": ".t-card,.t-choice,.t-chip,.t-bubble{border-color:#CDBDF0}.t-progress span{background:linear-gradient(90deg,#A58AE8,#92CDED)}.t-progress{background:#E6DDFA}",
+ "decor": "<svg class='decor d1' viewBox='0 0 120 50'><path d='M90 6 l4 9 10 1.5 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1.5z' fill='#FFD36B' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M40 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z' fill='#92CDED'/></svg><svg class='decor d2' viewBox='0 0 120 40'><path d='M20 30 a14 14 0 1 0 14 -18 a11 11 0 1 1 -14 18z' fill='#FFD36B'/><path d='M80 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z' fill='#A58AE8'/></svg>",
+ "scene": "",
+ "character": {
+  "name": "루미",
+  "desc": "분홍 머리를 양옆으로 묶은 꼬마 견습 마법사. 크림색 원피스에 보라 리본과 금빛 별 브로치, 별 지팡이를 들었고 진한 보라색 외곽선으로 그렸다.",
+  "svg": {
+   "basic": "<ellipse cx='60' cy='112' rx='26' ry='4' fill='#000' opacity='.08'/><path d='M84 30 L104 6' stroke='#513568' stroke-width='0' /><line x1='86' y1='94' x2='98' y2='52' stroke='#B97A4A' stroke-width='4' stroke-linecap='round'/><path d='M98 40 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.5 -7 3.5 1.5 -7.5 -5.5 -5 7.5 -1z' fill='#FFD36B' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M28 54 C22 72 28 84 36 82 C30 74 32 64 36 58Z M92 54 C98 72 92 84 84 82 C90 74 88 64 84 58Z' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><rect x='46' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><rect x='64' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><path d='M40 100 L46 76 H74 L80 100Z' fill='#FFF1DC' stroke='#513568' stroke-width='2.5' stroke-linejoin='round'/><circle cx='60' cy='50' r='28' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><path d='M36 54 Q36 34 60 32 Q84 34 84 54 Q84 72 60 72 Q36 72 36 54Z' fill='#FFF1E6'/><path d='M34 48 Q40 26 60 24 Q82 26 86 48 Q76 40 70 34 Q66 42 58 40 Q52 34 46 42 Q40 40 34 48Z' fill='#F6A9BD' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M48 78 L60 82 L72 78 L72 88 L60 84 L48 88Z' fill='#B69BEE' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M60 79 l2 4 4.4 .6 -3.2 3 .8 4.4 -4 -2.2 -4 2.2 .8 -4.4 -3.2 -3 4.4 -.6z' fill='#FFD36B'/><ellipse cx='45' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><ellipse cx='75' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><circle cx='50' cy='50' r='3.6' fill='#352343'/><circle cx='51.2' cy='48.8' r='1.1' fill='#fff'/><circle cx='70' cy='50' r='3.6' fill='#352343'/><circle cx='71.2' cy='48.8' r='1.1' fill='#fff'/><path d='M56 57 Q60 61 64 57' stroke='#352343' stroke-width='2.2' fill='none' stroke-linecap='round'/>",
+   "happy": "<ellipse cx='60' cy='112' rx='26' ry='4' fill='#000' opacity='.08'/><path d='M84 30 L104 6' stroke='#513568' stroke-width='0' /><line x1='86' y1='94' x2='98' y2='52' stroke='#B97A4A' stroke-width='4' stroke-linecap='round'/><path d='M98 40 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.5 -7 3.5 1.5 -7.5 -5.5 -5 7.5 -1z' fill='#FFD36B' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M28 54 C22 72 28 84 36 82 C30 74 32 64 36 58Z M92 54 C98 72 92 84 84 82 C90 74 88 64 84 58Z' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><rect x='46' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><rect x='64' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><path d='M40 100 L46 76 H74 L80 100Z' fill='#FFF1DC' stroke='#513568' stroke-width='2.5' stroke-linejoin='round'/><circle cx='60' cy='50' r='28' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><path d='M36 54 Q36 34 60 32 Q84 34 84 54 Q84 72 60 72 Q36 72 36 54Z' fill='#FFF1E6'/><path d='M34 48 Q40 26 60 24 Q82 26 86 48 Q76 40 70 34 Q66 42 58 40 Q52 34 46 42 Q40 40 34 48Z' fill='#F6A9BD' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M48 78 L60 82 L72 78 L72 88 L60 84 L48 88Z' fill='#B69BEE' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M60 79 l2 4 4.4 .6 -3.2 3 .8 4.4 -4 -2.2 -4 2.2 .8 -4.4 -3.2 -3 4.4 -.6z' fill='#FFD36B'/><ellipse cx='45' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><ellipse cx='75' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><path d='M46 51 Q50 46 54 51' fill='none' stroke='#352343' stroke-width='2.4' stroke-linecap='round'/><path d='M66 51 Q70 46 74 51' fill='none' stroke='#352343' stroke-width='2.4' stroke-linecap='round'/><path d='M55 56 Q60 65 65 56Z' fill='#352343'/><path d='M100 14 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z' fill='#FFD36B'/>",
+   "confused": "<ellipse cx='60' cy='112' rx='26' ry='4' fill='#000' opacity='.08'/><path d='M84 30 L104 6' stroke='#513568' stroke-width='0' /><line x1='86' y1='94' x2='98' y2='52' stroke='#B97A4A' stroke-width='4' stroke-linecap='round'/><path d='M98 40 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.5 -7 3.5 1.5 -7.5 -5.5 -5 7.5 -1z' fill='#FFD36B' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M28 54 C22 72 28 84 36 82 C30 74 32 64 36 58Z M92 54 C98 72 92 84 84 82 C90 74 88 64 84 58Z' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><rect x='46' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><rect x='64' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><path d='M40 100 L46 76 H74 L80 100Z' fill='#FFF1DC' stroke='#513568' stroke-width='2.5' stroke-linejoin='round'/><circle cx='60' cy='50' r='28' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><path d='M36 54 Q36 34 60 32 Q84 34 84 54 Q84 72 60 72 Q36 72 36 54Z' fill='#FFF1E6'/><path d='M34 48 Q40 26 60 24 Q82 26 86 48 Q76 40 70 34 Q66 42 58 40 Q52 34 46 42 Q40 40 34 48Z' fill='#F6A9BD' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M48 78 L60 82 L72 78 L72 88 L60 84 L48 88Z' fill='#B69BEE' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M60 79 l2 4 4.4 .6 -3.2 3 .8 4.4 -4 -2.2 -4 2.2 .8 -4.4 -3.2 -3 4.4 -.6z' fill='#FFD36B'/><ellipse cx='45' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><ellipse cx='75' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><circle cx='50' cy='50' r='3.6' fill='#352343'/><circle cx='51.2' cy='48.8' r='1.1' fill='#fff'/><circle cx='70' cy='51' r='3.6' fill='#352343'/><circle cx='71.2' cy='49.8' r='1.1' fill='#fff'/><ellipse cx='60' cy='59' rx='2' ry='2.6' fill='#352343'/><text x='100' y='26' font-family='sans-serif' font-weight='700' font-size='20' fill='#A58AE8' text-anchor='middle'>?</text>",
+   "cheer": "<ellipse cx='60' cy='112' rx='26' ry='4' fill='#000' opacity='.08'/><path d='M84 30 L104 6' stroke='#513568' stroke-width='0' /><line x1='86' y1='94' x2='98' y2='52' stroke='#B97A4A' stroke-width='4' stroke-linecap='round'/><path d='M98 40 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.5 -7 3.5 1.5 -7.5 -5.5 -5 7.5 -1z' fill='#FFD36B' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M28 54 C22 72 28 84 36 82 C30 74 32 64 36 58Z M92 54 C98 72 92 84 84 82 C90 74 88 64 84 58Z' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><rect x='46' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><rect x='64' y='98' width='10' height='12' rx='3' fill='#8A5A5A' stroke='#513568' stroke-width='2.5'/><path d='M40 100 L46 76 H74 L80 100Z' fill='#FFF1DC' stroke='#513568' stroke-width='2.5' stroke-linejoin='round'/><circle cx='60' cy='50' r='28' fill='#F6A9BD' stroke='#513568' stroke-width='2.5'/><path d='M36 54 Q36 34 60 32 Q84 34 84 54 Q84 72 60 72 Q36 72 36 54Z' fill='#FFF1E6'/><path d='M34 48 Q40 26 60 24 Q82 26 86 48 Q76 40 70 34 Q66 42 58 40 Q52 34 46 42 Q40 40 34 48Z' fill='#F6A9BD' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M48 78 L60 82 L72 78 L72 88 L60 84 L48 88Z' fill='#B69BEE' stroke='#513568' stroke-width='2' stroke-linejoin='round'/><path d='M60 79 l2 4 4.4 .6 -3.2 3 .8 4.4 -4 -2.2 -4 2.2 .8 -4.4 -3.2 -3 4.4 -.6z' fill='#FFD36B'/><ellipse cx='45' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><ellipse cx='75' cy='57' rx='5' ry='3' fill='#F7A1A8' opacity='.8'/><path d='M46 51 Q50 46 54 51' fill='none' stroke='#352343' stroke-width='2.4' stroke-linecap='round'/><circle cx='70' cy='50' r='3.6' fill='#352343'/><circle cx='71.2' cy='48.8' r='1.1' fill='#fff'/><path d='M55 56 Q60 63 65 56' stroke='#352343' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M100 26 c-5 -5 -12 0 -6 6 l6 6 6 -6 c6 -6 -1 -11 -6 -6z' fill='#E87985'/>"
+  }
+ },
+ "images": {
+  "character": {
+   "basic": "char-basic.webp",
+   "happy": "char-happy.webp",
+   "confused": "char-confused.webp",
+   "cheer": "char-cheer.webp"
+  },
+  "dressed": "dressed.webp",
+  "scene": "scene.webp"
+ },
+ "items": [
+  {
+   "name": "별빛 고깔모자",
+   "kind": "착용(머리)",
+   "img": "item-1.webp",
+   "overlay": "wear-1.webp",
+   "layer": "front"
+  },
+  {
+   "name": "초승달 머리핀",
+   "kind": "착용(머리)",
+   "img": "item-2.webp"
+  },
+  {
+   "name": "별자리 망토",
+   "kind": "착용(몸)",
+   "img": "item-3.webp",
+   "overlay": "wear-3.webp",
+   "layer": "back"
+  },
+  {
+   "name": "마법 쿠키",
+   "kind": "먹이",
+   "img": "item-4.webp"
+  },
+  {
+   "name": "무지개 물약",
+   "kind": "먹이",
+   "img": "item-5.webp"
+  },
+  {
+   "name": "수정 지팡이",
+   "kind": "능력",
+   "img": "item-6.webp"
+  },
+  {
+   "name": "주문서",
+   "kind": "능력",
+   "img": "item-7.webp"
+  },
+  {
+   "name": "수정 구슬",
+   "kind": "소품",
+   "img": "item-8.webp"
+  },
+  {
+   "name": "별 배지",
+   "kind": "보상",
+   "img": "item-9.webp"
+  }
+ ],
+ "cast": [
+  {
+   "name": "심술콩",
+   "role": "어둠의 마법사",
+   "img": {
+    "기본": "enemy-1-basic.webp",
+    "패배": "enemy-1-defeat.webp"
+   }
+  },
+  {
+   "name": "그늘몽",
+   "role": "어둠의 마법사",
+   "img": {
+    "기본": "enemy-2-basic.webp",
+    "패배": "enemy-2-defeat.webp"
+   }
+  }
+ ],
+ "vocab": [
+  {
+   "from": "점수",
+   "to": "마나 별"
+  },
+  {
+   "from": "단계·레벨",
+   "to": "마법 교실"
+  },
+  {
+   "from": "시작하기",
+   "to": "수업 시작!"
+  },
+  {
+   "from": "다음 문제",
+   "to": "다음 주문"
+  },
+  {
+   "from": "정답",
+   "to": "주문 성공!"
+  },
+  {
+   "from": "오답",
+   "to": "주문이 빗나갔어, 다시!"
+  },
+  {
+   "from": "결과 화면",
+   "to": "오늘의 마법 성적표"
+  }
+ ],
+ "motion": [
+  "정답이면 지팡이 끝에서 금빛 별이 퐁 터지고, 어둠의 마법사가 보랏빛 연기와 함께 작은 별로 변함",
+  "오답이면 지팡이 끝에서 작은 연기가 피어오르고 루미가 고개를 갸웃",
+  "어둠의 마법사는 화면 위쪽에서 좌우로 천천히 둥실둥실",
+  "레벨이 오르면 화면 가장자리에 별가루가 반짝이며 내려옴"
+ ],
+ "dos": [
+  "라벤더·바닐라 크림 바탕에 금빛 별 포인트",
+  "둥근 SD 그림체와 진한 보라색 외곽선",
+  "어둠의 마법사도 무섭지 않고 심술궂게 귀엽게"
+ ],
+ "donts": [
+  "밤하늘·음산한 성 같은 어두운 배경",
+  "번개 흉터, 둥근 안경, 기숙사 문장 같은 유명 작품 요소",
+  "무기·폭력적인 공격 표현"
+ ]
+}

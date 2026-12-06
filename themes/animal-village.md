@@ -20,9 +20,10 @@
 - 응원(cheer): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-cheer.webp
 
 ### 착용 레이어 (512×512, 투명 배경)
-캐릭터 이미지와 같은 크기로 위에 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
-- 꽃 머리핀: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-1.webp
-- 밀짚모자: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-2.webp
+캐릭터 이미지와 같은 크기·같은 위치로 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
+‘앞 레이어’는 캐릭터 이미지 위(z-index 높게), ‘뒤 레이어’는 캐릭터 이미지 아래(z-index 낮게)에 깐다.
+- 꽃 머리핀 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-1.webp
+- 밀짚모자 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-2.webp
 착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
 
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/dressed.webp
@@ -49,8 +50,9 @@
 ### 사용 예
 ```html
 <div class="hero" style="position:relative;width:200px;aspect-ratio:1">
-  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-basic.webp" alt="몽글이" style="width:100%">
-  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%">
+  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/char-basic.webp" alt="몽글이" style="position:relative;z-index:1;width:100%">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/wear-2.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
 </div>
 ```
 

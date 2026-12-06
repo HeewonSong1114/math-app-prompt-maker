@@ -240,7 +240,7 @@ h2{font-family:var(--fh);font-size:24px;margin:38px 0 12px}
 .imgs img{width:100%;height:auto;display:block}
 .imgs figcaption b{display:block;font-family:var(--fh);font-weight:400}
 .imgs figcaption span{font-size:12.5px;opacity:.7;word-break:break-all}
-.stack{position:relative}.stack img+img{position:absolute;inset:0}
+.stack{position:relative;aspect-ratio:1}.stack img{position:absolute;inset:0}
 .fallback{opacity:.9}.fallback summary{cursor:pointer;font-family:var(--fh);font-size:18px;margin:26px 0 8px}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .decor{position:absolute;pointer-events:none;opacity:.95}
@@ -305,8 +305,9 @@ def image_md(t):
     ov = [it for it in t["items_full"] if it.get("overlay")]
     if ov:
         L += ["", "### 착용 레이어 (512×512, 투명 배경)",
-              "캐릭터 이미지와 같은 크기로 위에 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다."]
-        L += [f"- {it['name']}: {url(t, it['overlay'])}" for it in ov]
+              "캐릭터 이미지와 같은 크기·같은 위치로 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.",
+              "‘앞 레이어’는 캐릭터 이미지 위(z-index 높게), ‘뒤 레이어’는 캐릭터 이미지 아래(z-index 낮게)에 깐다."]
+        L += [f"- {it['name']} ({'뒤 레이어' if it.get('layer') == 'back' else '앞 레이어'}): {url(t, it['overlay'])}" for it in ov]
         L += ["착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다."]
     if im.get("dressed"): L += ["", f"### 꾸민 모습: {url(t, im['dressed'])}"]
     L += ["", "### 아이템 아이콘 (정사각형, 투명 배경)"]
@@ -320,8 +321,8 @@ def image_md(t):
     L += ["", "### 사용 예",
           "```html",
           f'<div class="hero" style="position:relative;width:200px;aspect-ratio:1">',
-          f'  <img id="heroFace" src="{url(t, ch["basic"])}" alt="{n}" style="width:100%">',
-          (f'  <img src="{url(t, ov[0]["overlay"])}" alt="" style="position:absolute;inset:0;width:100%">' if ov else ""),
+          f'  <img id="heroFace" src="{url(t, ch["basic"])}" alt="{n}" style="position:relative;z-index:1;width:100%">',
+          *[f'  <img src="{url(t, it["overlay"])}" alt="" style="position:absolute;inset:0;width:100%;z-index:{0 if it.get("layer") == "back" else 2}">' for it in ov],
           "</div>",
           "```", ""]
     return L
@@ -372,9 +373,10 @@ def image_section(t):
     overlays = [it for it in t["items_full"] if it.get("overlay")]
     wear = ""
     if overlays:
-        layers = "".join(f'<img src="{rel(t, it["overlay"])}" alt="">' for it in overlays[-1:])
-        wear += f'<figure><div class="stack"><img src="{rel(t, ch["basic"])}" alt="{name}">{layers}</div><figcaption><b>착용 레이어 겹치기</b><span>{html.escape(overlays[-1]["name"])}</span></figcaption></figure>'
-        wear += "".join(fig(rel(t, it["overlay"]), it["name"] + " 착용 레이어", it["overlay"]) for it in overlays)
+        back = [it for it in overlays if it.get("layer") == "back"]; front = [it for it in overlays if it.get("layer") != "back"]
+        stack = "".join(f'<img src="{rel(t, it["overlay"])}" alt="">' for it in back) + f'<img src="{rel(t, ch["basic"])}" alt="{name}">' + "".join(f'<img src="{rel(t, it["overlay"])}" alt="">' for it in front)
+        wear += f'<figure><div class="stack">{stack}</div><figcaption><b>착용 레이어 겹치기</b><span>{html.escape(", ".join(it["name"] for it in overlays))}</span></figcaption></figure>'
+        wear += "".join(fig(rel(t, it["overlay"]), it["name"] + " 착용 레이어", ("뒤 레이어 · " if it.get("layer") == "back" else "앞 레이어 · ") + it["overlay"]) for it in overlays)
     if im.get("dressed"): wear += fig(rel(t, im["dressed"]), "꾸민 모습", im["dressed"])
     items = "".join(fig(rel(t, it["img"]), it["name"], it["kind"]) for it in t["items_full"] if it.get("img"))
     cast = "".join(fig(rel(t, f), f'{c["name"]} {k}', c.get("role", "")) for c in t["cast"] for k, f in c["img"].items())
@@ -537,7 +539,7 @@ def image_summary(t):
     im = t["images"]; ch = im["character"]
     out = [f"{t['char']['name']} 표정 이미지(512×512 투명, 4장 위치 동일 → src만 바꿈): " + ", ".join(f"{lab} {url(t, ch[k])}" for k, lab in EXPRS if k in ch)]
     ov = [it for it in t["items_full"] if it.get("overlay")]
-    if ov: out.append("착용 레이어(캐릭터 이미지 위에 같은 크기로 겹침): " + ", ".join(f"{it['name']} {url(t, it['overlay'])}" for it in ov))
+    if ov: out.append("착용 레이어(캐릭터 이미지와 같은 크기로 겹침, 앞 레이어는 위·뒤 레이어는 아래): " + ", ".join(f"{it['name']}({'뒤' if it.get('layer') == 'back' else '앞'}) {url(t, it['overlay'])}" for it in ov))
     if im.get("dressed"): out.append(f"꾸민 모습: {url(t, im['dressed'])}")
     out.append("아이템 아이콘: " + ", ".join(f"{it['name']} {url(t, it['img'])}" for it in t["items_full"] if it.get("img")))
     if t["cast"]: out.append("등장인물: " + ", ".join(f"{c['name']} {k} {url(t, f)}" for c in t["cast"] for k, f in c["img"].items()))
