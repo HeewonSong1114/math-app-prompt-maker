@@ -226,3 +226,9 @@ html,body{overflow-x:hidden}
 .theme-pick span{display:block;padding:0 12px 34px;font-size:13px;color:var(--muted);line-height:1.45}
 .theme-link{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:700}
 @media (max-width:860px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.theme-pick span{display:none}.theme-pick b{padding-bottom:30px;font-size:14.5px}}
+
+/* 수업 형태 단계: 선택한 테마 미리 보기 */
+.theme-peek{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid var(--line, #e3e3e3);border-radius:12px;background:#fafafa}
+.theme-peek img{width:160px;flex:none;border-radius:8px}
+.theme-peek p{margin:6px 0 0;font-size:14px;line-height:1.55}
+@media (max-width:860px){.theme-peek{flex-direction:column}.theme-peek img{width:100%;max-width:280px}}

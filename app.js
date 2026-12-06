@@ -27,6 +27,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const find = (arr,v) => arr.find(o=>o.v===v);
 const labelsOf = (arr, vs) => vs.map(v => (find(arr,v)||{}).label).filter(Boolean);
 const LAST = STEPS.length - 1;
+const IDX = Object.fromEntries(STEPS.map((s,i)=>[s.id,i]));
 
 function gradeText(){
   if(!S.school) return "";
@@ -78,13 +79,30 @@ function serverBox(linkText, extraStyle=""){
   return `<div class="server ${si.cls}" ${extraStyle}>${esc(si.text)} <a href="#${si.guide}" data-goguide="${si.guide}">${esc(linkText)}</a></div>`;
 }
 
+function themePeek(L){
+  const th = themeOf();
+  if(!th) return `<div class="notice info" style="margin-top:14px">${esc(L.themePeekNone)}</div>`;
+  const pick = p => ((th.summary||[]).find(x=>x.startsWith(p))||"");
+  const concept = pick("콘셉트:").replace(/^콘셉트:\s*/,"");
+  const items = (th.summary||[]).find(x=>/전용 아이템:/.test(x)) || "";
+  const vocab = pick("세계관 표현:");
+  return `<div class="theme-peek">
+      <img src="themes/thumbs/${esc(th.v)}.png" alt="" loading="lazy" onerror="this.remove()">
+      <div><div class="glabel">${esc(L.themePeek)}: <b>${esc(th.label)}</b> · ${esc(th.character||"")}</div>
+        ${concept?`<p>${esc(concept)}</p>`:""}
+        ${items?`<p class="muted">${esc(items)}</p>`:""}
+        ${vocab?`<p class="muted">${esc(vocab)}</p>`:""}
+        <p class="hint">${esc(L.themePeekTip)} <a href="themes/${esc(th.v)}.html" target="_blank" rel="noopener">${esc(th.label)} ↗</a></p></div>
+    </div>`;
+}
+
 /* ── 단계 화면 ───────────────────────────────────────────── */
 function renderStep(){
-  const st = STEPS[step], L = st.labels || {};
+  const st = STEPS[step], L = st.labels || {}, sid = st.id;
   if(step > (S.maxStep||0)){ S.maxStep = step; save(); }
   let body = "";
 
-  if(step===0){
+  if(sid==="school"){
     body += group(L.school, optButtons("school", Object.entries(SCHOOL).map(([v,o])=>({v, label:o.label}))));
     if(S.school){
       body += group(L.grade, optButtons("grade", SCHOOL[S.school].grades.map(g=>({v:g,label:g})), {chips:true}));
@@ -93,7 +111,7 @@ function renderStep(){
     }
     body += note("n1", st.note);
   }
-  if(step===1){
+  if(sid==="unit"){
     let list = [];
     if(S.school==="high") list = S.subject ? (UNITS.high[S.subject]||[]) : [];
     else if(S.school && S.grade) list = UNITS[S.school][S.grade]||[];
@@ -104,36 +122,37 @@ function renderStep(){
       <p class="hint">${esc(L.customHint)}</p>`;
     body += note("n2", st.note);
   }
-  if(step===2){
+  if(sid==="form"){
     body += group(L.forms, optButtons("forms", FORMS, {multi:true}), TEXT.multi);
+    body += themePeek(L);
     body += note("n3", st.note, 5);
   }
-  if(step===3){
+  if(sid==="level"){
     body += group(L.level, optButtons("level", LEVELS));
     body += group(L.devices, optButtons("devices", DEVICES, {multi:true, chips:true}), TEXT.multi);
     body += group(L.grouping, optButtons("grouping", GROUPING, {chips:true}));
     body += group(L.duration, optButtons("duration", DURATION, {chips:true}));
     body += note("n4", st.note);
   }
-  if(step===4){
+  if(sid==="stage"){
     body += group(L.stages, optButtons("stages", STAGES, {multi:true}), TEXT.multi);
     body += note("n5", st.note);
   }
-  if(step===5){
+  if(sid==="ai"){
     body += group(L.ai, optButtons("ai", AIS));
     const aiSel = find(AIS, S.ai);
     if(aiSel && aiSel.tip) body += `<div class="notice info" style="margin-top:10px">💡 ${esc(aiSel.tip)}</div>`;
     body += group(L.mode, optButtons("mode", MODES));
     body += note("n6", st.note);
   }
-  if(step===6){
+  if(sid==="app"){
     body += group(L.appType, optButtons("appType", APPTYPES));
     body += group(L.storage, optButtons("storage", STORAGE));
     body += serverBox(L.guideLink);
     body += group(L.features, optButtons("features", FEATURES, {multi:true, chips:true}), TEXT.multi);
     body += note("n7", st.note);
   }
-  if(step===7){
+  if(sid==="theme"){
     const list = (typeof THEMES!=="undefined" ? THEMES : []);
     const card = (v, label, desc, img, link) => `<div class="theme-card" aria-pressed="${S.theme===v}">
         <button type="button" class="theme-pick" data-theme="${esc(v)}">
@@ -184,7 +203,7 @@ function renderStep(){
     body += `<div class="result-bar">
         <button class="btn green" id="copyBtn">${esc(TEXT.copy)}</button>
         <button class="btn" id="dlBtn">${esc(TEXT.download)}</button>
-        ${themeOf() && S.specMode==="file" ? `<button class="btn specDl" type="button">${esc(STEPS[7].labels.specDownload)}</button>` : ""}
+        ${themeOf() && S.specMode==="file" ? `<button class="btn specDl" type="button">${esc(STEPS[IDX.theme].labels.specDownload)}</button>` : ""}
         <button class="btn" id="regenBtn">${esc(TEXT.regen)}</button>
         <span class="count" id="count"></span></div>
       <div class="result-grid">
@@ -221,11 +240,12 @@ function renderStep(){
 }
 
 function stepDone(i){
-  return [
-    !!(S.school && S.grade && (S.school!=="high" || S.subject)),
-    unitList().length>0, S.forms.length>0, !!S.level, S.stages.length>0, !!S.ai,
-    S.maxStep>=7, S.maxStep>=LAST, false
-  ][i];
+  const id = STEPS[i].id;
+  return ({
+    school: !!(S.school && S.grade && (S.school!=="high" || S.subject)),
+    unit: unitList().length>0, form: S.forms.length>0, level: !!S.level, stage: S.stages.length>0, ai: !!S.ai,
+    theme: S.maxStep>IDX.theme || S.theme!=="none", app: S.maxStep>IDX.app, result: false
+  })[id];
 }
 function renderStepper(){
   $("#stepper").innerHTML = STEPS.map((s,i)=>`<li><button data-go="${i}" title="${esc(s.title)}" class="${i===step?"current":""} ${stepDone(i)?"done":""}">
@@ -239,12 +259,12 @@ function renderSummary(){
   $("#summary").innerHTML = `<h3>${esc(TEXT.summaryTitle)}</h3><dl>
     ${row(R.target, gradeText())}
     ${row(R.units, unitList().join(", "))}
+    ${row(R.theme, themeOf() ? themeOf().label : (S.maxStep>=IDX.theme ? (find(STYLES,S.style)||{}).label : ""))}
     ${row(R.forms, labelsOf(FORMS,S.forms).join(", "))}
     ${row(R.level, (find(LEVELS,S.level)||{}).label)}
     ${row(R.stages, labelsOf(STAGES,S.stages).join(", "))}
     ${row(R.ai, (find(AIS,S.ai)||{}).label)}
     ${row(R.app, (find(APPTYPES,S.appType)||{}).label)}
-    ${row(R.theme, themeOf() ? themeOf().label : (S.maxStep>=7 ? (find(STYLES,S.style)||{}).label : ""))}
   </dl>
   <div class="server ${si.cls}">${esc(si.text)}</div>`;
 }
@@ -295,7 +315,7 @@ function bindStep(){
 }
 function updateCount(){ const o=$("#promptOut"); if(o) $("#count").textContent = o.value.length.toLocaleString() + TEXT.charCount; }
 function checkMissing(){
-  return [0,1,2,3,4,5].filter(i=>!stepDone(i)).map(i=>STEPS[i].title);
+  return ["school","unit","form","level","stage","ai"].map(id=>IDX[id]).filter(i=>!stepDone(i)).map(i=>STEPS[i].title);
 }
 
 /* ── 프롬프트 조립 ─────────────────────────────────────────── */
