@@ -1,0 +1,211 @@
+{
+ "id": "joseon-village",
+ "order": 9,
+ "name": "조선 수학 마을",
+ "short": "조선시대 마을에서 수학으로 곤란한 이웃을 돕는 꼬마 학동 이야기",
+ "concept": "학생은 조선시대 마을에 간 꼬마 학동이 되어 서당, 장터, 논밭을 다니며 수학 문제로 곤란한 마을 사람들을 돕는다. 문제를 해결할 때마다 엽전을 받고, 마을 사람들에게 수학을 전한다.",
+ "palette": [
+  {
+   "role": "배경",
+   "name": "한지",
+   "hex": "#FBF5E8"
+  },
+  {
+   "role": "카드",
+   "name": "백지",
+   "hex": "#FFFDF7"
+  },
+  {
+   "role": "주색",
+   "name": "쪽빛",
+   "hex": "#4F68A8"
+  },
+  {
+   "role": "보조",
+   "name": "연두 솔잎",
+   "hex": "#8FB98A"
+  },
+  {
+   "role": "강조",
+   "name": "황금 엽전",
+   "hex": "#F2B544"
+  },
+  {
+   "role": "글자",
+   "name": "먹",
+   "hex": "#3B2E28"
+  },
+  {
+   "role": "선",
+   "name": "고목 갈색",
+   "hex": "#D9C6A8"
+  },
+  {
+   "role": "정답",
+   "name": "초록",
+   "hex": "#5FA36E"
+  },
+  {
+   "role": "오답",
+   "name": "단청 빨강",
+   "hex": "#D9604F"
+  }
+ ],
+ "primary_ink": "#FFFFFF",
+ "primary_dark": "#3A4F86",
+ "fonts": {
+  "head": "Gowun Batang",
+  "body": "Gowun Dodum",
+  "css": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap"
+ },
+ "radius": "14px",
+ "bw": "2px",
+ "shadow": "0 5px 0 #E8DBC3",
+ "btn_shadow": "0 4px 0 #3A4F86",
+ "bg_css": "background-color:#FBF5E8;background-image:radial-gradient(rgba(201,178,140,.18) 1px, transparent 1.4px);background-size:18px 18px;",
+ "extra_css": ".t-title{font-weight:700}.t-card{border-top:6px solid #4F68A8}.t-chip{border-color:#F2B544}",
+ "decor": "<svg class='decor d1' viewBox='0 0 120 50'><path d='M10 30 Q60 6 110 30 L104 34 Q60 14 16 34Z' fill='#4A4F6A'/><rect x='26' y='34' width='68' height='10' fill='#C9A67A'/></svg><svg class='decor d2' viewBox='0 0 120 40'><circle cx='24' cy='22' r='12' fill='#F2B544' stroke='#B8862C' stroke-width='2.5'/><rect x='20' y='18' width='8' height='8' fill='#FBF5E8'/><circle cx='50' cy='26' r='10' fill='#F2B544' stroke='#B8862C' stroke-width='2.5'/><rect x='47' y='23' width='6' height='6' fill='#FBF5E8'/></svg>",
+ "scene": "",
+ "character": {
+  "name": "학동",
+  "desc": "곱슬한 갈색 머리에 흰 저고리와 바지를 입은 꼬마 학동. 동그란 얼굴, 까만 점 눈, 분홍 볼, 진한 갈색 외곽선.",
+  "svg": {
+   "basic": "<ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><circle cx='51' cy='52' r='3.4' fill='#3B2E28'/><circle cx='52.1' cy='50.9' r='1' fill='#fff'/><circle cx='69' cy='52' r='3.4' fill='#3B2E28'/><circle cx='70.1' cy='50.9' r='1' fill='#fff'/><path d='M56 59 Q60 63 64 59' stroke='#3B2E28' stroke-width='2.2' fill='none' stroke-linecap='round'/>",
+   "happy": "<ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><path d='M47 53 Q51 48 55 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><path d='M65 53 Q69 48 73 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><path d='M55 58 Q60 67 65 58Z' fill='#3B2E28'/><path d='M100 16 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z' fill='#F2B544'/>",
+   "confused": "<ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><circle cx='51' cy='52' r='3.4' fill='#3B2E28'/><circle cx='52.1' cy='50.9' r='1' fill='#fff'/><circle cx='69' cy='53' r='3.4' fill='#3B2E28'/><circle cx='70.1' cy='51.9' r='1' fill='#fff'/><ellipse cx='60' cy='61' rx='2' ry='2.5' fill='#3B2E28'/><path d='M22 30 q-4 7 0 9 q4 -2 0 -9z' fill='#8EC5E8'/>",
+   "cheer": "<ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><path d='M47 53 Q51 48 55 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><circle cx='69' cy='52' r='3.4' fill='#3B2E28'/><circle cx='70.1' cy='50.9' r='1' fill='#fff'/><path d='M55 58 Q60 65 65 58' stroke='#3B2E28' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M100 28 l-4 -10 M106 30 l4 -9 M108 38 l9 -3' stroke='#F2B544' stroke-width='3.5' stroke-linecap='round'/>"
+  }
+ },
+ "images": {
+  "character": {
+   "basic": "char-basic.webp",
+   "happy": "char-happy.webp",
+   "confused": "char-confused.webp",
+   "cheer": "char-cheer.webp"
+  },
+  "dressed": "dressed.webp",
+  "scene": "scene.webp"
+ },
+ "items": [
+  {
+   "name": "어사화 모자",
+   "kind": "착용(머리)",
+   "img": "item-1.webp",
+   "overlay": "wear-1.webp",
+   "layer": "front"
+  },
+  {
+   "name": "꽃 댕기",
+   "kind": "착용(머리)",
+   "img": "item-2.webp",
+   "overlay": "wear-2.webp",
+   "layer": "front"
+  },
+  {
+   "name": "쾌자 조끼",
+   "kind": "착용(몸)",
+   "img": "item-3.webp",
+   "overlay": {
+    "basic": "wear-3-basic.webp",
+    "happy": "wear-3-happy.webp",
+    "confused": "wear-3-confused.webp",
+    "cheer": "wear-3-cheer.webp"
+   },
+   "layer": "front"
+  },
+  {
+   "name": "약과",
+   "kind": "먹이",
+   "img": "item-4.webp"
+  },
+  {
+   "name": "꿀떡",
+   "kind": "먹이",
+   "img": "item-5.webp"
+  },
+  {
+   "name": "산가지 묶음",
+   "kind": "능력",
+   "img": "item-6.webp"
+  },
+  {
+   "name": "붓과 벼루",
+   "kind": "소품",
+   "img": "item-7.webp"
+  },
+  {
+   "name": "서책",
+   "kind": "소품",
+   "img": "item-8.webp"
+  },
+  {
+   "name": "엽전 꾸러미",
+   "kind": "보상",
+   "img": "item-9.webp"
+  }
+ ],
+ "cast": [
+  {
+   "name": "장터 상인",
+   "role": "마을 사람",
+   "img": {
+    "고민": "npc-1-worry.webp",
+    "고마움": "npc-1-thanks.webp"
+   }
+  },
+  {
+   "name": "농부 할머니",
+   "role": "마을 사람",
+   "img": {
+    "고민": "npc-2-worry.webp",
+    "고마움": "npc-2-thanks.webp"
+   }
+  }
+ ],
+ "vocab": [
+  {
+   "from": "점수",
+   "to": "엽전"
+  },
+  {
+   "from": "단계·레벨",
+   "to": "마을"
+  },
+  {
+   "from": "시작하기",
+   "to": "서당 가기"
+  },
+  {
+   "from": "다음 문제",
+   "to": "다음 부탁"
+  },
+  {
+   "from": "정답",
+   "to": "해결했어요!"
+  },
+  {
+   "from": "오답",
+   "to": "다시 셈해 볼까요?"
+  },
+  {
+   "from": "결과 화면",
+   "to": "오늘의 서당 일지"
+  }
+ ],
+ "motion": [
+  "정답이면 엽전이 짤랑 튀어 올라 꾸러미로 들어감",
+  "마을 사람이 고민 표정에서 고마움 표정으로 바뀌며 엄지를 세움",
+  "오답이면 학동이 턱을 괴고 갸웃",
+  "화면 전환은 한지 두루마리가 펼쳐지듯"
+ ],
+ "dos": [
+  "한지 미색 바탕에 쪽빛·황금·연두 포인트",
+  "기와, 소나무, 엽전 같은 조선 마을 소품",
+  "단정한 명조 제목(고운바탕)"
+ ],
+ "donts": [
+  "실존 인물·사극 장면 흉내",
+  "인물의 우스꽝스러운 과장이나 비하 표현",
+  "그림 속 한자·글자"
+ ]
+}

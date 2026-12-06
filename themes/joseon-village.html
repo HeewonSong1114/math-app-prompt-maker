@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조선 수학 마을 · 수학 웹앱 디자인 레퍼런스</title>
+<meta name="description" content="조선시대 마을에서 수학으로 곤란한 이웃을 돕는 꼬마 학동 이야기">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<style>
+:root{
+  --bg:#FBF5E8; --card:#FFFDF7; --primary:#4F68A8; --primary-ink:#FFFFFF; --primary-dark:#3A4F86;
+  --secondary:#8FB98A; --accent:#F2B544; --ink:#3B2E28; --line:#D9C6A8; --good:#5FA36E; --bad:#D9604F;
+  --r:14px; --bw:2px; --shadow:0 5px 0 #E8DBC3; --btn-shadow:0 4px 0 #3A4F86;
+  --fh:'Gowun Batang', 'Gowun Dodum', sans-serif; --fb:'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.t-app{font-family:var(--fb);color:var(--ink);border-radius:var(--r);border:var(--bw) solid var(--line);overflow:hidden;position:relative}
+.t-title{font-family:var(--fh);color:var(--ink);line-height:1.2}
+.t-card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.t-btn{font-family:var(--fh);font-size:18px;background:var(--primary);color:var(--primary-ink);border:var(--bw) solid var(--primary-dark);
+  border-radius:var(--r);box-shadow:var(--btn-shadow);padding:12px 22px;cursor:pointer;transition:transform .08s, box-shadow .08s}
+.t-btn:active{transform:translateY(4px);box-shadow:none}
+.t-btn.sub{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.t-choice{display:block;width:100%;text-align:left;font-family:var(--fb);font-size:16px;background:var(--card);color:var(--ink);
+  border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .7);padding:12px 14px;cursor:pointer}
+.t-choice.is-correct{border-color:var(--good);background:color-mix(in srgb, var(--good) 14%, white);font-weight:700}
+.t-choice.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, white)}
+.t-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:15px}
+.t-progress{height:14px;background:color-mix(in srgb, var(--line) 60%, white);border-radius:999px;overflow:hidden}
+.t-progress span{display:block;height:100%;background:var(--secondary);border-radius:inherit}
+.t-bubble{position:relative;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .8);padding:10px 14px;font-family:var(--fh);font-size:16px}
+.t-bubble::after{content:"";position:absolute;left:-9px;top:18px;width:14px;height:14px;background:var(--card);border-left:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);transform:rotate(45deg)}
+@keyframes t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes t-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes t-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.char{animation:t-float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-title{font-weight:700}.t-card{border-top:6px solid #4F68A8}.t-chip{border-color:#F2B544}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.65;font-size:16px;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--primary-dark)}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-family:var(--fh);font-size:clamp(30px,5vw,46px);margin:0;line-height:1.1}
+.hero p{margin:6px 0 0;max-width:640px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{font-size:14px;background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink)}
+.ai-note{background:var(--card);border:var(--bw) dashed var(--primary);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:10px 0 26px}
+h2{font-family:var(--fh);font-size:24px;margin:38px 0 12px}
+.mock{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.screen{min-height:430px;padding:20px}
+.start{display:grid;place-items:center;text-align:center}
+.start-inner{position:relative;z-index:1}
+.quiz{display:flex;flex-direction:column;gap:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.qcard{position:relative;z-index:1}
+.q{font-size:17px;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.talk{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.char.big svg,.char.big img{width:150px;height:150px;display:block;margin:0 auto}
+.char.small svg,.char.small img{width:84px;height:84px;display:block}
+.start-inner{background:color-mix(in srgb, var(--card) 72%, transparent);border-radius:var(--r);padding:16px 22px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.imgs figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:10px;text-align:center}
+.imgs img{width:100%;height:auto;display:block}
+.imgs figcaption b{display:block;font-family:var(--fh);font-weight:400}
+.imgs figcaption span{font-size:12.5px;opacity:.7;word-break:break-all}
+.stack{position:relative;aspect-ratio:1}.stack img{position:absolute;inset:0}
+.fallback{opacity:.9}.fallback summary{cursor:pointer;font-family:var(--fh);font-size:18px;margin:26px 0 8px}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.decor{position:absolute;pointer-events:none;opacity:.95}
+.decor.d1{width:130px;top:14px;right:14px}
+.decor.d2{width:150px;bottom:10px;left:10px}
+.chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chars figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
+.chars svg{width:100%;max-width:130px;height:auto}
+.chars figcaption{font-family:var(--fh)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.items figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:10px;text-align:center}
+.items svg{width:100%;max-width:110px;height:auto}
+.items figcaption b{display:block;font-family:var(--fh);font-weight:400}
+.items figcaption span{font-size:12.5px;opacity:.7}
+.items .worn{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;border-style:dashed}
+.items .worn svg{max-width:170px;margin:0 auto}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.sw i{display:block;height:54px}
+.sw div{padding:8px 10px}
+.sw code{font-size:13px}
+.parts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;padding:14px 18px}
+.box ul{margin:6px 0 0;padding-left:20px}
+table.voc{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+table.voc td,table.voc th{border:1px solid var(--line);padding:8px 12px;text-align:left}
+code{overflow-wrap:anywhere;word-break:break-all}
+pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;color:#333;white-space:pre-wrap;word-break:break-all}
+.fontdemo{display:flex;gap:16px;flex-wrap:wrap}
+.fontdemo .box{flex:1 1 260px}
+@media (max-width:760px){
+  .mock,.two{grid-template-columns:minmax(0,1fr)}
+  .chars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .screen{min-height:0}
+  .choices{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body style="background-color:#FBF5E8;background-image:radial-gradient(rgba(201,178,140,.18) 1px, transparent 1.4px);background-size:18px 18px;">
+<div class="wrap">
+  <header class="hero">
+    <div class="char big"><img src="assets/joseon-village/char-cheer.webp" alt="학동 응원"></div>
+    <div>
+      <h1>조선 수학 마을</h1>
+      <p>학생은 조선시대 마을에 간 꼬마 학동이 되어 서당, 장터, 논밭을 다니며 수학 문제로 곤란한 마을 사람들을 돕는다. 문제를 해결할 때마다 엽전을 받고, 마을 사람들에게 수학을 전한다.</p>
+      <div class="links">
+        <a href="./">← 테마 갤러리</a>
+        <a href="joseon-village.md">AI용 사양 원문(.md)</a>
+        <a href="../">프롬프트 메이커로</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ai-note"><b>AI에게:</b> 이 페이지는 수학 수업 웹앱의 디자인 레퍼런스입니다. 아래 색상 코드, 글꼴, 구성 요소 CSS, 캐릭터 SVG 코드를 그대로 사용해 같은 분위기로 만들어 주세요. 같은 내용을 텍스트로 정리한 사양은 <a href="joseon-village.md">https://heewonsong1114.github.io/math-app-prompt-maker/themes/joseon-village.md</a> 에 있습니다. 화면 구성과 기능은 사용자의 프롬프트를 따릅니다.</div>
+
+  <h2>미리보기</h2>
+  
+<div class="mock" id="preview">
+  <div class="t-app screen start" style="background-color:#FBF5E8;background-image:radial-gradient(rgba(201,178,140,.18) 1px, transparent 1.4px);background-size:18px 18px;background:url(assets/joseon-village/scene.webp) center/cover;">
+    
+    <div class="start-inner">
+      <div class="char big"><img src="assets/joseon-village/char-basic.webp" alt="학동 기본"></div>
+      <h3 class="t-title" style="font-size:30px;margin:8px 0 4px">극한 나라 여행</h3>
+      <p style="margin:0 0 16px">학동와 함께 떠나요</p>
+      <button class="t-btn">서당 가기</button>
+    </div>
+  </div>
+  <div class="t-app screen quiz" style="background-color:#FBF5E8;background-image:radial-gradient(rgba(201,178,140,.18) 1px, transparent 1.4px);background-size:18px 18px;">
+    <div class="topbar">
+      <span class="t-chip">★ 12 엽전</span>
+      <span class="t-title" style="font-size:16px">마을 2 / 5</span>
+    </div>
+    <div class="t-progress"><span style="width:40%"></span></div>
+    <div class="t-card qcard">
+      <div class="t-title" style="font-size:15px;opacity:.75;margin-bottom:6px">문제 3</div>
+      <div class="q">x가 1에 가까워질 때<br>f(x) = x + 2 의 값은 어디로 가까워질까요?</div>
+      <div class="choices">
+        <button class="t-choice">① 1</button>
+        <button class="t-choice">② 2</button>
+        <button class="t-choice is-correct">③ 3</button>
+        <button class="t-choice">④ 없다</button>
+      </div>
+    </div>
+    <div class="talk">
+      <div class="char small"><img src="assets/joseon-village/char-happy.webp" alt="학동 정답·기쁨"></div>
+      <div class="t-bubble">해결했어요! ★ +3</div>
+    </div>
+    <div style="text-align:right"><button class="t-btn">다음 부탁 →</button></div>
+  </div>
+</div>
+
+  
+  <h2>그림 파일 · 캐릭터 학동</h2>
+  <p>그림은 이미지 주소로 바로 쓸 수 있습니다. 표정 4장은 크기와 위치가 같아서 표정만 바꿔 끼우면 됩니다.</p>
+  <div class="imgs"><figure><img src="assets/joseon-village/char-basic.webp" alt="기본" loading="lazy"><figcaption><b>기본</b><span>char-basic.webp</span></figcaption></figure><figure><img src="assets/joseon-village/char-happy.webp" alt="정답·기쁨" loading="lazy"><figcaption><b>정답·기쁨</b><span>char-happy.webp</span></figcaption></figure><figure><img src="assets/joseon-village/char-confused.webp" alt="오답·갸웃" loading="lazy"><figcaption><b>오답·갸웃</b><span>char-confused.webp</span></figcaption></figure><figure><img src="assets/joseon-village/char-cheer.webp" alt="응원" loading="lazy"><figcaption><b>응원</b><span>char-cheer.webp</span></figcaption></figure></div>
+  <h2>착용 · 꾸민 모습</h2><p>착용 레이어는 캐릭터 그림 위에 같은 크기로 겹치면 입은 모습이 됩니다.</p><div class="imgs"><figure><div class="stack"><img src="assets/joseon-village/char-basic.webp" alt="학동"><img src="assets/joseon-village/wear-1.webp" alt=""><img src="assets/joseon-village/wear-2.webp" alt=""><img src="assets/joseon-village/wear-3-basic.webp" alt=""></div><figcaption><b>착용 레이어 겹치기</b><span>어사화 모자, 꽃 댕기, 쾌자 조끼</span></figcaption></figure><figure><img src="assets/joseon-village/wear-1.webp" alt="어사화 모자 착용 레이어" loading="lazy"><figcaption><b>어사화 모자 착용 레이어</b><span>앞 레이어 · wear-1.webp</span></figcaption></figure><figure><img src="assets/joseon-village/wear-2.webp" alt="꽃 댕기 착용 레이어" loading="lazy"><figcaption><b>꽃 댕기 착용 레이어</b><span>앞 레이어 · wear-2.webp</span></figcaption></figure><figure><img src="assets/joseon-village/wear-3-basic.webp" alt="쾌자 조끼 착용 레이어" loading="lazy"><figcaption><b>쾌자 조끼 착용 레이어</b><span>앞 레이어 · 표정별 4장</span></figcaption></figure><figure><img src="assets/joseon-village/dressed.webp" alt="꾸민 모습" loading="lazy"><figcaption><b>꾸민 모습</b><span>dressed.webp</span></figcaption></figure></div>
+  <h2>아이템</h2>
+  <div class="imgs"><figure><img src="assets/joseon-village/item-1.webp" alt="어사화 모자" loading="lazy"><figcaption><b>어사화 모자</b><span>착용(머리)</span></figcaption></figure><figure><img src="assets/joseon-village/item-2.webp" alt="꽃 댕기" loading="lazy"><figcaption><b>꽃 댕기</b><span>착용(머리)</span></figcaption></figure><figure><img src="assets/joseon-village/item-3.webp" alt="쾌자 조끼" loading="lazy"><figcaption><b>쾌자 조끼</b><span>착용(몸)</span></figcaption></figure><figure><img src="assets/joseon-village/item-4.webp" alt="약과" loading="lazy"><figcaption><b>약과</b><span>먹이</span></figcaption></figure><figure><img src="assets/joseon-village/item-5.webp" alt="꿀떡" loading="lazy"><figcaption><b>꿀떡</b><span>먹이</span></figcaption></figure><figure><img src="assets/joseon-village/item-6.webp" alt="산가지 묶음" loading="lazy"><figcaption><b>산가지 묶음</b><span>능력</span></figcaption></figure><figure><img src="assets/joseon-village/item-7.webp" alt="붓과 벼루" loading="lazy"><figcaption><b>붓과 벼루</b><span>소품</span></figcaption></figure><figure><img src="assets/joseon-village/item-8.webp" alt="서책" loading="lazy"><figcaption><b>서책</b><span>소품</span></figcaption></figure><figure><img src="assets/joseon-village/item-9.webp" alt="엽전 꾸러미" loading="lazy"><figcaption><b>엽전 꾸러미</b><span>보상</span></figcaption></figure></div>
+  <h2>등장인물</h2><div class="imgs"><figure><img src="assets/joseon-village/npc-1-worry.webp" alt="장터 상인 고민" loading="lazy"><figcaption><b>장터 상인 고민</b><span>마을 사람</span></figcaption></figure><figure><img src="assets/joseon-village/npc-1-thanks.webp" alt="장터 상인 고마움" loading="lazy"><figcaption><b>장터 상인 고마움</b><span>마을 사람</span></figcaption></figure><figure><img src="assets/joseon-village/npc-2-worry.webp" alt="농부 할머니 고민" loading="lazy"><figcaption><b>농부 할머니 고민</b><span>마을 사람</span></figcaption></figure><figure><img src="assets/joseon-village/npc-2-thanks.webp" alt="농부 할머니 고마움" loading="lazy"><figcaption><b>농부 할머니 고마움</b><span>마을 사람</span></figcaption></figure></div>
+  <h2>배경</h2><div class="imgs"><figure style="grid-column:1/-1"><img src="assets/joseon-village/scene.webp" alt="배경"><figcaption><b>배경</b><span>scene.webp</span></figcaption></figure></div>
+
+  <details class="fallback"><summary>SVG 예비 그림 (그림 파일을 불러오지 못할 때 사용)</summary>
+  <h2>캐릭터 · 학동 (SVG)</h2>
+  <p>곱슬한 갈색 머리에 흰 저고리와 바지를 입은 꼬마 학동. 동그란 얼굴, 까만 점 눈, 분홍 볼, 진한 갈색 외곽선.</p>
+  <div class="chars"><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="학동 기본" xmlns="http://www.w3.org/2000/svg"><ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><circle cx='51' cy='52' r='3.4' fill='#3B2E28'/><circle cx='52.1' cy='50.9' r='1' fill='#fff'/><circle cx='69' cy='52' r='3.4' fill='#3B2E28'/><circle cx='70.1' cy='50.9' r='1' fill='#fff'/><path d='M56 59 Q60 63 64 59' stroke='#3B2E28' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg><figcaption>기본</figcaption></figure><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="학동 정답·기쁨" xmlns="http://www.w3.org/2000/svg"><ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><path d='M47 53 Q51 48 55 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><path d='M65 53 Q69 48 73 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><path d='M55 58 Q60 67 65 58Z' fill='#3B2E28'/><path d='M100 16 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z' fill='#F2B544'/></svg><figcaption>정답·기쁨</figcaption></figure><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="학동 오답·갸웃" xmlns="http://www.w3.org/2000/svg"><ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><circle cx='51' cy='52' r='3.4' fill='#3B2E28'/><circle cx='52.1' cy='50.9' r='1' fill='#fff'/><circle cx='69' cy='53' r='3.4' fill='#3B2E28'/><circle cx='70.1' cy='51.9' r='1' fill='#fff'/><ellipse cx='60' cy='61' rx='2' ry='2.5' fill='#3B2E28'/><path d='M22 30 q-4 7 0 9 q4 -2 0 -9z' fill='#8EC5E8'/></svg><figcaption>오답·갸웃</figcaption></figure><figure><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="학동 응원" xmlns="http://www.w3.org/2000/svg"><ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><path d='M47 53 Q51 48 55 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><circle cx='69' cy='52' r='3.4' fill='#3B2E28'/><circle cx='70.1' cy='50.9' r='1' fill='#fff'/><path d='M55 58 Q60 65 65 58' stroke='#3B2E28' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M100 28 l-4 -10 M106 30 l4 -9 M108 38 l9 -3' stroke='#F2B544' stroke-width='3.5' stroke-linecap='round'/></svg><figcaption>응원</figcaption></figure></div>
+
+  <h2>아이템 (SVG)</h2>
+  <p>착용 아이템은 캐릭터와 같은 좌표로 그려져 있어 겹쳐 놓기만 하면 바로 입혀집니다.</p>
+  <div class="items">
+    <figure class="worn"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="학동 착용 예시" xmlns="http://www.w3.org/2000/svg"><ellipse cx='60' cy='113' rx='24' ry='4' fill='#000' opacity='.08'/><rect x='45' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><rect x='63' y='102' width='12' height='8' rx='4' fill='#4A4048' stroke='#4A3A30' stroke-width='2'/><path d='M46 86 H74 L74 104 H46Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M38 92 L44 74 Q60 68 76 74 L82 92 Z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='2.5' stroke-linejoin='round'/><path d='M54 72 L64 86 M66 72 L58 80' stroke='#4A3A30' stroke-width='2' fill='none'/><path d='M60 82 l6 3 -6 3z' fill='#FBF3EA' stroke='#4A3A30' stroke-width='1.6'/><circle cx='34' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><circle cx='86' cy='54' r='6' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.2'/><ellipse cx='60' cy='52' rx='26' ry='23' fill='#FCE3CF' stroke='#4A3A30' stroke-width='2.5'/><path d='M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z' fill='#7A4E3C' stroke='#4A3A30' stroke-width='2.2' stroke-linejoin='round'/><ellipse cx='46' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><ellipse cx='74' cy='59' rx='4.5' ry='2.8' fill='#F4A6A0' opacity='.8'/><path d='M47 53 Q51 48 55 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><path d='M65 53 Q69 48 73 53' fill='none' stroke='#3B2E28' stroke-width='2.4' stroke-linecap='round'/><path d='M55 58 Q60 67 65 58Z' fill='#3B2E28'/><path d='M100 16 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z' fill='#F2B544'/></svg><figcaption>착용 예시</figcaption></figure>
+    
+  </div>
+  </details>
+
+  <h2>색상 팔레트</h2>
+  <div class="pal"><div class="sw"><i style="background:#FBF5E8"></i><div><b>배경</b> · 한지<br><code>#FBF5E8</code></div></div><div class="sw"><i style="background:#FFFDF7"></i><div><b>카드</b> · 백지<br><code>#FFFDF7</code></div></div><div class="sw"><i style="background:#4F68A8"></i><div><b>주색</b> · 쪽빛<br><code>#4F68A8</code></div></div><div class="sw"><i style="background:#8FB98A"></i><div><b>보조</b> · 연두 솔잎<br><code>#8FB98A</code></div></div><div class="sw"><i style="background:#F2B544"></i><div><b>강조</b> · 황금 엽전<br><code>#F2B544</code></div></div><div class="sw"><i style="background:#3B2E28"></i><div><b>글자</b> · 먹<br><code>#3B2E28</code></div></div><div class="sw"><i style="background:#D9C6A8"></i><div><b>선</b> · 고목 갈색<br><code>#D9C6A8</code></div></div><div class="sw"><i style="background:#5FA36E"></i><div><b>정답</b> · 초록<br><code>#5FA36E</code></div></div><div class="sw"><i style="background:#D9604F"></i><div><b>오답</b> · 단청 빨강<br><code>#D9604F</code></div></div></div>
+
+  <h2>글꼴</h2>
+  <div class="fontdemo">
+    <div class="box"><div class="t-title" style="font-size:28px">제목 · Gowun Batang</div><div>가나다 ABC 123 함수의 극한</div></div>
+    <div class="box"><div style="font-size:18px">본문 · Gowun Dodum</div><div>x가 1에 가까워질 때 f(x)의 값을 예측해 보세요.</div></div>
+  </div>
+
+  <h2>구성 요소</h2>
+  <div class="parts">
+    <button class="t-btn">서당 가기</button>
+    <button class="t-btn sub">힌트 보기</button>
+    <span class="t-chip">★ 12 엽전</span>
+    <div class="t-progress" style="width:200px"><span style="width:60%"></span></div>
+    <button class="t-choice is-correct" style="width:auto">정답 선택지</button>
+    <button class="t-choice is-wrong" style="width:auto">오답 선택지</button>
+    <div class="t-bubble" style="margin-left:10px">다시 셈해 볼까요?</div>
+  </div>
+
+  <h2>세계관 표현</h2>
+  <table class="voc"><tr><th>일반 표현</th><th>이 테마에서는</th></tr><tr><td>점수</td><td><b>엽전</b></td></tr><tr><td>단계·레벨</td><td><b>마을</b></td></tr><tr><td>시작하기</td><td><b>서당 가기</b></td></tr><tr><td>다음 문제</td><td><b>다음 부탁</b></td></tr><tr><td>정답</td><td><b>해결했어요!</b></td></tr><tr><td>오답</td><td><b>다시 셈해 볼까요?</b></td></tr><tr><td>결과 화면</td><td><b>오늘의 서당 일지</b></td></tr></table>
+
+  <h2>움직임 · 지킬 것 · 피할 것</h2>
+  <div class="two">
+    <div class="box"><b>움직임</b><ul><li>정답이면 엽전이 짤랑 튀어 올라 꾸러미로 들어감</li><li>마을 사람이 고민 표정에서 고마움 표정으로 바뀌며 엄지를 세움</li><li>오답이면 학동이 턱을 괴고 갸웃</li><li>화면 전환은 한지 두루마리가 펼쳐지듯</li></ul></div>
+    <div class="box"><b>꼭 지킬 것</b><ul><li>한지 미색 바탕에 쪽빛·황금·연두 포인트</li><li>기와, 소나무, 엽전 같은 조선 마을 소품</li><li>단정한 명조 제목(고운바탕)</li></ul><b>피할 것</b><ul><li>실존 인물·사극 장면 흉내</li><li>인물의 우스꽝스러운 과장이나 비하 표현</li><li>그림 속 한자·글자</li></ul></div>
+  </div>
+
+  <h2>코드 · CSS</h2>
+  <p>글꼴 불러오기: <code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;display=swap"&gt;</code></p>
+  <pre>:root{
+  --bg:#FBF5E8; --card:#FFFDF7; --primary:#4F68A8; --primary-ink:#FFFFFF; --primary-dark:#3A4F86;
+  --secondary:#8FB98A; --accent:#F2B544; --ink:#3B2E28; --line:#D9C6A8; --good:#5FA36E; --bad:#D9604F;
+  --r:14px; --bw:2px; --shadow:0 5px 0 #E8DBC3; --btn-shadow:0 4px 0 #3A4F86;
+  --fh:&#x27;Gowun Batang&#x27;, &#x27;Gowun Dodum&#x27;, sans-serif; --fb:&#x27;Gowun Dodum&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, sans-serif;
+}
+
+.t-app{font-family:var(--fb);color:var(--ink);border-radius:var(--r);border:var(--bw) solid var(--line);overflow:hidden;position:relative}
+.t-title{font-family:var(--fh);color:var(--ink);line-height:1.2}
+.t-card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.t-btn{font-family:var(--fh);font-size:18px;background:var(--primary);color:var(--primary-ink);border:var(--bw) solid var(--primary-dark);
+  border-radius:var(--r);box-shadow:var(--btn-shadow);padding:12px 22px;cursor:pointer;transition:transform .08s, box-shadow .08s}
+.t-btn:active{transform:translateY(4px);box-shadow:none}
+.t-btn.sub{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.t-choice{display:block;width:100%;text-align:left;font-family:var(--fb);font-size:16px;background:var(--card);color:var(--ink);
+  border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .7);padding:12px 14px;cursor:pointer}
+.t-choice.is-correct{border-color:var(--good);background:color-mix(in srgb, var(--good) 14%, white);font-weight:700}
+.t-choice.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, white)}
+.t-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:15px}
+.t-progress{height:14px;background:color-mix(in srgb, var(--line) 60%, white);border-radius:999px;overflow:hidden}
+.t-progress span{display:block;height:100%;background:var(--secondary);border-radius:inherit}
+.t-bubble{position:relative;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r) * .8);padding:10px 14px;font-family:var(--fh);font-size:16px}
+.t-bubble::after{content:&quot;&quot;;position:absolute;left:-9px;top:18px;width:14px;height:14px;background:var(--card);border-left:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);transform:rotate(45deg)}
+@keyframes t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes t-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes t-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.char{animation:t-float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-title{font-weight:700}.t-card{border-top:6px solid #4F68A8}.t-chip{border-color:#F2B544}</pre>
+  <h2>코드 · 캐릭터 SVG</h2>
+  <pre>&lt;!-- 기본 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;학동 기본&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;113&#x27; rx=&#x27;24&#x27; ry=&#x27;4&#x27; fill=&#x27;#000&#x27; opacity=&#x27;.08&#x27;/&gt;&lt;rect x=&#x27;45&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;path d=&#x27;M46 86 H74 L74 104 H46Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M38 92 L44 74 Q60 68 76 74 L82 92 Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M54 72 L64 86 M66 72 L58 80&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27; fill=&#x27;none&#x27;/&gt;&lt;path d=&#x27;M60 82 l6 3 -6 3z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;1.6&#x27;/&gt;&lt;circle cx=&#x27;34&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;circle cx=&#x27;86&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;52&#x27; rx=&#x27;26&#x27; ry=&#x27;23&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27;/&gt;&lt;path d=&#x27;M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z&#x27; fill=&#x27;#7A4E3C&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;ellipse cx=&#x27;46&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;ellipse cx=&#x27;74&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;circle cx=&#x27;51&#x27; cy=&#x27;52&#x27; r=&#x27;3.4&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;circle cx=&#x27;52.1&#x27; cy=&#x27;50.9&#x27; r=&#x27;1&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;circle cx=&#x27;69&#x27; cy=&#x27;52&#x27; r=&#x27;3.4&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;circle cx=&#x27;70.1&#x27; cy=&#x27;50.9&#x27; r=&#x27;1&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M56 59 Q60 63 64 59&#x27; stroke=&#x27;#3B2E28&#x27; stroke-width=&#x27;2.2&#x27; fill=&#x27;none&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;/svg&gt;
+
+&lt;!-- 정답·기쁨 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;학동 정답·기쁨&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;113&#x27; rx=&#x27;24&#x27; ry=&#x27;4&#x27; fill=&#x27;#000&#x27; opacity=&#x27;.08&#x27;/&gt;&lt;rect x=&#x27;45&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;path d=&#x27;M46 86 H74 L74 104 H46Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M38 92 L44 74 Q60 68 76 74 L82 92 Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M54 72 L64 86 M66 72 L58 80&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27; fill=&#x27;none&#x27;/&gt;&lt;path d=&#x27;M60 82 l6 3 -6 3z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;1.6&#x27;/&gt;&lt;circle cx=&#x27;34&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;circle cx=&#x27;86&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;52&#x27; rx=&#x27;26&#x27; ry=&#x27;23&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27;/&gt;&lt;path d=&#x27;M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z&#x27; fill=&#x27;#7A4E3C&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;ellipse cx=&#x27;46&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;ellipse cx=&#x27;74&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;path d=&#x27;M47 53 Q51 48 55 53&#x27; fill=&#x27;none&#x27; stroke=&#x27;#3B2E28&#x27; stroke-width=&#x27;2.4&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M65 53 Q69 48 73 53&#x27; fill=&#x27;none&#x27; stroke=&#x27;#3B2E28&#x27; stroke-width=&#x27;2.4&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M55 58 Q60 67 65 58Z&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;path d=&#x27;M100 16 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z&#x27; fill=&#x27;#F2B544&#x27;/&gt;&lt;/svg&gt;
+
+&lt;!-- 오답·갸웃 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;학동 오답·갸웃&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;113&#x27; rx=&#x27;24&#x27; ry=&#x27;4&#x27; fill=&#x27;#000&#x27; opacity=&#x27;.08&#x27;/&gt;&lt;rect x=&#x27;45&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;path d=&#x27;M46 86 H74 L74 104 H46Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M38 92 L44 74 Q60 68 76 74 L82 92 Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M54 72 L64 86 M66 72 L58 80&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27; fill=&#x27;none&#x27;/&gt;&lt;path d=&#x27;M60 82 l6 3 -6 3z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;1.6&#x27;/&gt;&lt;circle cx=&#x27;34&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;circle cx=&#x27;86&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;52&#x27; rx=&#x27;26&#x27; ry=&#x27;23&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27;/&gt;&lt;path d=&#x27;M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z&#x27; fill=&#x27;#7A4E3C&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;ellipse cx=&#x27;46&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;ellipse cx=&#x27;74&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;circle cx=&#x27;51&#x27; cy=&#x27;52&#x27; r=&#x27;3.4&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;circle cx=&#x27;52.1&#x27; cy=&#x27;50.9&#x27; r=&#x27;1&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;circle cx=&#x27;69&#x27; cy=&#x27;53&#x27; r=&#x27;3.4&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;circle cx=&#x27;70.1&#x27; cy=&#x27;51.9&#x27; r=&#x27;1&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;61&#x27; rx=&#x27;2&#x27; ry=&#x27;2.5&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;path d=&#x27;M22 30 q-4 7 0 9 q4 -2 0 -9z&#x27; fill=&#x27;#8EC5E8&#x27;/&gt;&lt;/svg&gt;
+
+&lt;!-- 응원 --&gt;
+&lt;svg viewBox=&quot;0 0 120 120&quot; width=&quot;120&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;학동 응원&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;113&#x27; rx=&#x27;24&#x27; ry=&#x27;4&#x27; fill=&#x27;#000&#x27; opacity=&#x27;.08&#x27;/&gt;&lt;rect x=&#x27;45&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;102&#x27; width=&#x27;12&#x27; height=&#x27;8&#x27; rx=&#x27;4&#x27; fill=&#x27;#4A4048&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;path d=&#x27;M46 86 H74 L74 104 H46Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M38 92 L44 74 Q60 68 76 74 L82 92 Z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M54 72 L64 86 M66 72 L58 80&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2&#x27; fill=&#x27;none&#x27;/&gt;&lt;path d=&#x27;M60 82 l6 3 -6 3z&#x27; fill=&#x27;#FBF3EA&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;1.6&#x27;/&gt;&lt;circle cx=&#x27;34&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;circle cx=&#x27;86&#x27; cy=&#x27;54&#x27; r=&#x27;6&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27;/&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;52&#x27; rx=&#x27;26&#x27; ry=&#x27;23&#x27; fill=&#x27;#FCE3CF&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.5&#x27;/&gt;&lt;path d=&#x27;M33 46 Q30 22 52 18 Q58 10 66 16 Q90 18 88 46 Q80 34 72 32 Q70 42 62 38 Q56 30 50 36 Q42 34 33 46Z&#x27; fill=&#x27;#7A4E3C&#x27; stroke=&#x27;#4A3A30&#x27; stroke-width=&#x27;2.2&#x27; stroke-linejoin=&#x27;round&#x27;/&gt;&lt;ellipse cx=&#x27;46&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;ellipse cx=&#x27;74&#x27; cy=&#x27;59&#x27; rx=&#x27;4.5&#x27; ry=&#x27;2.8&#x27; fill=&#x27;#F4A6A0&#x27; opacity=&#x27;.8&#x27;/&gt;&lt;path d=&#x27;M47 53 Q51 48 55 53&#x27; fill=&#x27;none&#x27; stroke=&#x27;#3B2E28&#x27; stroke-width=&#x27;2.4&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;circle cx=&#x27;69&#x27; cy=&#x27;52&#x27; r=&#x27;3.4&#x27; fill=&#x27;#3B2E28&#x27;/&gt;&lt;circle cx=&#x27;70.1&#x27; cy=&#x27;50.9&#x27; r=&#x27;1&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M55 58 Q60 65 65 58&#x27; stroke=&#x27;#3B2E28&#x27; stroke-width=&#x27;2.2&#x27; fill=&#x27;none&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M100 28 l-4 -10 M106 30 l4 -9 M108 38 l9 -3&#x27; stroke=&#x27;#F2B544&#x27; stroke-width=&#x27;3.5&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;/svg&gt;</pre>
+  <h2>코드 · 아이템 SVG</h2>
+  <pre></pre>
+</div>
+</body>
+</html>
