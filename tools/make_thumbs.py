@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 테마 썸네일 생성기: themes/*.html 의 미리보기(#preview)를 찍어 themes/thumbs/*.png 로 저장합니다.
-글꼴은 fontsource·galmuri npm 패키지(FONT_DIR)를 로컬로 제공해 실제 글꼴로 찍습니다.
+글꼴: FONT_DIR(fontsource·galmuri npm 패키지 폴더)가 있으면 그 글꼴을 쓰고,
+없으면 인터넷의 Google Fonts·jsdelivr에서 바로 불러옵니다(GitHub Actions 등 인터넷이 되는 환경).
 
     python3 tools/make_thumbs.py
 """
@@ -40,7 +41,8 @@ def galmuri_css():
     return re.sub(r"url\((['\"]?)(?!http)([^)'\"]+)\1\)", lambda m: f"url(http://127.0.0.1:{PORT}/galmuri/dist/{m.group(2).lstrip('./')})", css)
 
 async def main():
-    threading.Thread(target=serve, daemon=True).start()
+    local = os.path.isdir(FONT_DIR)
+    if local: threading.Thread(target=serve, daemon=True).start()
     meta = json.load(open(f"{ROOT}/themes/themes.json", encoding="utf-8"))
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -51,12 +53,12 @@ async def main():
             if "galmuri" in u and u.endswith(".css"): return await r.fulfill(status=200, content_type="text/css", body=galmuri_css())
             if u.startswith("http://127.0.0.1") or u.startswith("file:"): return await r.continue_()
             return await r.abort()
-        await pg.route("**/*", route)
+        if local: await pg.route("**/*", route)
         await pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='*{animation:none!important}';document.head.appendChild(s)})")
         for m in meta:
             await pg.goto(f"file://{ROOT}/themes/{m['v']}.html")
             await pg.evaluate("document.fonts.ready")
-            await pg.wait_for_timeout(300)
+            await pg.wait_for_timeout(300 if local else 1500)
             png = await pg.locator("#preview").screenshot()
             im = Image.open(io.BytesIO(png)).convert("RGB")
             w = 880; im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)

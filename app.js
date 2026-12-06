@@ -137,7 +137,7 @@ function renderStep(){
     const list = (typeof THEMES!=="undefined" ? THEMES : []);
     const card = (v, label, desc, img, link) => `<div class="theme-card" aria-pressed="${S.theme===v}">
         <button type="button" class="theme-pick" data-theme="${esc(v)}">
-          ${img ? `<img src="${esc(img)}" alt="${esc(label)} 미리보기" loading="lazy">` : `<div class="theme-blank">Aa</div>`}
+          ${img ? `<img src="${esc(img)}" alt="${esc(label)} 미리보기" loading="lazy" onerror="this.style.visibility='hidden'">` : `<div class="theme-blank">Aa</div>`}
           <b>${esc(label)}</b><span>${esc(desc)}</span></button>
         ${link ? `<a class="theme-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(L.themeOpen)}</a>` : ""}
       </div>`;

@@ -2,260 +2,110 @@
 """
 테마 레퍼런스 페이지 생성기
 -------------------------------------------------------------
-THEMES 목록을 고치고 아래 명령을 실행하면 themes/ 폴더의
-테마 페이지(.html), AI용 사양(.md), 갤러리(index.html), themes.json 이 다시 만들어집니다.
+테마 하나 = tools/themes/<id>.json 파일 하나입니다.
+JSON을 추가·수정한 뒤 아래 명령을 실행하면 themes/ 폴더의
+테마 페이지(.html), AI용 사양(.md), 갤러리(index.html), themes.json, themes.js 가 다시 만들어집니다.
 
-    python3 tools/build_themes.py
+    python3 tools/build_themes.py          # 페이지 생성 (검사 포함)
+    python3 tools/make_thumbs.py           # 미리보기 이미지 생성
 
-썸네일(themes/thumbs/*.png)은 tools/make_thumbs.py 로 만듭니다.
+JSON 형식과 디자인 규칙은 THEME_DESIGN_GUIDE.md 를 보세요.
 """
-import html, json, os, sys, textwrap
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme_items import ITEMS, pix_runs
+import glob, html, json, os, re, sys, textwrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "themes")
+SRC = os.path.join(ROOT, "tools", "themes")
 BASE_URL = "https://heewonsong1114.github.io/math-app-prompt-maker/themes/"
 
-# ────────────────────────────────────────────────────────────
-#  캐릭터 SVG
-# ────────────────────────────────────────────────────────────
 EXPRS = [("basic", "기본"), ("happy", "정답·기쁨"), ("confused", "오답·갸웃"), ("cheer", "응원")]
-
-def face(expr, cx, cy, ink, blush, gap=13, s=1.0, mouth="#E8616F"):
-    g = gap * s
-    out = [f'<ellipse cx="{cx-g-7*s:.1f}" cy="{cy+7*s:.1f}" rx="{6*s:.1f}" ry="{3.6*s:.1f}" fill="{blush}" opacity=".75"/>',
-           f'<ellipse cx="{cx+g+7*s:.1f}" cy="{cy+7*s:.1f}" rx="{6*s:.1f}" ry="{3.6*s:.1f}" fill="{blush}" opacity=".75"/>']
-    def dot(x, y, r=4.2):
-        return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r*s:.1f}" fill="{ink}"/>'
-                f'<circle cx="{x+1.4*s:.1f}" cy="{y-1.4*s:.1f}" r="{1.3*s:.1f}" fill="#fff"/>')
-    def arc(x, y):
-        return f'<path d="M{x-5*s:.1f} {y+1.5*s:.1f} Q{x:.1f} {y-5*s:.1f} {x+5*s:.1f} {y+1.5*s:.1f}" fill="none" stroke="{ink}" stroke-width="{3*s:.1f}" stroke-linecap="round"/>'
-    sw = f'stroke="{ink}" stroke-width="{2.8*s:.1f}" stroke-linecap="round" stroke-linejoin="round" fill="none"'
-    if expr == "basic":
-        out += [dot(cx-g, cy), dot(cx+g, cy),
-                f'<path d="M{cx-5*s:.1f} {cy+8*s:.1f} Q{cx:.1f} {cy+13*s:.1f} {cx+5*s:.1f} {cy+8*s:.1f}" {sw}/>']
-    elif expr == "happy":
-        out += [arc(cx-g, cy), arc(cx+g, cy),
-                f'<path d="M{cx-7*s:.1f} {cy+7*s:.1f} Q{cx:.1f} {cy+19*s:.1f} {cx+7*s:.1f} {cy+7*s:.1f} Z" fill="{ink}"/>',
-                f'<ellipse cx="{cx:.1f}" cy="{cy+12.5*s:.1f}" rx="{3.6*s:.1f}" ry="{2.2*s:.1f}" fill="{mouth}"/>']
-    elif expr == "confused":
-        out += [dot(cx-g, cy, 4.2), dot(cx+g, cy+1*s, 3.2),
-                f'<path d="M{cx-7*s:.1f} {cy+11*s:.1f} q{3*s:.1f} {-3.5*s:.1f} {6*s:.1f} 0 t{6*s:.1f} 0" {sw}/>']
-    elif expr == "cheer":
-        out += [arc(cx-g, cy), dot(cx+g, cy),
-                f'<path d="M{cx-7*s:.1f} {cy+7*s:.1f} Q{cx:.1f} {cy+16*s:.1f} {cx+7*s:.1f} {cy+7*s:.1f}" {sw}/>']
-    return "".join(out)
-
-def extras(expr, ink, accent, x=98, y=20):
-    if expr == "happy":
-        return (f'<path d="M{x} {y-9} l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="{accent}"/>'
-                f'<path d="M{x-80} {y+4} l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="{accent}"/>')
-    if expr == "confused":
-        return (f'<text x="{x}" y="{y+6}" font-family="sans-serif" font-weight="700" font-size="24" fill="{ink}" text-anchor="middle">?</text>'
-                f'<path d="M{x-6} {y+18} q-4 7 0 9 q4 -2 0 -9z" fill="#9BD4F5"/>')
-    if expr == "cheer":
-        return f'<path d="M{x} {y+8} c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z" fill="#FF6B8B"/>'
-    return ""
+ROLES = ["배경", "카드", "주색", "보조", "강조", "글자", "선", "정답", "오답"]
+VOCAB_KEYS = ["점수", "단계·레벨", "시작하기", "다음 문제", "정답", "오답", "결과 화면"]
+KINDS = ["착용(머리)", "착용(몸)", "먹이", "소품"]
 
 def svg_wrap(inner, label):
     return f'<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>'
 
-# 1. 토끼 젤리 (동물 마을)
-def ch_bunny(expr):
-    ink, line, body, inner, blush = "#4A3B3B", "#6B4F4F", "#FFE0E8", "#FFB3C6", "#FF9EB5"
-    p = [
-      f'<ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".08"/>',
-      f'<ellipse cx="42" cy="30" rx="10" ry="24" transform="rotate(-12 42 30)" fill="{body}" stroke="{line}" stroke-width="3"/>',
-      f'<ellipse cx="78" cy="30" rx="10" ry="24" transform="rotate(12 78 30)" fill="{body}" stroke="{line}" stroke-width="3"/>',
-      f'<ellipse cx="42" cy="32" rx="4.5" ry="15" transform="rotate(-12 42 32)" fill="{inner}"/>',
-      f'<ellipse cx="78" cy="32" rx="4.5" ry="15" transform="rotate(12 78 32)" fill="{inner}"/>',
-      f'<path d="M22 76 C22 48 40 40 60 40 C80 40 98 48 98 76 C98 98 82 106 60 106 C38 106 22 98 22 76Z" fill="{body}" stroke="{line}" stroke-width="3"/>',
-      f'<ellipse cx="44" cy="54" rx="8" ry="5" fill="#fff" opacity=".7"/>',
-      face(expr, 60, 72, ink, blush)]
-    return "".join(p) + extras(expr, ink, "#FFC94D")
-
-# 2. 우주 탐험가
-def ch_astro(expr):
-    ink, suit, glass, rim, blush = "#2F2A4A", "#FFFFFF", "#EAF2FF", "#8B7CF6", "#FFA8C5"
-    p = [
-      f'<ellipse cx="60" cy="112" rx="26" ry="4.5" fill="#000" opacity=".08"/>',
-      f'<line x1="60" y1="14" x2="60" y2="24" stroke="{rim}" stroke-width="3" stroke-linecap="round"/>',
-      f'<circle cx="60" cy="11" r="5" fill="#FFB86B"/>',
-      f'<rect x="38" y="80" width="44" height="28" rx="14" fill="{suit}" stroke="{rim}" stroke-width="3"/>',
-      f'<circle cx="60" cy="94" r="5" fill="#5EC8E5"/>',
-      f'<circle cx="60" cy="58" r="36" fill="{suit}" stroke="{rim}" stroke-width="3.5"/>',
-      f'<rect x="32" y="38" width="56" height="44" rx="22" fill="{glass}" stroke="{rim}" stroke-width="2.5"/>',
-      f'<path d="M40 48 q6 -8 16 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>',
-      face(expr, 60, 58, ink, blush, gap=11, s=.9)]
-    return "".join(p) + extras(expr, ink, "#FFB86B")
-
-# 3. 새싹 슬라임 (판타지)
-def ch_slime(expr):
-    ink, line, body, blush = "#2E3B2F", "#3E8E5E", "#B8EBC8", "#F59E9E"
-    p = [
-      f'<ellipse cx="60" cy="110" rx="36" ry="5" fill="#000" opacity=".09"/>',
-      f'<path d="M60 30 C80 44 100 62 100 84 C100 102 84 108 60 108 C36 108 20 102 20 84 C20 62 40 44 60 30Z" fill="{body}" stroke="{line}" stroke-width="3"/>',
-      f'<path d="M60 30 C60 20 64 12 72 8" stroke="{line}" stroke-width="3" fill="none" stroke-linecap="round"/>',
-      f'<path d="M72 8 C84 6 90 14 86 20 C78 22 72 16 72 8Z" fill="#6CC28B" stroke="{line}" stroke-width="2.5"/>',
-      f'<path d="M64 16 C56 8 46 10 46 17 C52 22 60 20 64 16Z" fill="#8ED8A6" stroke="{line}" stroke-width="2.5"/>',
-      f'<ellipse cx="42" cy="66" rx="7" ry="10" transform="rotate(25 42 66)" fill="#fff" opacity=".65"/>',
-      face(expr, 60, 80, ink, blush)]
-    return "".join(p) + extras(expr, ink, "#E0A526")
-
-# 4. 구름 스티커 (다이어리)
-def ch_cloud(expr):
-    ink, body, blush = "#3D3D3D", "#FFFFFF", "#FF9F9F"
-    shape = "M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z"
-    p = [
-      f'<path d="{shape}" transform="translate(3 4)" fill="#000" opacity=".12"/>',
-      f'<path d="{shape}" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>',
-      f'<path d="{shape}" fill="#DDF0FF" stroke="#8FC1E3" stroke-width="3" stroke-linejoin="round"/>',
-      f'<ellipse cx="42" cy="66" rx="7" ry="4" fill="#fff" opacity=".9"/>',
-      face(expr, 61, 74, ink, blush, gap=12, s=.95)]
-    return "".join(p) + extras(expr, ink, "#FFD86E", x=100, y=26)
-
-# 5. 픽셀 친구 (레트로)
-PIX_BASE = [
- "................",
- "................",
- "....kkkkkkkk....",
- "..kkbbbbbbbbkk..",
- ".kbbbbbbbbbbbbk.",
- ".kbhhbbbbbbbbbk.",
- "kbbhbbbbbbbbbbbk",
- "kbbbbbbbbbbbbbbk",
- "kbbbbbbbbbbbbbbk",
- "kbbbbbbbbbbbbbbk",
- "kbbbbbbbbbbbbbbk",
- "kbbbbbbbbbbbbbbk",
- ".kbbbbbbbbbbbbk.",
- "..kkbbbbbbbbkk..",
- "...kkk.kk.kkk...",
- "................",
-]
-PIX_FACE = {
- "basic":    [(5,8,"k"),(5,9,"k"),(10,8,"k"),(10,9,"k"),(3,10,"p"),(4,10,"p"),(11,10,"p"),(12,10,"p"),(7,11,"k"),(8,11,"k")],
- "happy":    [(4,9,"k"),(5,8,"k"),(6,9,"k"),(9,9,"k"),(10,8,"k"),(11,9,"k"),(3,10,"p"),(12,10,"p"),(6,10,"k"),(9,10,"k"),(7,11,"k"),(8,11,"k"),(7,10,"r"),(8,10,"r"),(14,1,"a"),(13,2,"a"),(15,2,"a"),(14,3,"a")],
- "confused": [(5,8,"k"),(5,9,"k"),(10,9,"k"),(3,10,"p"),(12,10,"p"),(6,12,"k"),(7,11,"k"),(8,12,"k"),(9,11,"k"),(14,4,"d"),(14,5,"d"),(13,5,"d")],
- "cheer":    [(4,9,"k"),(5,9,"k"),(6,9,"k"),(10,8,"k"),(10,9,"k"),(3,10,"p"),(12,10,"p"),(6,10,"k"),(7,11,"k"),(8,11,"k"),(9,10,"k"),(13,1,"r"),(15,1,"r"),(13,2,"r"),(14,2,"r"),(15,2,"r"),(14,3,"r")],
-}
-PIX_COL = {"k":"#1F3A2B","b":"#9BD67B","h":"#D9F5C4","p":"#F59E9E","r":"#E4572E","a":"#F2C14E","d":"#7EC8E3"}
-def ch_pixel(expr):
-    grid = [list(r) for r in PIX_BASE]
-    for x, y, c in PIX_FACE[expr]:
-        grid[y][x] = c
-    return pix_runs(grid, PIX_COL, 7, 4, 4)
-
-# 6. 푸딩 (디저트 카페)
-def ch_pudding(expr):
-    ink, line, body, top, blush = "#5A3E36", "#B7794E", "#FFE39A", "#B5651D", "#F7A1B0"
-    p = [
-      f'<ellipse cx="60" cy="108" rx="44" ry="8" fill="#fff" stroke="#E8C9BC" stroke-width="3"/>',
-      f'<path d="M30 48 C28 72 30 92 36 104 L84 104 C90 92 92 72 90 48 Z" fill="{body}" stroke="{line}" stroke-width="3" stroke-linejoin="round"/>',
-      f'<path d="M30 48 C32 38 88 38 90 48 C90 56 84 52 80 58 C76 64 72 54 66 60 C60 66 56 54 50 60 C44 66 40 54 36 58 C32 62 30 56 30 48Z" fill="{top}" stroke="{line}" stroke-width="3" stroke-linejoin="round"/>',
-      f'<path d="M60 34 C60 26 64 20 70 18" stroke="#3E7D4E" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
-      f'<circle cx="58" cy="36" r="8" fill="#E8434F" stroke="#A62B35" stroke-width="2"/>',
-      f'<circle cx="55.5" cy="33.5" r="2.2" fill="#fff" opacity=".8"/>',
-      f'<ellipse cx="40" cy="78" rx="4" ry="9" fill="#fff" opacity=".55"/>',
-      face(expr, 60, 78, ink, blush, gap=12, s=.95)]
-    return "".join(p) + extras(expr, ink, "#F7B8C4", x=102, y=26)
+def strip_svg(s):
+    """<svg ...> 겉 태그가 붙어 있으면 떼어 내고 안쪽 내용만 남김"""
+    s = (s or "").strip()
+    m = re.match(r"^<svg[^>]*>(.*)</svg>$", s, re.S)
+    return m.group(1).strip() if m else s
 
 # ────────────────────────────────────────────────────────────
-#  테마 데이터
+#  테마 JSON 불러오기와 검사
 # ────────────────────────────────────────────────────────────
-GF = "https://fonts.googleapis.com/css2?family={}&display=swap"
-THEMES = [
- dict(id="animal-village", name="포근 동물 마을", short="말랑한 파스텔, 둥근 카드, 토끼 젤리 친구",
-   concept="작은 동물 마을을 여행하며 문제를 풀면 마을이 하나씩 밝아지는 세계. 모든 것이 말랑하고 둥글며, 따뜻한 크림색 바탕에 딸기우유·민트·꿀색이 포인트가 된다.",
-   palette=[("배경","크림","#FFF7EC"),("카드","화이트","#FFFFFF"),("주색","딸기우유","#FF8FAB"),("보조","민트","#7CC6B8"),("강조","꿀","#FFC94D"),("글자","코코아","#4A3B3B"),("선","살구 테두리","#F2D9C9"),("정답","새싹","#5DBB8A"),("오답","산호","#F28B82")],
-   primary_ink="#FFFFFF", primary_dark="#E86F8E",
-   fonts=dict(head="Jua", body="Gowun Dodum", css=GF.format("Jua&family=Gowun+Dodum")),
-   radius="22px", bw="2px", shadow="0 6px 0 #F1D9C8", btn_shadow="0 5px 0 #E06A8A",
-   bg_css="background-color:#FFF7EC;background-image:radial-gradient(#F6E3D3 1.6px, transparent 1.7px);background-size:22px 22px;",
-   extra_css=".t-card{box-shadow:0 6px 0 #F1D9C8}",
-   decor='<svg class="decor d1" viewBox="0 0 120 50"><path d="M20 40 C6 40 6 22 20 22 C22 10 42 8 48 20 C54 6 80 8 80 24 C96 22 98 40 84 40Z" fill="#fff" stroke="#F2D9C9" stroke-width="2"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M0 40 C20 22 40 22 60 32 C80 20 100 22 120 40Z" fill="#CDEBD9"/><path d="M30 30 l4 -12 4 12" fill="#7CC6B8"/><path d="M86 30 l4 -10 4 10" fill="#7CC6B8"/></svg>',
-   char=dict(name="몽글이", fn=ch_bunny, desc="분홍빛 토끼 젤리. 긴 귀 두 개, 통통한 물방울 몸, 까만 점 눈, 분홍 볼터치. 진한 코코아색 3px 외곽선."),
-   vocab=[("점수","별"),("단계·레벨","마을"),("시작하기","여행 떠나기"),("다음 문제","다음 집으로"),("정답","딩동! 맞았어요"),("오답","다시 해 볼까?"),("결과 화면","오늘의 마을 일기")],
-   motion=["캐릭터는 평소 3초 주기로 위아래 4px 둥실(float)","정답이면 캐릭터가 통통 2번 튀고(bounce) 별이 점수판으로 날아감","오답이면 캐릭터가 고개를 좌우로 갸웃(tilt), 화면은 흔들지 않음","버튼은 누르면 4px 아래로 쏙 들어감"],
-   dos=["모서리는 20px 이상으로 둥글게","카드 아래에 살구색 ‘두께감’ 그림자(0 6px 0)","배경에 작은 점무늬와 구름·풀잎 장식"],
-   donts=["어두운 배경, 회색 기본 버튼","날카로운 모서리, 얇은 1px 선만 쓰기","캐릭터를 이모지로 대신하기"]),
+def lum(hexcode):
+    h = hexcode.lstrip("#")
+    r, g, b = (int(h[i:i+2], 16) / 255 for i in (0, 2, 4))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 
- dict(id="pastel-space", name="파스텔 우주 탐험", short="라벤더 하늘, 반짝이는 별, 꼬마 우주인",
-   concept="밝은 라벤더빛 우주를 꼬마 우주인과 함께 탐험한다. 행성 하나가 한 단계이고, 문제를 풀면 로켓 연료가 채워진다. 우주지만 어둡지 않고 새벽하늘처럼 밝다.",
-   palette=[("배경","라벤더 하늘","#F3F0FF"),("카드","화이트","#FFFFFF"),("주색","보라 행성","#8B7CF6"),("보조","하늘 물빛","#5EC8E5"),("강조","주황 별","#FFB86B"),("글자","밤하늘 남색","#2F2A4A"),("선","연보라 테두리","#DCD6FA"),("정답","오로라 초록","#4CC9A0"),("오답","분홍 혜성","#F47C9C")],
-   primary_ink="#FFFFFF", primary_dark="#6F5FE0",
-   fonts=dict(head="Do Hyeon", body="Gowun Dodum", css=GF.format("Do+Hyeon&family=Gowun+Dodum")),
-   radius="18px", bw="2px", shadow="0 8px 24px rgba(139,124,246,.18)", btn_shadow="0 6px 16px rgba(139,124,246,.35)",
-   bg_css="background-color:#F3F0FF;background-image:radial-gradient(circle at 20% 15%, #FFFFFF 0 2px, transparent 3px),radial-gradient(circle at 70% 40%, #FFFFFF 0 1.5px, transparent 2.5px),radial-gradient(circle at 40% 80%, #E3DCFF 0 2px, transparent 3px),linear-gradient(180deg,#EDE8FF 0%,#E8F6FF 100%);background-size:140px 140px,180px 180px,160px 160px,100% 100%;",
-   extra_css=".t-title{letter-spacing:.02em}.t-progress span{background:linear-gradient(90deg,#8B7CF6,#5EC8E5)}",
-   decor='<svg class="decor d1" viewBox="0 0 120 80"><circle cx="60" cy="40" r="24" fill="#FFD3A8"/><ellipse cx="60" cy="42" rx="44" ry="10" fill="none" stroke="#B9AEF9" stroke-width="5" transform="rotate(-12 60 42)"/><circle cx="52" cy="32" r="4" fill="#fff" opacity=".7"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M20 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFB86B"/><path d="M70 6 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#8B7CF6"/><path d="M104 22 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#5EC8E5"/></svg>',
-   char=dict(name="코코", fn=ch_astro, desc="하얀 우주복의 꼬마 우주인. 둥근 헬멧 유리창 안에 얼굴, 머리 위 주황 안테나 공, 가슴에 하늘색 단추. 보라 3px 외곽선."),
-   vocab=[("점수","별 조각"),("단계·레벨","행성"),("시작하기","발사!"),("다음 문제","다음 행성으로"),("정답","교신 성공!"),("오답","궤도를 다시 계산해 볼까?"),("결과 화면","탐사 일지")],
-   motion=["배경의 작은 별이 천천히 반짝임(twinkle, 2~4초)","정답이면 로켓 연료 막대가 차오르고 별 조각이 반짝이며 모임","오답이면 우주인이 살짝 빙글 기울어짐","화면 전환은 아래에서 위로 부드럽게 떠오름"],
-   dos=["밝은 라벤더→하늘색 그라데이션 배경","그림자는 보랏빛으로 부드럽게 번지게","행성·별 장식은 문제 영역 밖에만"],
-   donts=["검정·남색 우주 배경에 흰 글씨","네온 색, 강한 빛번짐","별 장식이 글자를 가리는 배치"]),
+def contrast(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
 
- dict(id="forest-fantasy", name="숲속 판타지 모험", short="양피지 지도, 퀘스트 카드, 새싹 슬라임",
-   concept="양피지 지도를 펼쳐 숲속 왕국을 모험한다. 문제는 ‘퀘스트’, 정답을 맞히면 금화와 경험치를 얻고 다음 지역이 열린다. 따뜻한 종이색 바탕에 숲 초록과 금색.",
-   palette=[("배경","양피지","#F7EED8"),("카드","밝은 종이","#FFFBF0"),("주색","숲 초록","#3E8E5E"),("보조","단풍 적갈색","#C8553D"),("강조","금화","#E0A526"),("글자","고목 갈색","#3B2F25"),("선","낡은 테두리","#D9C7A0"),("정답","새싹","#4FA36B"),("오답","단풍","#D0614A")],
-   primary_ink="#FFFFFF", primary_dark="#2E6E48",
-   fonts=dict(head="Gowun Batang", body="Gowun Dodum", css=GF.format("Gowun+Batang:wght@400;700&family=Gowun+Dodum")),
-   radius="12px", bw="2px", shadow="0 4px 0 #E3D3AE", btn_shadow="0 4px 0 #2A5E3E",
-   bg_css="background-color:#F7EED8;background-image:radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 60%),radial-gradient(ellipse at 80% 90%, rgba(201,168,110,.18), transparent 55%);",
-   extra_css=".t-title{font-weight:700}.t-card{outline:1.5px solid #E6D6B2;outline-offset:-8px}.t-chip{border-style:dashed}",
-   decor='<svg class="decor d1" viewBox="0 0 120 80"><path d="M10 70 L30 30 L50 70Z" fill="#6E9E72"/><path d="M40 70 L64 18 L88 70Z" fill="#4E8A5E"/><path d="M78 70 L96 38 L114 70Z" fill="#7DAE7F"/><rect x="60" y="60" width="8" height="12" fill="#8A6A4A"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M10 30 Q40 10 60 26 T110 18" fill="none" stroke="#C8553D" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M104 10 l8 8 m0 -8 l-8 8" stroke="#C8553D" stroke-width="3" stroke-linecap="round"/></svg>',
-   char=dict(name="말랑", fn=ch_slime, desc="민트색 물방울 슬라임. 머리 위에 새싹 잎 두 장, 반짝이는 하이라이트, 까만 점 눈. 숲 초록 3px 외곽선."),
-   vocab=[("점수","금화"),("단계·레벨","지역"),("시작하기","모험 시작"),("다음 문제","다음 퀘스트"),("정답","퀘스트 완료!"),("오답","함정이었어! 다시 도전"),("결과 화면","모험 기록서")],
-   motion=["정답이면 금화가 튀어 올라 주머니로 들어감","퀘스트 카드는 양피지가 펼쳐지듯 위에서 아래로 열림","오답이면 슬라임이 납작하게 눌렸다 원래대로(squash)","지도 위 경로 점선이 다음 지역까지 그려짐"],
-   dos=["양피지색 바탕과 안쪽 이중 테두리 카드","제목은 명조 계열(고운바탕) 굵게","지도·경로·깃발 같은 모험 소품"],
-   donts=["검은 판타지 배경, 어두운 던전 분위기","무기·폭력적인 이미지","너무 많은 장식으로 문제가 묻히기"]),
+def load_theme(path):
+    errs, warns = [], []
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return None, [f"JSON 문법 오류 {e.lineno}번째 줄 {e.colno}번째 글자: {e.msg} (SVG 안의 큰따옴표는 \\\" 로 써야 해요)"], warns
+    need = ["id", "name", "short", "concept", "palette", "primary_ink", "primary_dark", "fonts", "radius", "bw",
+            "shadow", "btn_shadow", "bg_css", "character", "items", "vocab", "motion", "dos", "donts"]
+    for k in need:
+        if k not in d: errs.append(f"필수 항목 없음: {k}")
+    if errs: return None, errs, warns
+    if not re.fullmatch(r"[a-z0-9-]+", d["id"]): errs.append("id는 영어 소문자·숫자·하이픈만")
+    if os.path.basename(path) != d["id"] + ".json": errs.append("파일 이름이 id와 달라요")
+    pal = {p["role"]: p for p in d["palette"]}
+    for r in ROLES:
+        if r not in pal: errs.append(f"팔레트 역할 없음: {r}")
+        elif not re.fullmatch(r"#[0-9A-Fa-f]{6}", pal[r]["hex"]): errs.append(f"색 코드 형식 오류: {r}")
+    if not errs:
+        if lum(pal["배경"]["hex"]) < 0.6: errs.append("배경이 너무 어두워요(밝은 배경만 허용)")
+        if contrast(pal["글자"]["hex"], pal["배경"]["hex"]) < 4.5: errs.append("글자와 배경의 대비가 부족해요(4.5 이상)")
+        if contrast(pal["글자"]["hex"], pal["카드"]["hex"]) < 4.5: errs.append("글자와 카드의 대비가 부족해요(4.5 이상)")
+        if contrast(d["primary_ink"], pal["주색"]["hex"]) < 2.5: warns.append("주색 버튼 글자 대비가 낮아요")
+    for f in ("head", "body", "css"):
+        if f not in d["fonts"]: errs.append(f"fonts.{f} 없음")
+    ch = d["character"]
+    for k, _ in EXPRS:
+        if not ch.get("svg", {}).get(k): errs.append(f"캐릭터 표정 없음: {k}")
+    vk = [v["from"] for v in d["vocab"]]
+    for k in VOCAB_KEYS:
+        if k not in vk: errs.append(f"세계관 표현 없음: {k}")
+    if len(d["items"]) < 4: warns.append("아이템이 4개 미만이에요")
+    for it in d["items"]:
+        if it.get("kind") not in KINDS: errs.append(f"아이템 종류 오류: {it.get('name')} → {KINDS} 중 하나")
+    blob = json.dumps(d, ensure_ascii=False)
+    if re.search(r'<image|href=\\?"http|xlink:href|<script|url\(http', re.sub(r'"css": "[^"]*"', "", blob)):
+        errs.append("외부 이미지·스크립트 링크는 쓸 수 없어요(SVG 도형으로 직접 그리기)")
+    if errs: return None, errs, warns
+    t = dict(d)
+    t["palette"] = [(p["role"], p["name"], p["hex"]) for p in d["palette"]]
+    t["vocab"] = [(v["from"], v["to"]) for v in d["vocab"]]
+    t["extra_css"] = d.get("extra_css", ""); t["decor"] = d.get("decor", ""); t["scene"] = strip_svg(d.get("scene", ""))
+    svg = {k: strip_svg(v) for k, v in ch["svg"].items()}
+    t["char"] = dict(name=ch["name"], desc=ch["desc"], fn=lambda k, svg=svg: svg[k])
+    t["item_list"] = [(it["name"], it["kind"], strip_svg(it["svg"])) for it in d["items"]]
+    return t, errs, warns
 
- dict(id="diary-deco", name="다꾸 다이어리", short="모눈 종이, 마스킹테이프, 구름 스티커",
-   concept="다이어리를 꾸미듯 문제를 푼다. 모눈 종이 위에 카드가 살짝 기울어 붙어 있고, 마스킹테이프와 스티커가 포인트. 정답을 맞히면 스티커를 모은다.",
-   palette=[("배경","모눈 종이","#FFFDF7"),("카드","화이트","#FFFFFF"),("주색","코랄","#FF7A7A"),("보조","레몬","#FFD86E"),("강조","하늘","#8FC1E3"),("글자","연필 먹색","#3D3D3D"),("선","연한 모눈","#DDEBF5"),("정답","풀잎","#6CC08B"),("오답","코랄","#FF7A7A")],
-   primary_ink="#FFFFFF", primary_dark="#E65F5F",
-   fonts=dict(head="Gaegu", body="Gowun Dodum", css=GF.format("Gaegu:wght@400;700&family=Gowun+Dodum")),
-   radius="10px", bw="2px", shadow="2px 4px 0 rgba(61,61,61,.12)", btn_shadow="2px 4px 0 rgba(61,61,61,.25)",
-   bg_css="background-color:#FFFDF7;background-image:linear-gradient(#DDEBF5 1px, transparent 1px),linear-gradient(90deg,#DDEBF5 1px, transparent 1px);background-size:24px 24px;",
-   extra_css=".t-title{font-weight:700;font-size:1.25em}.t-card{position:relative;transform:rotate(-.6deg)}.t-card::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(255,216,110,.85) 0 8px,rgba(255,232,160,.85) 8px 16px);}.t-choice{border-style:dashed}",
-   decor='<svg class="decor d1" viewBox="0 0 120 60"><path d="M60 8 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3z" fill="#FFD86E" stroke="#fff" stroke-width="4"/></svg><svg class="decor d2" viewBox="0 0 120 40"><path d="M20 30 c-10 -10 0 -24 12 -14 c12 -10 22 4 12 14 l-12 10z" fill="#FF9F9F" stroke="#fff" stroke-width="3"/><circle cx="90" cy="20" r="10" fill="#8FC1E3" stroke="#fff" stroke-width="3"/></svg>',
-   char=dict(name="뭉게", fn=ch_cloud, desc="하늘색 구름 모양 스티커. 흰색 두꺼운 테두리(스티커 여백)와 살짝 떨어진 그림자, 까만 점 눈, 분홍 볼."),
-   vocab=[("점수","스티커"),("단계·레벨","페이지"),("시작하기","다이어리 펼치기"),("다음 문제","다음 장 넘기기"),("정답","참 잘했어요!"),("오답","지우개로 지우고 다시!"),("결과 화면","오늘의 다꾸 완성")],
-   motion=["정답이면 ‘참 잘했어요’ 도장이 쾅 찍힘(scale 1.4→1)","스티커가 붙을 때 살짝 회전하며 내려앉음","카드는 -1~1도 사이로 각각 다르게 기울기","오답이면 연필 선이 지워지듯 흐려졌다 사라짐"],
-   dos=["모눈 종이 배경","카드 위 마스킹테이프, 스티커 흰 테두리","제목은 손글씨 느낌(개구 Bold)"],
-   donts=["본문까지 손글씨체로 써서 읽기 어렵게 하기","너무 많이 기울여 문제를 읽기 힘들게 하기","어두운 색 종이"]),
-
- dict(id="retro-pixel", name="레트로 픽셀 게임", short="밝은 연두 화면, 각진 픽셀, 8비트 친구",
-   concept="옛날 휴대용 게임기 화면처럼 각진 픽셀 세계. 모든 상자는 굵은 테두리와 딱 떨어지는 그림자를 가진다. 밝은 연두색 화면 위에서 스테이지를 깨 나간다.",
-   palette=[("배경","게임기 화면","#E9F5D6"),("카드","밝은 화면","#F8FFF0"),("주색","도트 초록","#3A7D44"),("보조","코인 노랑","#F2C14E"),("강조","하트 빨강","#E4572E"),("글자","진초록","#1F3A2B"),("선","진초록 테두리","#1F3A2B"),("정답","초록","#3A7D44"),("오답","빨강","#E4572E")],
-   primary_ink="#FFFFFF", primary_dark="#1F3A2B",
-   fonts=dict(head="Galmuri11", body="Galmuri11", css="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"),
-   radius="0px", bw="3px", shadow="4px 4px 0 #1F3A2B", btn_shadow="4px 4px 0 #1F3A2B",
-   bg_css="background-color:#E9F5D6;background-image:linear-gradient(rgba(31,58,43,.05) 50%, transparent 50%);background-size:100% 4px;",
-   extra_css=".t-chip,.t-bubble,.t-choice{border-radius:0}.t-card,.t-btn,.t-choice,.t-chip,.t-bubble{border-color:#1F3A2B}.t-btn{border-color:#1F3A2B}.t-title{font-size:1.05em;line-height:1.4}.t-progress{border:3px solid #1F3A2B;border-radius:0}.t-progress span{border-radius:0;background:repeating-linear-gradient(90deg,#3A7D44 0 10px,#2F6A38 10px 12px)}.char svg{image-rendering:pixelated}",
-   decor='<svg class="decor d1" viewBox="0 0 120 40" shape-rendering="crispEdges"><g fill="#F2C14E" stroke="#1F3A2B" stroke-width="2"><rect x="10" y="10" width="16" height="16"/><rect x="40" y="10" width="16" height="16"/><rect x="70" y="10" width="16" height="16"/></g></svg><svg class="decor d2" viewBox="0 0 120 40" shape-rendering="crispEdges"><g fill="#E4572E"><rect x="10" y="10" width="6" height="6"/><rect x="22" y="10" width="6" height="6"/><rect x="4" y="16" width="30" height="6"/><rect x="10" y="22" width="18" height="6"/><rect x="16" y="28" width="6" height="6"/></g></svg>',
-   char=dict(name="픽셀이", fn=ch_pixel, desc="16×16 픽셀로 그린 연두색 동글이. 진초록 1픽셀 외곽선, 2픽셀 점 눈, 분홍 볼. 모든 도형은 정사각형 픽셀로만."),
-   vocab=[("점수","코인"),("단계·레벨","스테이지"),("시작하기","PRESS START"),("다음 문제","NEXT STAGE"),("정답","CLEAR!"),("오답","MISS! 한 번 더"),("결과 화면","하이스코어")],
-   motion=["움직임은 부드럽지 않게 steps()로 뚝뚝 끊어서","정답이면 코인이 위로 튀었다 사라짐(steps 4)","오답이면 화면 테두리가 빨강으로 2번 깜빡","글자는 한 글자씩 타자 치듯 나타남"],
-   dos=["둥근 모서리 0, 굵은 3px 테두리, 4px 딱 떨어지는 그림자","픽셀 글꼴(갈무리11)","밝은 연두 화면 배경"],
-   donts=["검정 배경 + 네온 글자의 ‘아케이드’ 스타일","부드러운 그라데이션·블러 그림자","픽셀 글꼴로 긴 설명문 쓰기(설명은 짧게)"]),
-
- dict(id="dessert-cafe", name="달콤 디저트 카페", short="딸기크림, 캐러멜, 푸딩 친구",
-   concept="작은 디저트 카페에서 주문을 받듯 문제를 푼다. 정답을 맞힐 때마다 진열대에 디저트가 하나씩 채워진다. 딸기크림·캐러멜·민트의 달콤한 색감.",
-   palette=[("배경","딸기우유","#FFF4F0"),("카드","생크림","#FFFFFF"),("주색","캐러멜","#D98E5B"),("보조","딸기","#F7B8C4"),("강조","민트","#A8DCC9"),("글자","초콜릿","#5A3E36"),("선","크림 테두리","#F1D6CB"),("정답","민트","#5FB89A"),("오답","라즈베리","#E86A7E")],
-   primary_ink="#FFFFFF", primary_dark="#B8703F",
-   fonts=dict(head="Sunflower", body="Gowun Dodum", css=GF.format("Sunflower:wght@500;700&family=Gowun+Dodum")),
-   radius="26px", bw="2px", shadow="0 8px 0 #F6DDD3", btn_shadow="0 5px 0 #B8703F",
-   bg_css="background-color:#FFF4F0;background-image:repeating-linear-gradient(90deg,#FFEAE3 0 18px,#FFF4F0 18px 36px);",
-   extra_css=".t-title{font-weight:700}.t-card{border-top:10px solid #F7B8C4}.t-btn{border-radius:999px}",
-   decor='<svg class="decor d1" viewBox="0 0 120 50"><path d="M0 0 H120 V20 Q110 34 100 20 Q90 34 80 20 Q70 34 60 20 Q50 34 40 20 Q30 34 20 20 Q10 34 0 20Z" fill="#F7B8C4"/></svg><svg class="decor d2" viewBox="0 0 120 50"><circle cx="30" cy="30" r="14" fill="#FFE39A" stroke="#B7794E" stroke-width="2.5"/><circle cx="30" cy="30" r="5" fill="#FFF4F0"/><path d="M70 40 h30 l-4 -22 h-22z" fill="#A8DCC9" stroke="#5FB89A" stroke-width="2"/><circle cx="85" cy="14" r="5" fill="#E8434F"/></svg>',
-   char=dict(name="푸딩이", fn=ch_pudding, desc="캐러멜 소스가 흘러내린 노란 푸딩. 머리 위에 체리, 흰 접시 위에 앉아 있음, 까만 점 눈, 분홍 볼. 갈색 3px 외곽선."),
-   vocab=[("점수","디저트"),("단계·레벨","메뉴"),("시작하기","오픈하기"),("다음 문제","다음 주문"),("정답","주문 완성!"),("오답","레시피를 다시 볼까?"),("결과 화면","오늘의 진열대")],
-   motion=["정답이면 진열대에 디저트가 ‘톡’ 떨어져 말랑하게 흔들림(jelly)","푸딩이는 평소 좌우로 말랑말랑 흔들림","버튼은 누르면 쿠키처럼 살짝 눌림","결과 화면에서 디저트가 하나씩 차례로 등장"],
-   dos=["카드 위쪽에 딸기색 두꺼운 띠(케이크 크림)","알약 모양 버튼(완전 둥글게)","줄무늬 차양 같은 카페 소품"],
-   donts=["갈색을 너무 많이 써서 어둡게 만들기","실제 브랜드 로고·메뉴명","음식 사진 사용"]),
-]
+def load_all():
+    themes, bad = [], False
+    for p in sorted(glob.glob(os.path.join(SRC, "*.json"))):
+        if os.path.basename(p).startswith("_"): continue
+        t, errs, warns = load_theme(p)
+        name = os.path.basename(p)
+        for w in warns: print(f"  ⚠ {name}: {w}")
+        if errs:
+            bad = True
+            for e in errs: print(f"  ✗ {name}: {e}")
+        else:
+            themes.append(t)
+    if bad:
+        sys.exit("검사를 통과하지 못한 테마가 있어 중단했어요. 위 ✗ 항목을 고쳐 주세요.")
+    return sorted(themes, key=lambda t: (t.get("order", 99), t["id"]))
 
 # ────────────────────────────────────────────────────────────
 #  공통 구성 요소 CSS (테마 값은 CSS 변수로)
@@ -307,7 +157,7 @@ def mock(t, sv):
     return f"""
 <div class="mock" id="preview">
   <div class="t-app screen start" style="{t['bg_css']}">
-    {t['decor']}
+    {f'<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{t["scene"]}</svg>' if t.get("scene") else t['decor']}
     <div class="start-inner">
       <div class="char big">{sv['basic']}</div>
       <h3 class="t-title" style="font-size:30px;margin:8px 0 4px">극한 나라 여행</h3>
@@ -363,6 +213,7 @@ h2{font-family:var(--fh);font-size:24px;margin:38px 0 12px}
 .talk{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .char.big svg{width:150px;height:150px}
 .char.small svg{width:84px;height:84px}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .decor{position:absolute;pointer-events:none;opacity:.95}
 .decor.d1{width:130px;top:14px;right:14px}
 .decor.d2{width:150px;bottom:10px;left:10px}
@@ -401,7 +252,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 """.strip()
 
 def item_svgs(t):
-    return [(n, k, svg_wrap(inner, n)) for n, k, inner in ITEMS[t["id"]]]
+    return [(n, k, svg_wrap(inner, n)) for n, k, inner in t["item_list"]]
 
 def item_card_svg(t, n, k, inner):
     # 착용 아이템은 흐린 캐릭터 위에 올려 위치를 보여 줌 (화면 표시용)
@@ -410,7 +261,7 @@ def item_card_svg(t, n, k, inner):
     return svg_wrap(inner, n)
 
 def worn_svg(t):
-    wear = "".join(inner for n, k, inner in ITEMS[t["id"]] if k.startswith("착용"))
+    wear = "".join(inner for n, k, inner in t["item_list"] if k.startswith("착용"))
     return svg_wrap(t["char"]["fn"]("happy") + wear, f'{t["char"]["name"]} 착용 예시')
 
 def spec_md(t, sv, compact=False):
@@ -445,6 +296,9 @@ def spec_md(t, sv, compact=False):
         lines += ["### 착용 예시 (캐릭터 + 착용 아이템 겹치기)", "```svg", worn_svg(t), "```", ""]
     lines += ["## 11. CSS (그대로 복사해서 사용)", "```css", tokens_css(t), "", COMPONENT_CSS, t["extra_css"], "```", "",
       "## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)", "```html", t["decor"], "```", ""]
+    if t.get("scene"):
+        lines += ["## 13. 배경 장면 SVG (시작 화면·캐릭터 화면 배경, viewBox 0 0 400 300, preserveAspectRatio=\"xMidYMid slice\"로 화면을 꽉 채움)",
+                  "```svg", f'<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">{t["scene"]}</svg>', "```", ""]
     return "\n".join(lines)
 
 def page(t):
@@ -499,7 +353,7 @@ def page(t):
   <p>착용 아이템은 캐릭터와 같은 좌표로 그려져 있어 겹쳐 놓기만 하면 바로 입혀집니다.</p>
   <div class="items">
     <figure class="worn">{worn_svg(t)}<figcaption>착용 예시</figcaption></figure>
-    {"".join(f'<figure>{item_card_svg(t, n, k, inner)}<figcaption><b>{html.escape(n)}</b><span>{html.escape(k)}</span></figcaption></figure>' for n, k, inner in ITEMS[t["id"]])}
+    {"".join(f'<figure>{item_card_svg(t, n, k, inner)}<figcaption><b>{html.escape(n)}</b><span>{html.escape(k)}</span></figcaption></figure>' for n, k, inner in t["item_list"])}
   </div>
 
   <h2>색상 팔레트</h2>
@@ -543,12 +397,14 @@ def page(t):
 </html>
 """
 
+THEMES_ = []
+
 def gallery():
     cards = "".join(f"""
     <a class="card" href="{t['id']}.html">
-      <img src="thumbs/{t['id']}.png" alt="{html.escape(t['name'])} 미리보기" loading="lazy">
+      <img src="thumbs/{t['id']}.png" alt="{html.escape(t['name'])} 미리보기" loading="lazy" onerror="this.style.visibility='hidden'">
       <div><b>{html.escape(t['name'])}</b><span>{html.escape(t['short'])}</span></div>
-    </a>""" for t in THEMES)
+    </a>""" for t in THEMES_)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -585,9 +441,11 @@ a{{color:#1A3F8F}}
 """
 
 def main():
+    global THEMES_
+    THEMES_ = load_all()
     os.makedirs(os.path.join(OUT, "thumbs"), exist_ok=True)
     meta = []
-    for t in THEMES:
+    for t in THEMES_:
         sv = char_svgs(t)
         open(os.path.join(OUT, f"{t['id']}.html"), "w", encoding="utf-8").write(page(t))
         open(os.path.join(OUT, f"{t['id']}.md"), "w", encoding="utf-8").write(spec_md(t, sv))
@@ -599,14 +457,14 @@ def main():
                                   f"글꼴: 제목 {t['fonts']['head']}, 본문 {t['fonts']['body']} ({t['fonts']['css']})",
                                   f"모양: 모서리 {t['radius']}, 테두리 {t['bw']}, 카드 그림자 {t['shadow']}",
                                   f"캐릭터 {t['char']['name']}: {t['char']['desc']}",
-                                  f"{t['char']['name']} 전용 아이템(사양 문서에 SVG 코드 있음): " + ", ".join(f"{n}({k})" for n, k, _ in ITEMS[t['id']]),
+                                  f"{t['char']['name']} 전용 아이템(사양 문서에 SVG 코드 있음): " + ", ".join(f"{n}({k})" for n, k, _ in t['item_list']),
                                   "세계관 표현: " + ", ".join(f"{a}→{b}" for a, b in t["vocab"])]))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(gallery())
     open(os.path.join(OUT, "themes.json"), "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1))
     open(os.path.join(OUT, "themes.js"), "w", encoding="utf-8").write(
-        "// 자동 생성 파일입니다. 고치려면 tools/build_themes.py 의 THEMES 를 고친 뒤 다시 실행하세요.\n"
+        "// 자동 생성 파일입니다. 고치려면 tools/themes/*.json 을 고친 뒤 python3 tools/build_themes.py 를 실행하세요.\n"
         "const THEMES = " + json.dumps(meta, ensure_ascii=False, indent=1) + ";\n")
-    print("built", len(THEMES), "themes")
+    print("built", len(THEMES_), "themes")
     return meta
 
 if __name__ == "__main__":

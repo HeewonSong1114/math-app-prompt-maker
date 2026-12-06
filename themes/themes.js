@@ -1,4 +1,4 @@
-// 자동 생성 파일입니다. 고치려면 tools/build_themes.py 의 THEMES 를 고친 뒤 다시 실행하세요.
+// 자동 생성 파일입니다. 고치려면 tools/themes/*.json 을 고친 뒤 python3 tools/build_themes.py 를 실행하세요.
 const THEMES = [
  {
   "v": "animal-village",

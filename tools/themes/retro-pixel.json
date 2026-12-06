@@ -1,0 +1,157 @@
+{
+ "id": "retro-pixel",
+ "order": 5,
+ "name": "레트로 픽셀 게임",
+ "short": "밝은 연두 화면, 각진 픽셀, 8비트 친구",
+ "concept": "옛날 휴대용 게임기 화면처럼 각진 픽셀 세계. 모든 상자는 굵은 테두리와 딱 떨어지는 그림자를 가진다. 밝은 연두색 화면 위에서 스테이지를 깨 나간다.",
+ "palette": [
+  {
+   "role": "배경",
+   "name": "게임기 화면",
+   "hex": "#E9F5D6"
+  },
+  {
+   "role": "카드",
+   "name": "밝은 화면",
+   "hex": "#F8FFF0"
+  },
+  {
+   "role": "주색",
+   "name": "도트 초록",
+   "hex": "#3A7D44"
+  },
+  {
+   "role": "보조",
+   "name": "코인 노랑",
+   "hex": "#F2C14E"
+  },
+  {
+   "role": "강조",
+   "name": "하트 빨강",
+   "hex": "#E4572E"
+  },
+  {
+   "role": "글자",
+   "name": "진초록",
+   "hex": "#1F3A2B"
+  },
+  {
+   "role": "선",
+   "name": "진초록 테두리",
+   "hex": "#1F3A2B"
+  },
+  {
+   "role": "정답",
+   "name": "초록",
+   "hex": "#3A7D44"
+  },
+  {
+   "role": "오답",
+   "name": "빨강",
+   "hex": "#E4572E"
+  }
+ ],
+ "primary_ink": "#FFFFFF",
+ "primary_dark": "#1F3A2B",
+ "fonts": {
+  "head": "Galmuri11",
+  "body": "Galmuri11",
+  "css": "https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"
+ },
+ "radius": "0px",
+ "bw": "3px",
+ "shadow": "4px 4px 0 #1F3A2B",
+ "btn_shadow": "4px 4px 0 #1F3A2B",
+ "bg_css": "background-color:#E9F5D6;background-image:linear-gradient(rgba(31,58,43,.05) 50%, transparent 50%);background-size:100% 4px;",
+ "extra_css": ".t-chip,.t-bubble,.t-choice{border-radius:0}.t-card,.t-btn,.t-choice,.t-chip,.t-bubble{border-color:#1F3A2B}.t-btn{border-color:#1F3A2B}.t-title{font-size:1.05em;line-height:1.4}.t-progress{border:3px solid #1F3A2B;border-radius:0}.t-progress span{border-radius:0;background:repeating-linear-gradient(90deg,#3A7D44 0 10px,#2F6A38 10px 12px)}.char svg{image-rendering:pixelated}",
+ "decor": "<svg class=\"decor d1\" viewBox=\"0 0 120 40\" shape-rendering=\"crispEdges\"><g fill=\"#F2C14E\" stroke=\"#1F3A2B\" stroke-width=\"2\"><rect x=\"10\" y=\"10\" width=\"16\" height=\"16\"/><rect x=\"40\" y=\"10\" width=\"16\" height=\"16\"/><rect x=\"70\" y=\"10\" width=\"16\" height=\"16\"/></g></svg><svg class=\"decor d2\" viewBox=\"0 0 120 40\" shape-rendering=\"crispEdges\"><g fill=\"#E4572E\"><rect x=\"10\" y=\"10\" width=\"6\" height=\"6\"/><rect x=\"22\" y=\"10\" width=\"6\" height=\"6\"/><rect x=\"4\" y=\"16\" width=\"30\" height=\"6\"/><rect x=\"10\" y=\"22\" width=\"18\" height=\"6\"/><rect x=\"16\" y=\"28\" width=\"6\" height=\"6\"/></g></svg>",
+ "scene": "",
+ "character": {
+  "name": "픽셀이",
+  "desc": "16×16 픽셀로 그린 연두색 동글이. 진초록 1픽셀 외곽선, 2픽셀 점 눈, 분홍 볼. 모든 도형은 정사각형 픽셀로만.",
+  "svg": {
+   "basic": "<g shape-rendering=\"crispEdges\"><rect x=\"32\" y=\"18\" width=\"56\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"25\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"32\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"39\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"39\" width=\"14\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"39\" y=\"39\" width=\"63\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"4\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"46\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"46\" width=\"7\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"32\" y=\"46\" width=\"77\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"109\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"53\" width=\"98\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"60\" width=\"28\" height=\"14\" fill=\"#9BD67B\"/><rect x=\"39\" y=\"60\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"46\" y=\"60\" width=\"28\" height=\"14\" fill=\"#9BD67B\"/><rect x=\"74\" y=\"60\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"81\" y=\"60\" width=\"28\" height=\"14\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"74\" width=\"14\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"39\" y=\"74\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"81\" y=\"74\" width=\"14\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"95\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"53\" y=\"81\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"67\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"88\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"95\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"25\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"102\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/></g>",
+   "happy": "<g shape-rendering=\"crispEdges\"><rect x=\"102\" y=\"11\" width=\"7\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"32\" y=\"18\" width=\"56\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"95\" y=\"18\" width=\"7\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"109\" y=\"18\" width=\"7\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"18\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"25\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"102\" y=\"25\" width=\"7\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"11\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"32\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"39\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"39\" width=\"14\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"39\" y=\"39\" width=\"63\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"4\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"46\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"46\" width=\"7\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"32\" y=\"46\" width=\"77\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"109\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"53\" width=\"98\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"60\" width=\"28\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"39\" y=\"60\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"46\" y=\"60\" width=\"28\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"74\" y=\"60\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"81\" y=\"60\" width=\"28\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"67\" width=\"21\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"32\" y=\"67\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"39\" y=\"67\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"46\" y=\"67\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"67\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"67\" y=\"67\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"67\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"81\" y=\"67\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"88\" y=\"67\" width=\"21\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"74\" width=\"7\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"32\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"53\" y=\"74\" width=\"14\" height=\"7\" fill=\"#E4572E\"/><rect x=\"74\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"74\" width=\"7\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"95\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"53\" y=\"81\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"67\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"88\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"95\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"25\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"102\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/></g>",
+   "confused": "<g shape-rendering=\"crispEdges\"><rect x=\"32\" y=\"18\" width=\"56\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"25\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"32\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"32\" width=\"7\" height=\"7\" fill=\"#7EC8E3\"/><rect x=\"18\" y=\"39\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"39\" width=\"14\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"39\" y=\"39\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"95\" y=\"39\" width=\"14\" height=\"7\" fill=\"#7EC8E3\"/><rect x=\"4\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"46\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"46\" width=\"7\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"32\" y=\"46\" width=\"77\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"109\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"53\" width=\"98\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"60\" width=\"28\" height=\"14\" fill=\"#9BD67B\"/><rect x=\"39\" y=\"60\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"46\" y=\"60\" width=\"63\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"46\" y=\"67\" width=\"28\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"74\" y=\"67\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"81\" y=\"67\" width=\"28\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"74\" width=\"7\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"32\" y=\"74\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"74\" width=\"7\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"95\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"53\" y=\"81\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"60\" y=\"81\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"67\" y=\"81\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"81\" width=\"35\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"88\" width=\"28\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"46\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"88\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"60\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"67\" y=\"88\" width=\"35\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"95\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"25\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"102\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/></g>",
+   "cheer": "<g shape-rendering=\"crispEdges\"><rect x=\"95\" y=\"11\" width=\"7\" height=\"7\" fill=\"#E4572E\"/><rect x=\"109\" y=\"11\" width=\"7\" height=\"7\" fill=\"#E4572E\"/><rect x=\"32\" y=\"18\" width=\"56\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"95\" y=\"18\" width=\"21\" height=\"7\" fill=\"#E4572E\"/><rect x=\"18\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"25\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"25\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"102\" y=\"25\" width=\"7\" height=\"7\" fill=\"#E4572E\"/><rect x=\"11\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"32\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"32\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"39\" width=\"7\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"39\" width=\"14\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"39\" y=\"39\" width=\"63\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"4\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"46\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"46\" width=\"7\" height=\"7\" fill=\"#D9F5C4\"/><rect x=\"32\" y=\"46\" width=\"77\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"109\" y=\"46\" width=\"7\" height=\"42\" fill=\"#1F3A2B\"/><rect x=\"11\" y=\"53\" width=\"98\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"60\" width=\"63\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"74\" y=\"60\" width=\"7\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"81\" y=\"60\" width=\"28\" height=\"14\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"67\" width=\"21\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"32\" y=\"67\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"67\" width=\"21\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"25\" y=\"74\" width=\"7\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"32\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"46\" y=\"74\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"67\" y=\"74\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"74\" width=\"7\" height=\"7\" fill=\"#F59E9E\"/><rect x=\"95\" y=\"74\" width=\"14\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"53\" y=\"81\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"67\" y=\"81\" width=\"42\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"11\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"88\" width=\"84\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"102\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"95\" width=\"56\" height=\"7\" fill=\"#9BD67B\"/><rect x=\"88\" y=\"95\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"25\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"102\" width=\"14\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"102\" width=\"21\" height=\"7\" fill=\"#1F3A2B\"/></g>"
+  }
+ },
+ "items": [
+  {
+   "name": "픽셀 왕관",
+   "kind": "착용(머리)",
+   "svg": "<g shape-rendering=\"crispEdges\"><rect x=\"32\" y=\"-3\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"-3\" width=\"14\" height=\"14\" fill=\"#1F3A2B\"/><rect x=\"81\" y=\"-3\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"25\" y=\"4\" width=\"7\" height=\"21\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"4\" width=\"7\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"39\" y=\"4\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"4\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"81\" y=\"4\" width=\"7\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"88\" y=\"4\" width=\"7\" height=\"21\" fill=\"#1F3A2B\"/><rect x=\"32\" y=\"11\" width=\"14\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"46\" y=\"11\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"53\" y=\"11\" width=\"14\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"67\" y=\"11\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"74\" y=\"11\" width=\"14\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"32\" y=\"18\" width=\"21\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"53\" y=\"18\" width=\"7\" height=\"7\" fill=\"#E4572E\"/><rect x=\"60\" y=\"18\" width=\"28\" height=\"7\" fill=\"#F2C14E\"/><rect x=\"25\" y=\"25\" width=\"70\" height=\"7\" fill=\"#1F3A2B\"/></g>"
+  },
+  {
+   "name": "픽셀 스카프",
+   "kind": "착용(몸)",
+   "svg": "<g shape-rendering=\"crispEdges\"><rect x=\"11\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"88\" width=\"84\" height=\"7\" fill=\"#E4572E\"/><rect x=\"102\" y=\"88\" width=\"7\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"18\" y=\"95\" width=\"28\" height=\"7\" fill=\"#1F3A2B\"/><rect x=\"46\" y=\"95\" width=\"14\" height=\"14\" fill=\"#E4572E\"/><rect x=\"60\" y=\"95\" width=\"42\" height=\"7\" fill=\"#1F3A2B\"/></g>"
+  },
+  {
+   "name": "픽셀 사과",
+   "kind": "먹이",
+   "svg": "<g shape-rendering=\"crispEdges\"><rect x=\"60\" y=\"16\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"70\" y=\"16\" width=\"10\" height=\"10\" fill=\"#3A7D44\"/><rect x=\"50\" y=\"26\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"60\" y=\"26\" width=\"10\" height=\"10\" fill=\"#3A7D44\"/><rect x=\"70\" y=\"26\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"30\" y=\"36\" width=\"60\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"46\" width=\"10\" height=\"40\" fill=\"#1F3A2B\"/><rect x=\"30\" y=\"46\" width=\"20\" height=\"10\" fill=\"#E4572E\"/><rect x=\"50\" y=\"46\" width=\"10\" height=\"10\" fill=\"#F8FFF0\"/><rect x=\"60\" y=\"46\" width=\"30\" height=\"10\" fill=\"#E4572E\"/><rect x=\"90\" y=\"46\" width=\"10\" height=\"40\" fill=\"#1F3A2B\"/><rect x=\"30\" y=\"56\" width=\"10\" height=\"10\" fill=\"#E4572E\"/><rect x=\"40\" y=\"56\" width=\"10\" height=\"10\" fill=\"#F8FFF0\"/><rect x=\"50\" y=\"56\" width=\"40\" height=\"10\" fill=\"#E4572E\"/><rect x=\"30\" y=\"66\" width=\"60\" height=\"20\" fill=\"#E4572E\"/><rect x=\"30\" y=\"86\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"40\" y=\"86\" width=\"40\" height=\"10\" fill=\"#E4572E\"/><rect x=\"80\" y=\"86\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"40\" y=\"96\" width=\"40\" height=\"10\" fill=\"#1F3A2B\"/></g>"
+  },
+  {
+   "name": "픽셀 우유",
+   "kind": "먹이",
+   "svg": "<g shape-rendering=\"crispEdges\"><rect x=\"40\" y=\"12\" width=\"40\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"30\" y=\"22\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"40\" y=\"22\" width=\"40\" height=\"10\" fill=\"#F8FFF0\"/><rect x=\"80\" y=\"22\" width=\"10\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"32\" width=\"80\" height=\"10\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"42\" width=\"10\" height=\"50\" fill=\"#1F3A2B\"/><rect x=\"30\" y=\"42\" width=\"60\" height=\"10\" fill=\"#F8FFF0\"/><rect x=\"90\" y=\"42\" width=\"10\" height=\"50\" fill=\"#1F3A2B\"/><rect x=\"30\" y=\"52\" width=\"10\" height=\"30\" fill=\"#F8FFF0\"/><rect x=\"40\" y=\"52\" width=\"40\" height=\"10\" fill=\"#7EC8E3\"/><rect x=\"80\" y=\"52\" width=\"10\" height=\"30\" fill=\"#F8FFF0\"/><rect x=\"40\" y=\"62\" width=\"10\" height=\"10\" fill=\"#7EC8E3\"/><rect x=\"50\" y=\"62\" width=\"20\" height=\"10\" fill=\"#F8FFF0\"/><rect x=\"70\" y=\"62\" width=\"10\" height=\"10\" fill=\"#7EC8E3\"/><rect x=\"40\" y=\"72\" width=\"40\" height=\"10\" fill=\"#7EC8E3\"/><rect x=\"30\" y=\"82\" width=\"60\" height=\"10\" fill=\"#F8FFF0\"/><rect x=\"20\" y=\"92\" width=\"80\" height=\"10\" fill=\"#1F3A2B\"/></g>"
+  },
+  {
+   "name": "픽셀 보물상자",
+   "kind": "소품",
+   "svg": "<g shape-rendering=\"crispEdges\"><rect x=\"28\" y=\"28\" width=\"64\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"36\" width=\"8\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"28\" y=\"36\" width=\"64\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"92\" y=\"36\" width=\"8\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"12\" y=\"44\" width=\"8\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"44\" width=\"24\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"44\" y=\"44\" width=\"8\" height=\"8\" fill=\"#F2C14E\"/><rect x=\"52\" y=\"44\" width=\"16\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"68\" y=\"44\" width=\"8\" height=\"8\" fill=\"#F2C14E\"/><rect x=\"76\" y=\"44\" width=\"24\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"100\" y=\"44\" width=\"8\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"12\" y=\"52\" width=\"40\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"52\" y=\"52\" width=\"16\" height=\"16\" fill=\"#F2C14E\"/><rect x=\"68\" y=\"52\" width=\"40\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"12\" y=\"60\" width=\"8\" height=\"24\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"60\" width=\"24\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"44\" y=\"60\" width=\"8\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"68\" y=\"60\" width=\"8\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"76\" y=\"60\" width=\"24\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"100\" y=\"60\" width=\"8\" height=\"24\" fill=\"#1F3A2B\"/><rect x=\"20\" y=\"68\" width=\"32\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"52\" y=\"68\" width=\"16\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"68\" y=\"68\" width=\"32\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"20\" y=\"76\" width=\"80\" height=\"8\" fill=\"#8A5A2B\"/><rect x=\"12\" y=\"84\" width=\"96\" height=\"8\" fill=\"#1F3A2B\"/></g>"
+  },
+  {
+   "name": "픽셀 깃발",
+   "kind": "소품",
+   "svg": "<g shape-rendering=\"crispEdges\"><rect x=\"24\" y=\"8\" width=\"16\" height=\"88\" fill=\"#1F3A2B\"/><rect x=\"40\" y=\"16\" width=\"40\" height=\"8\" fill=\"#E4572E\"/><rect x=\"40\" y=\"24\" width=\"56\" height=\"8\" fill=\"#E4572E\"/><rect x=\"40\" y=\"32\" width=\"72\" height=\"8\" fill=\"#E4572E\"/><rect x=\"40\" y=\"40\" width=\"56\" height=\"8\" fill=\"#E4572E\"/><rect x=\"40\" y=\"48\" width=\"40\" height=\"8\" fill=\"#E4572E\"/><rect x=\"24\" y=\"96\" width=\"32\" height=\"8\" fill=\"#1F3A2B\"/><rect x=\"24\" y=\"104\" width=\"48\" height=\"8\" fill=\"#1F3A2B\"/></g>"
+  }
+ ],
+ "vocab": [
+  {
+   "from": "점수",
+   "to": "코인"
+  },
+  {
+   "from": "단계·레벨",
+   "to": "스테이지"
+  },
+  {
+   "from": "시작하기",
+   "to": "PRESS START"
+  },
+  {
+   "from": "다음 문제",
+   "to": "NEXT STAGE"
+  },
+  {
+   "from": "정답",
+   "to": "CLEAR!"
+  },
+  {
+   "from": "오답",
+   "to": "MISS! 한 번 더"
+  },
+  {
+   "from": "결과 화면",
+   "to": "하이스코어"
+  }
+ ],
+ "motion": [
+  "움직임은 부드럽지 않게 steps()로 뚝뚝 끊어서",
+  "정답이면 코인이 위로 튀었다 사라짐(steps 4)",
+  "오답이면 화면 테두리가 빨강으로 2번 깜빡",
+  "글자는 한 글자씩 타자 치듯 나타남"
+ ],
+ "dos": [
+  "둥근 모서리 0, 굵은 3px 테두리, 4px 딱 떨어지는 그림자",
+  "픽셀 글꼴(갈무리11)",
+  "밝은 연두 화면 배경"
+ ],
+ "donts": [
+  "검정 배경 + 네온 글자의 ‘아케이드’ 스타일",
+  "부드러운 그라데이션·블러 그림자",
+  "픽셀 글꼴로 긴 설명문 쓰기(설명은 짧게)"
+ ]
+}
