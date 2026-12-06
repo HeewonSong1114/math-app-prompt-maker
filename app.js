@@ -10,7 +10,7 @@ const blank = () => ({
   school:"", grade:"", subject:"", units:[], unitCustom:"",
   n1:"", n2:"", forms:[], n3:"", level:"", devices:[], grouping:"", duration:"", n4:"",
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
-  appType:"single", storage:"none", features:["mobile","feedback"], style:"clean",
+  appType:"single", storage:"none", gasMode:"later", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
   theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"link",
   prompt:"", edited:false, maxStep:0
@@ -152,6 +152,7 @@ function renderStep(){
   if(sid==="app"){
     body += group(L.appType, optButtons("appType", APPTYPES));
     body += group(L.storage, optButtons("storage", STORAGE));
+    if(S.appType==="gas" || S.storage==="collect") body += group(L.gasMode, optButtons("gasMode", GASMODES), L.gasModeNote);
     body += serverBox(L.guideLink);
     cleanFeatures();
     body += group(L.features, optButtons("features", featureList(), {multi:true, chips:true}), TEXT.multi);
@@ -207,6 +208,7 @@ function renderStep(){
     if(!S.prompt || !S.edited){ S.prompt = buildPrompt(); save(); }
     const missing = checkMissing();
     if(missing.length) body += `<div class="notice warn">${esc(TEXT.missing)} <b>${missing.map(esc).join(", ")}</b> · ${esc(TEXT.missingTail)}</div>`;
+    if((S.appType==="gas" || S.storage==="collect") && S.gasMode!=="now") body += `<div class="notice info">${TEXT.gasLaterTip}</div>`;
     const att = attachList();
     if(att) body += `<div class="notice warn">${TEXT.attachReminder.replace("{LIST}", esc(att))}</div>`;
     const steps = TEXT.nextSteps.map((t,i) => (i===2 && att) ? TEXT.nextStepsAttach : t)
@@ -287,7 +289,7 @@ function bindStep(){
       const k=b.dataset.key, v=b.dataset.v, multi=b.dataset.multi==="true";
       if(multi){ S[k] = S[k].includes(v) ? S[k].filter(x=>x!==v) : [...S[k], v]; }
       else {
-        const keep = ["mode","appType","storage","style","refMode","charMode","art","specMode"].includes(k);
+        const keep = ["mode","appType","storage","gasMode","style","refMode","charMode","art","specMode"].includes(k);
         S[k] = (S[k]===v && !keep) ? "" : v;
         if(k==="school"){ S.grade=""; S.subject=""; S.units=[]; }
         if(k==="grade" && S.school!=="high"){ S.units=[]; }
@@ -365,7 +367,7 @@ function buildPrompt(){
   if(S.grouping) env.push("활동 인원 " + find(GROUPING,S.grouping).label);
   if(S.duration) env.push("활동 시간 " + find(DURATION,S.duration).label);
   if(env.length) line(`- 사용 환경: ${env.join(" / ")}`);
-  line(`- 결과물: ${app.label}${stor?" · 데이터 "+stor.label:""}`);
+  line(`- 결과물: ${app.label}${stor?" · 데이터 "+stor.label:""}${(S.appType==="gas"||S.storage==="collect") ? " · " + (S.gasMode==="now" ? "처음부터 Apps Script로" : "먼저 단일 HTML로 다듬은 뒤 요청하면 Apps Script로 변환") : ""}`);
   const th = themeOf(), cm = charMode(), att = attachList();
   line(`- 테마: ${th ? th.label + " (레퍼런스 링크 참고)" : S.theme==="attach" ? "첨부한 레퍼런스를 테마로 사용" : (style ? style.label : "기본")}`);
   line(`- 캐릭터: ${({none:"없음", theme: th ? th.character + " (테마 기본 캐릭터)" : "없음", attach:"첨부한 캐릭터 이미지 사용", describe:"설명대로 새로 그리기"})[cm]}`);
@@ -417,17 +419,19 @@ function buildPrompt(){
   if(S.appType==="single") tech.push("HTML, CSS, JavaScript를 하나의 index.html 파일에 모두 담아, 파일을 열기만 하면 바로 실행되게 할 것", "빌드 과정이나 설치가 필요 없게 할 것");
   if(S.appType==="static") tech.push("index.html, style.css, script.js로 파일을 나누고, 각 파일의 전체 내용을 따로 제시할 것", "빌드 과정 없이 GitHub Pages에 올리면 바로 실행되게 할 것");
   if(S.appType==="react") tech.push("React 함수형 컴포넌트 하나로 작성하고, 상태 관리는 React 훅으로 할 것", "추가 설치가 필요한 라이브러리는 최소화할 것");
-  if(S.appType==="gas") tech.push("Google Apps Script 웹앱으로 만들 것: 서버 코드(Code.gs)와 화면(index.html)을 각각 전체 코드로 제시할 것", "Code.gs의 doGet으로 화면을 띄우고, google.script.run으로 학생 응답을 현재 스프레드시트의 시트에 한 줄씩 기록할 것", "기록할 열(제출 시각, 번호 또는 별명, 응답, 점수 등)과 시트 이름을 명확히 정하고, 시트가 없으면 자동으로 만들 것", "코드 아래에 구글 시트에서 Apps Script를 열고 웹 앱으로 배포하는 과정을 단계별로 안내할 것");
+  const gasLater = (S.appType==="gas" || S.storage==="collect") && S.gasMode!=="now";
+  if(gasLater) tech.push(...GAS_LATER);
+  if(S.appType==="gas" && !gasLater) tech.push("Google Apps Script 웹앱으로 만들 것: 서버 코드(Code.gs)와 화면(index.html)을 각각 전체 코드로 제시할 것", "Code.gs의 doGet으로 화면을 띄우고, google.script.run으로 학생 응답을 현재 스프레드시트의 시트에 한 줄씩 기록할 것", "기록할 열(제출 시각, 번호 또는 별명, 응답, 점수 등)과 시트 이름을 명확히 정하고, 시트가 없으면 자동으로 만들 것", "코드 아래에 구글 시트에서 Apps Script를 열고 웹 앱으로 배포하는 과정을 단계별로 안내할 것");
   if(S.storage==="none") tech.push("데이터 저장 기능은 넣지 말고, 새로고침하면 처음 상태로 돌아가게 할 것");
   if(S.storage==="local") tech.push("학생의 진행 상황과 기록은 localStorage에 저장하고, 기록 초기화 버튼을 둘 것");
-  if(S.storage==="collect" && S.appType!=="gas") tech.push("학생 결과는 Google Apps Script를 통해 교사의 구글 시트에 저장할 것: 화면 코드와 함께 Apps Script 코드(Code.gs)를 제시하고, 웹 앱 URL을 넣을 자리를 코드 위쪽 상수로 비워 둘 것");
+  if(S.storage==="collect" && S.appType!=="gas" && !gasLater) tech.push("학생 결과는 Google Apps Script를 통해 교사의 구글 시트에 저장할 것: 화면 코드와 함께 Apps Script 코드(Code.gs)를 제시하고, 웹 앱 URL을 넣을 자리를 코드 위쪽 상수로 비워 둘 것");
   if(S.storage==="realtime") tech.push("실시간 데이터 공유는 Firebase(Firestore 또는 Realtime Database)를 사용하고, 설정값을 넣을 자리를 코드 위쪽에 비워 둘 것", "Firebase 프로젝트 생성, 설정값 복사, 보안 규칙 설정 방법을 단계별로 안내하고, 학생 누구나 데이터를 지울 수 없는 보안 규칙 예시를 함께 줄 것");
   if(ai){
-    if(S.appType==="single") tech.push(...ai.single);
+    if(S.appType==="single" || gasLater) tech.push(...ai.single);
     if(S.appType==="react" && ["claude","chatgpt","gemini"].includes(S.ai)) tech.push(`${ai.label} 화면에서 바로 미리보기할 수 있는 React 컴포넌트로 작성할 것`);
     tech.push(...ai.common);
   }
-  if(S.appType==="gas" || S.storage==="collect") tech.push("AI 미리보기나 일반 브라우저처럼 Apps Script 밖에서 열었을 때도 화면이 동작하도록, 저장 기능만 건너뛰는 ‘미리보기 모드’를 넣을 것");
+  if((S.appType==="gas" || S.storage==="collect") && !gasLater) tech.push("AI 미리보기나 일반 브라우저처럼 Apps Script 밖에서 열었을 때도 화면이 동작하도록, 저장 기능만 건너뛰는 ‘미리보기 모드’를 넣을 것");
   PROMPT.techCommon.forEach((t,i) => tech.push(t + (i===0 && S.storage==="realtime" ? " (Firebase 설정값 제외)" : "")));
   bullets(tech);
   line("");
