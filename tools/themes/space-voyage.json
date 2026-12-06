@@ -1,0 +1,206 @@
+{
+ "id": "space-voyage",
+ "order": 8,
+ "name": "반짝 우주 여행",
+ "short": "장난꾸러기 외계인의 젤리 광선을 피하며 행성을 건너는 우주 여행",
+ "concept": "학생은 우주복을 입은 꼬마 우주비행사가 되어, 장난꾸러기 외계인들이 쏘는 젤리 광선과 운석을 피하며 수학 문제를 풀고 우주선을 다음 행성으로 보낸다. 밝은 낮의 우주, 레트로 장난감 우주선 느낌의 민트·코랄·크림색 세계.",
+ "palette": [
+  {
+   "role": "배경",
+   "name": "복숭아 크림",
+   "hex": "#FFF1E6"
+  },
+  {
+   "role": "카드",
+   "name": "화이트",
+   "hex": "#FFFFFF"
+  },
+  {
+   "role": "주색",
+   "name": "코랄 로켓",
+   "hex": "#F2786B"
+  },
+  {
+   "role": "보조",
+   "name": "민트 연료",
+   "hex": "#7CCFC0"
+  },
+  {
+   "role": "강조",
+   "name": "별 노랑",
+   "hex": "#FFD25A"
+  },
+  {
+   "role": "글자",
+   "name": "우주 남색",
+   "hex": "#2E3550"
+  },
+  {
+   "role": "선",
+   "name": "살구 테두리",
+   "hex": "#F3D9C7"
+  },
+  {
+   "role": "정답",
+   "name": "초록",
+   "hex": "#5DBE8C"
+  },
+  {
+   "role": "오답",
+   "name": "빨강",
+   "hex": "#E86A6A"
+  }
+ ],
+ "primary_ink": "#2E3550",
+ "primary_dark": "#D95F53",
+ "fonts": {
+  "head": "Do Hyeon",
+  "body": "Gowun Dodum",
+  "css": "https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+ },
+ "radius": "20px",
+ "bw": "2.5px",
+ "shadow": "0 6px 0 #F6DCCB",
+ "btn_shadow": "0 5px 0 #D95F53",
+ "bg_css": "background-color:#FFF1E6;background-image:radial-gradient(#FFE0CC 1.6px, transparent 1.8px),radial-gradient(#E3F5F1 1.6px, transparent 1.8px);background-size:28px 28px,28px 28px;background-position:0 0,14px 14px;",
+ "extra_css": ".t-progress span{background:linear-gradient(90deg,#F2786B,#FFD25A)}",
+ "decor": "<svg class='decor d1' viewBox='0 0 120 60'><circle cx='70' cy='30' r='18' fill='#9FE0D3' stroke='#2E3550' stroke-width='2.5'/><ellipse cx='70' cy='32' rx='32' ry='7' fill='none' stroke='#FFD25A' stroke-width='4' transform='rotate(-12 70 32)'/></svg><svg class='decor d2' viewBox='0 0 120 40'><path d='M20 10 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z' fill='#FFD25A'/><path d='M60 16 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z' fill='#F2786B'/></svg>",
+ "scene": "",
+ "character": {
+  "name": "꼬마 우주비행사",
+  "desc": "안테나 달린 크림색 헬멧과 우주복, 코랄색 귀마개와 장화를 착용한 분홍 머리 꼬마 우주비행사. 진한 남색 외곽선.",
+  "svg": {
+   "basic": "<ellipse cx=\"60\" cy=\"112\" rx=\"26\" ry=\"4.5\" fill=\"#000\" opacity=\".08\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"24\" stroke=\"#F2786B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"11\" r=\"5\" fill=\"#FFB86B\"/><rect x=\"38\" y=\"80\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"94\" r=\"5\" fill=\"#7CCFC0\"/><circle cx=\"60\" cy=\"58\" r=\"36\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3.5\"/><rect x=\"32\" y=\"38\" width=\"56\" height=\"44\" rx=\"22\" fill=\"#E6F7F3\" stroke=\"#F2786B\" stroke-width=\"2.5\"/><path d=\"M40 48 q6 -8 16 -8\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"43.8\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><ellipse cx=\"76.2\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><circle cx=\"50.1\" cy=\"58.0\" r=\"3.8\" fill=\"#2F2A4A\"/><circle cx=\"51.4\" cy=\"56.7\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"69.9\" cy=\"58.0\" r=\"3.8\" fill=\"#2F2A4A\"/><circle cx=\"71.2\" cy=\"56.7\" r=\"1.2\" fill=\"#fff\"/><path d=\"M55.5 65.2 Q60.0 69.7 64.5 65.2\" stroke=\"#2F2A4A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>",
+   "happy": "<ellipse cx=\"60\" cy=\"112\" rx=\"26\" ry=\"4.5\" fill=\"#000\" opacity=\".08\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"24\" stroke=\"#F2786B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"11\" r=\"5\" fill=\"#FFB86B\"/><rect x=\"38\" y=\"80\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"94\" r=\"5\" fill=\"#7CCFC0\"/><circle cx=\"60\" cy=\"58\" r=\"36\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3.5\"/><rect x=\"32\" y=\"38\" width=\"56\" height=\"44\" rx=\"22\" fill=\"#E6F7F3\" stroke=\"#F2786B\" stroke-width=\"2.5\"/><path d=\"M40 48 q6 -8 16 -8\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"43.8\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><ellipse cx=\"76.2\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><path d=\"M45.6 59.4 Q50.1 53.5 54.6 59.4\" fill=\"none\" stroke=\"#2F2A4A\" stroke-width=\"2.7\" stroke-linecap=\"round\"/><path d=\"M65.4 59.4 Q69.9 53.5 74.4 59.4\" fill=\"none\" stroke=\"#2F2A4A\" stroke-width=\"2.7\" stroke-linecap=\"round\"/><path d=\"M53.7 64.3 Q60.0 75.1 66.3 64.3 Z\" fill=\"#2F2A4A\"/><ellipse cx=\"60.0\" cy=\"69.2\" rx=\"3.2\" ry=\"2.0\" fill=\"#E8616F\"/><path d=\"M98 11 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z\" fill=\"#FFB86B\"/><path d=\"M18 24 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z\" fill=\"#FFB86B\"/>",
+   "confused": "<ellipse cx=\"60\" cy=\"112\" rx=\"26\" ry=\"4.5\" fill=\"#000\" opacity=\".08\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"24\" stroke=\"#F2786B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"11\" r=\"5\" fill=\"#FFB86B\"/><rect x=\"38\" y=\"80\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"94\" r=\"5\" fill=\"#7CCFC0\"/><circle cx=\"60\" cy=\"58\" r=\"36\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3.5\"/><rect x=\"32\" y=\"38\" width=\"56\" height=\"44\" rx=\"22\" fill=\"#E6F7F3\" stroke=\"#F2786B\" stroke-width=\"2.5\"/><path d=\"M40 48 q6 -8 16 -8\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"43.8\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><ellipse cx=\"76.2\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><circle cx=\"50.1\" cy=\"58.0\" r=\"3.8\" fill=\"#2F2A4A\"/><circle cx=\"51.4\" cy=\"56.7\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"69.9\" cy=\"58.9\" r=\"2.9\" fill=\"#2F2A4A\"/><circle cx=\"71.2\" cy=\"57.6\" r=\"1.2\" fill=\"#fff\"/><path d=\"M53.7 67.9 q2.7 -3.1 5.4 0 t5.4 0\" stroke=\"#2F2A4A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"98\" y=\"26\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"24\" fill=\"#2F2A4A\" text-anchor=\"middle\">?</text><path d=\"M92 38 q-4 7 0 9 q4 -2 0 -9z\" fill=\"#9BD4F5\"/>",
+   "cheer": "<ellipse cx=\"60\" cy=\"112\" rx=\"26\" ry=\"4.5\" fill=\"#000\" opacity=\".08\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"24\" stroke=\"#F2786B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"11\" r=\"5\" fill=\"#FFB86B\"/><rect x=\"38\" y=\"80\" width=\"44\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"94\" r=\"5\" fill=\"#7CCFC0\"/><circle cx=\"60\" cy=\"58\" r=\"36\" fill=\"#FFFFFF\" stroke=\"#F2786B\" stroke-width=\"3.5\"/><rect x=\"32\" y=\"38\" width=\"56\" height=\"44\" rx=\"22\" fill=\"#E6F7F3\" stroke=\"#F2786B\" stroke-width=\"2.5\"/><path d=\"M40 48 q6 -8 16 -8\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"43.8\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><ellipse cx=\"76.2\" cy=\"64.3\" rx=\"5.4\" ry=\"3.2\" fill=\"#FFA8C5\" opacity=\".75\"/><path d=\"M45.6 59.4 Q50.1 53.5 54.6 59.4\" fill=\"none\" stroke=\"#2F2A4A\" stroke-width=\"2.7\" stroke-linecap=\"round\"/><circle cx=\"69.9\" cy=\"58.0\" r=\"3.8\" fill=\"#2F2A4A\"/><circle cx=\"71.2\" cy=\"56.7\" r=\"1.2\" fill=\"#fff\"/><path d=\"M53.7 64.3 Q60.0 72.4 66.3 64.3\" stroke=\"#2F2A4A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M98 28 c-6 -6 -14 0 -7 7 l7 7 7 -7 c7 -7 -1 -13 -7 -7z\" fill=\"#FF6B8B\"/>"
+  }
+ },
+ "images": {
+  "character": {
+   "basic": "char-basic.webp",
+   "happy": "char-happy.webp",
+   "confused": "char-confused.webp",
+   "cheer": "char-cheer.webp"
+  },
+  "dressed": "dressed.webp",
+  "scene": "scene.webp"
+ },
+ "items": [
+  {
+   "name": "별 고글",
+   "kind": "착용(머리)",
+   "img": "item-1.webp",
+   "overlay": "wear-1.webp",
+   "layer": "front"
+  },
+  {
+   "name": "안테나 머리띠",
+   "kind": "착용(머리)",
+   "img": "item-2.webp",
+   "overlay": "wear-2.webp",
+   "layer": "front"
+  },
+  {
+   "name": "제트팩",
+   "kind": "착용(몸)",
+   "img": "item-3.webp",
+   "overlay": "wear-3.webp",
+   "layer": "back"
+  },
+  {
+   "name": "우주식 튜브",
+   "kind": "먹이",
+   "img": "item-4.webp"
+  },
+  {
+   "name": "별사탕 젤리",
+   "kind": "먹이",
+   "img": "item-5.webp"
+  },
+  {
+   "name": "방어막 비눗방울",
+   "kind": "능력",
+   "img": "item-6.webp"
+  },
+  {
+   "name": "순간이동 부스터",
+   "kind": "능력",
+   "img": "item-7.webp"
+  },
+  {
+   "name": "미니 우주선 장난감",
+   "kind": "소품",
+   "img": "item-8.webp"
+  },
+  {
+   "name": "행성 배지",
+   "kind": "보상",
+   "img": "item-9.webp"
+  }
+ ],
+ "cast": [
+  {
+   "name": "젤리 외계인",
+   "role": "장난꾸러기 외계인",
+   "img": {
+    "기본": "enemy-1-basic.webp",
+    "패배": "enemy-1-defeat.webp"
+   }
+  },
+  {
+   "name": "UFO 외계인",
+   "role": "장난꾸러기 외계인",
+   "img": {
+    "기본": "enemy-2-basic.webp",
+    "패배": "enemy-2-defeat.webp"
+   }
+  }
+ ],
+ "vocab": [
+  {
+   "from": "점수",
+   "to": "별 연료"
+  },
+  {
+   "from": "단계·레벨",
+   "to": "행성"
+  },
+  {
+   "from": "시작하기",
+   "to": "발사!"
+  },
+  {
+   "from": "다음 문제",
+   "to": "다음 행성으로"
+  },
+  {
+   "from": "정답",
+   "to": "피했다! 정답!"
+  },
+  {
+   "from": "오답",
+   "to": "젤리에 맞았어, 다시!"
+  },
+  {
+   "from": "결과 화면",
+   "to": "우주 항해 일지"
+  }
+ ],
+ "motion": [
+  "외계인이 화면 위쪽에서 좌우로 둥실둥실 움직이며 가끔 젤리 광선을 쏨",
+  "정답이면 우주비행사가 젤리 광선을 쏙 피하고 별 연료가 차오름",
+  "오답이면 젤리가 철퍼덕 묻었다가 금방 사라짐(아프지 않게)",
+  "외계인을 물리치면 눈이 빙글빙글 도는 패배 그림으로 바뀜"
+ ],
+ "dos": [
+  "밝은 낮의 우주, 복숭아·민트·코랄 색",
+  "장난감 같은 둥근 우주선과 행성 소품",
+  "외계인과 공격은 귀엽고 위협적이지 않게"
+ ],
+ "donts": [
+  "검은 우주 배경에 흰 글씨",
+  "무서운 외계인, 폭발·무기 표현",
+  "네온 색과 강한 빛번짐"
+ ]
+}
