@@ -5,14 +5,19 @@
    ================================================================ */
 
 :root{
-  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2430; --muted:#5d6472; --line:#dedad0;
-  --accent:#2a62d4; --accent-soft:#e8efff; --accent-ink:#1a3f8f;
-  --green:#1f7a4d; --green-soft:#e4f4ea; --amber:#8a5a00; --amber-soft:#fff3d6;
-  --red:#a3332b; --red-soft:#fde8e6; --radius:14px; --pad:26px;
+  /* 티니 느낌 색: 하늘빛 연두 바탕, 크림 종이 카드, 나무 테두리, 딸기 분홍 포인트 */
+  --bg:#D6EEDF; --card:#FFFCF5; --ink:#5B4535; --muted:#7A6352; --line:#E6CDA3;
+  --wood:#F4E4C6; --wood-edge:#B98E63; --wood-dark:#8C6445; --leaf:#B5D8A5; --leaf-dark:#86B878;
+  --accent:#E07790; --accent-soft:#FFE3EA; --accent-ink:#B04A66;
+  --pick:#E0A800; --pick-soft:#FFF5CC; --pick-ring:#FFE27A;
+  --green:#3E9A62; --green-soft:#E2F5E8; --amber:#8A5A10; --amber-soft:#FFF2CC;
+  --red:#B8483B; --red-soft:#FDE8E4; --radius:18px; --pad:26px;
+  --f-display:"Jua","Gothic A1",sans-serif;
+  --f-body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:var(--f-body);
   font-size:16px;line-height:1.6;word-break:keep-all}
 button,input,textarea,select{font:inherit;color:inherit}
 a{color:var(--accent-ink)}
@@ -232,3 +237,81 @@ html,body{overflow-x:hidden}
 .theme-peek img{width:160px;flex:none;border-radius:8px}
 .theme-peek p{margin:6px 0 0;font-size:14px;line-height:1.55}
 @media (max-width:860px){.theme-peek{flex-direction:column}.theme-peek img{width:100%;max-width:280px}}
+
+
+/* ================================================================
+   티니 느낌 꾸미기 (색·글씨체·배경). 캐릭터는 넣지 않음.
+   ================================================================ */
+body{
+  background-color:var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='260' viewBox='0 0 1600 260' preserveAspectRatio='none'%3E%3Cpath d='M0 150 C200 90 380 120 560 150 S920 90 1120 130 S1450 160 1600 110 V260 H0Z' fill='%239CC98C'/%3E%3Cpath d='M0 200 C240 160 420 190 640 205 S1040 165 1260 190 S1500 215 1600 185 V260 H0Z' fill='%23B5D8A5'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 14%, rgba(255,255,255,.75) 0 70px, transparent 71px),
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.75) 0 50px, transparent 51px),
+    radial-gradient(circle at 84% 9%, rgba(255,255,255,.7) 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 11%, rgba(255,255,255,.7) 0 42px, transparent 43px);
+  background-repeat:no-repeat;
+  background-size:100% 220px, auto, auto, auto, auto;
+  background-position:bottom center, 0 0, 0 0, 0 0, 0 0;
+  background-attachment:fixed;
+}
+h1,h2,h3,h4,.brand h1,.step-head h2,.doc h2,.doc h3,.summary h3,.result-side h4,details.guide > summary{font-family:var(--f-display);font-weight:400;letter-spacing:0}
+.step-head h2{font-size:25px}.brand h1{font-size:23px}
+
+/* 머리: 크림 종이 + 나무 테두리 */
+header.top{background:var(--card);border-bottom:3px solid var(--wood-edge);box-shadow:0 3px 0 var(--wood)}
+.logo{background:var(--accent-soft);border:2.5px solid var(--accent);color:var(--accent-ink);border-radius:14px;box-shadow:0 3px 0 var(--accent);font-family:var(--f-display);font-weight:400;font-size:22px}
+nav.tabs button{font-family:var(--f-display);font-weight:400;font-size:17px;color:var(--muted)}
+nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+
+/* 카드: 크림 종이 + 나무 테두리 + 아래 그림자 */
+.card,.stepper,.summary,.side-card,details.guide{background:var(--card);border:2.5px solid var(--wood-edge);box-shadow:0 4px 0 var(--wood-edge)}
+.navbtns{background:var(--card);border-top:2px dashed var(--line);box-shadow:none}
+.step-head .badge{font-family:var(--f-display);font-weight:400;font-size:15px;background:var(--wood);color:var(--wood-dark);border:2px solid var(--wood-edge)}
+
+/* 단계 목록 */
+.stepper button:hover{background:var(--wood)}
+.stepper .num{border-color:var(--line);color:var(--muted);background:#fff;font-family:var(--f-display);font-weight:400;font-size:14px}
+.stepper button.done .num{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.stepper button.current{background:var(--accent-soft)}
+.stepper button.current .num{border-color:var(--accent);color:var(--accent-ink);background:#fff}
+
+/* 선택지: 고르면 노란 테두리(티니 선택 표시) */
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px}
+.opt:hover{border-color:var(--wood-edge)}
+.opt b{font-weight:700}
+.opt[aria-pressed="true"]{border-color:var(--pick);background:var(--pick-soft);box-shadow:0 0 0 3px var(--pick-ring)}
+.opt[aria-pressed="true"]::after,.chips .opt[aria-pressed="true"] b::before{color:#B07A00}
+.theme-card{border:2px solid var(--line);border-radius:16px;background:#fff}
+.theme-card:hover{border-color:var(--wood-edge)}
+.theme-card[aria-pressed="true"]{border-color:var(--pick);box-shadow:0 0 0 3px var(--pick-ring)}
+.theme-card[aria-pressed="true"]::after{background:var(--pick-soft);color:#7A5A00;border-color:var(--pick)}
+.theme-pick img,.theme-blank{background:var(--wood)}
+.theme-peek{background:var(--pick-soft);border:2px dashed var(--pick)}
+
+/* 입력칸 */
+textarea, input[type=text]{border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+textarea:focus, input[type=text]:focus{border-color:var(--pick);box-shadow:0 0 0 3px var(--pick-ring)}
+
+/* 버튼: 나무 판자 느낌 */
+.btn{font-family:var(--f-display);font-weight:400;font-size:16.5px;background:var(--wood);border:2.5px solid var(--wood-edge);border-radius:14px;
+  box-shadow:0 3px 0 var(--wood-dark);color:var(--ink);transition:transform .08s, box-shadow .08s}
+.btn:hover{border-color:var(--wood-dark)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.btn.primary{background:#F59AAE;border-color:var(--accent);color:#3E2A20;box-shadow:0 3px 0 #B9566F}
+.btn.primary:hover{background:#F7A9BA}
+.btn.green{background:#CDE8BE;border-color:#6FA85B;color:#2F6A22;box-shadow:0 3px 0 #4E8A3C}
+.btn.small{font-size:15px}
+.stepper .sampleBtn{background:var(--pick-soft);border-color:var(--pick);box-shadow:0 3px 0 #B07A00;color:#6A4A00}
+
+/* 안내 상자 */
+.notice.info{background:#EAF5FF;border-color:#A9D3F2;color:#2F5F86}
+.notice.warn{background:var(--amber-soft);border-color:#E8C46A;color:var(--amber)}
+.server.ok{background:var(--green-soft);border-color:#9CCB87;color:#2F6A22}
+code{background:var(--wood);border-color:var(--line)}
+pre{background:#FFFDF8;border-color:var(--line)}
+table.cmp th{background:var(--wood)}
+.toast{border-color:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-weight:400}
+footer{color:var(--wood-dark)}
+#promptOut{font-family:var(--f-body)}
+@media (max-width:860px){ body{background-size:100% 140px, auto, auto, auto, auto} .step-head h2{font-size:21px} .brand h1{font-size:19px} }
