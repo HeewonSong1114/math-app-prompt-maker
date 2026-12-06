@@ -46,6 +46,9 @@ function serverInfo(){
   if(S.appType==="react") return {cls:"mid", text:TEXT.server.react, guide:"g-react"};
   return {cls:"ok", text:TEXT.server.ok, guide:"g-pages"};
 }
+function hasServer(){ return S.appType==="gas" || S.storage==="collect" || S.storage==="realtime"; }
+function featureList(){ return FEATURES.map(f => (f.server && !hasServer()) ? {...f, off:"서버가 필요한 기능"} : f); }
+function cleanFeatures(){ if(!hasServer()) S.features = S.features.filter(v => !(find(FEATURES,v)||{}).server); }
 function themeOf(){ return (typeof THEMES!=="undefined" && THEMES.find(t=>t.v===S.theme)) || null; }
 function charMode(){ return (S.charMode==="theme" && !themeOf()) ? "none" : S.charMode; }
 function attachList(){
@@ -63,7 +66,7 @@ function optButtons(key, options, {multi=false, chips=false}={}){
   const cur = S[key];
   return `<div class="opts${chips?" chips":""}">` + options.map(o => {
     const on = multi ? cur.includes(o.v) : cur===o.v;
-    return `<button type="button" class="opt" aria-pressed="${on}" data-key="${key}" data-v="${esc(o.v)}" data-multi="${multi}">
+    return `<button type="button" class="opt${o.off?" off":""}" aria-pressed="${on}" ${o.off?`disabled title="${esc(o.off)}"`:""} data-key="${key}" data-v="${esc(o.v)}" data-multi="${multi}">
       <b>${esc(o.label)}</b>${o.desc && !chips ? `<span>${esc(o.desc)}</span>`:""}</button>`;
   }).join("") + `</div>`;
 }
@@ -150,7 +153,9 @@ function renderStep(){
     body += group(L.appType, optButtons("appType", APPTYPES));
     body += group(L.storage, optButtons("storage", STORAGE));
     body += serverBox(L.guideLink);
-    body += group(L.features, optButtons("features", FEATURES, {multi:true, chips:true}), TEXT.multi);
+    cleanFeatures();
+    body += group(L.features, optButtons("features", featureList(), {multi:true, chips:true}), TEXT.multi);
+    if(!hasServer()) body += `<div class="notice info" style="margin-top:10px">${esc(L.serverOnly)} <button type="button" class="btn small" id="toGas">${esc(L.serverSwitch)}</button></div>`;
     body += note("n7", st.note);
   }
   if(sid==="theme"){
@@ -308,6 +313,7 @@ function bindStep(){
   $$("[data-goguide]").forEach(a=>a.onclick = e => { e.preventDefault(); openGuide(a.dataset.goguide); });
   $$("#stepCard [data-go]").forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
   $$("#stepCard .specDl").forEach(b=>b.onclick=()=>{ const th=themeOf(); if(th) saveFile(th.specText, `${th.label} 디자인 사양.txt`); });
+  const toGas=$("#toGas"); if(toGas) toGas.onclick=()=>{ S.appType="gas"; if(S.storage!=="realtime") S.storage="collect"; const y=window.scrollY; save(); renderStep(); window.scrollTo(0,y); };
   const prev=$("#prevBtn"), next=$("#nextBtn"), reset=$("#resetBtn");
   if(prev) prev.onclick=()=>goStep(step-1);
   if(next) next.onclick=()=>goStep(step+1);
@@ -341,7 +347,7 @@ function buildPrompt(){
   const ai = find(AIS,S.ai);
   const app = find(APPTYPES,S.appType);
   const stor = find(STORAGE,S.storage);
-  const feats = S.features.map(v=>find(FEATURES,v)).filter(Boolean);
+  const feats = S.features.map(v=>find(FEATURES,v)).filter(f => f && (!f.server || hasServer()));
   const style = find(STYLES,S.style);
   const fill = t => t.replaceAll("{학교급}", S.school ? SCHOOL[S.school].label : "학교").replaceAll("{대상}", target);
 

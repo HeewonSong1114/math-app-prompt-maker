@@ -329,3 +329,7 @@ footer{position:relative;z-index:1;background:rgba(255,252,245,.85);border-top:2
 /* 배포 안내·활용 팁도 종이 카드 위에 */
 .panel.doc{background:var(--card);border:2.5px solid var(--wood-edge);border-radius:var(--radius);box-shadow:0 4px 0 var(--wood-edge);padding:28px 34px}
 @media (max-width:860px){.panel.doc{padding:18px 16px}}
+
+/* 서버가 있어야 쓰는 기능(회색) */
+.opt.off{opacity:.5;cursor:not-allowed;background:#F3EFEA;border-style:dashed}
+.opt.off b::after{content:" 🔒";font-size:.85em}
