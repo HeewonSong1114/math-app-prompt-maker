@@ -6,26 +6,76 @@
 - 미리보기 페이지: https://heewonsong1114.github.io/math-app-prompt-maker/themes/diary-deco.html
 
 ## 1. 콘셉트
-다이어리를 꾸미듯 문제를 푼다. 모눈 종이 위에 카드가 살짝 기울어 붙어 있고, 마스킹테이프와 스티커가 포인트. 정답을 맞히면 스티커를 모은다.
+아직 꾸며지지 않은 다이어리 속에 작은 구름 친구 뭉게가 살고 있다. 수학 문제를 해결할 때마다 새로운 스티커와 꾸미기 아이템을 얻으며, 친구들과 함께 세상에 하나뿐인 수학 다이어리를 완성한다.
+
+## 그림 파일 (가장 먼저 사용)
+이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
+그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
+그림 파일이 없는 아이템이나 소품만 테마 분위기에 맞게 새로 그린다.
+
+### 뭉게 표정 (512×512, 투명 배경. 4장의 크기·위치가 같아서 src만 바꾸면 표정이 바뀜)
+- 기본(basic): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/char-basic.webp
+- 정답·기쁨(happy): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/char-happy.webp
+- 오답·갸웃(confused): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/char-confused.webp
+- 응원(cheer): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/char-cheer.webp
+
+### 착용 레이어 (512×512, 투명 배경)
+캐릭터 이미지와 같은 크기·같은 위치로 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
+‘앞 레이어’는 캐릭터 이미지 위(z-index 높게), ‘뒤 레이어’는 캐릭터 이미지 아래(z-index 낮게)에 깐다.
+- 리본 핀 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/wear-1.webp
+- 하트 머리띠 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/wear-2.webp
+- 하트 스티커 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/wear-3.webp
+착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+
+### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/dressed.webp
+
+### 아이템 아이콘 (정사각형, 투명 배경)
+- 리본 핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-1.webp
+- 하트 머리띠 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-2.webp
+- 하트 스티커 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-3.webp
+- 막대 사탕 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-4.webp
+- 구름 쿠키 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-5.webp
+- 반짝 형광펜 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-6.webp
+- 마스킹테이프 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-7.webp
+- 별 연필 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-8.webp
+- 꽃 도장 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-9.webp
+
+### 등장인물 (정사각형, 투명 배경)
+- 냥냥이(친구(크림색 고양이)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/friend-1-basic.webp
+- 냥냥이(친구(크림색 고양이)) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/friend-1-happy.webp
+- 콩콩이(친구(캐러멜색 강아지)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/friend-2-basic.webp
+- 콩콩이(친구(캐러멜색 강아지)) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/friend-2-happy.webp
+
+### 배경 (4:3, 가운데가 비어 있음. background-size: cover): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/scene.webp
+
+### 사용 예
+```html
+<div class="hero" style="position:relative;width:200px;aspect-ratio:1">
+  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/char-basic.webp" alt="뭉게" style="position:relative;z-index:1;width:100%">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/wear-2.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/wear-3.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+</div>
+```
 
 ## 2. 색상 팔레트 (역할 · 이름 · 코드)
-- 배경: 모눈 종이 `#FFFDF7`
-- 카드: 화이트 `#FFFFFF`
-- 주색: 코랄 `#FF7A7A`
-- 보조: 레몬 `#FFD86E`
-- 강조: 하늘 `#8FC1E3`
-- 글자: 연필 먹색 `#3D3D3D`
-- 선: 연한 모눈 `#DDEBF5`
-- 정답: 풀잎 `#6CC08B`
-- 오답: 코랄 `#FF7A7A`
+- 배경: 크림 모눈 종이 `#FFF8EB`
+- 카드: 스티커 화이트 `#FFFFFF`
+- 주색: 솜사탕 하늘색 `#A8DCF5`
+- 보조: 레몬 옐로 `#FFE38A`
+- 강조: 피치 코랄 `#FF9D98`
+- 글자: 진한 먹색 `#34313D`
+- 선: 연필 먹색 `#55515B`
+- 정답: 민트 그린 `#79C99A`
+- 오답: 딸기 레드 `#E8737E`
 
 ## 3. 글꼴
 - 제목: Gaegu / 본문: Gowun Dodum
 - 불러오기: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap">`
 
 ## 4. 모양 규칙
-- 모서리 둥글기 10px, 테두리 2px, 카드 그림자 `2px 4px 0 rgba(61,61,61,.12)`, 버튼 그림자 `2px 4px 0 rgba(61,61,61,.25)`
-- 배경: `background-color:#FFFDF7;background-image:linear-gradient(#DDEBF5 1px, transparent 1px),linear-gradient(90deg,#DDEBF5 1px, transparent 1px);background-size:24px 24px;`
+- 모서리 둥글기 10px, 테두리 2px, 카드 그림자 `2px 4px 0 rgba(52,49,61,.12)`, 버튼 그림자 `2px 4px 0 #6FB6DC`
+- 배경: `background-color:#FFF8EB;background-image:linear-gradient(#F1E2C8 1px, transparent 1px),linear-gradient(90deg,#F1E2C8 1px, transparent 1px);background-size:24px 24px;`
 
 ## 5. 꼭 지킬 것
 - 모눈 종이 배경
@@ -52,8 +102,8 @@
 - 카드는 -1~1도 사이로 각각 다르게 기울기
 - 오답이면 연필 선이 지워지듯 흐려졌다 사라짐
 
-## 9. 캐릭터: 뭉게
-하늘색 구름 모양 스티커. 흰색 두꺼운 테두리(스티커 여백)와 살짝 떨어진 그림자, 까만 점 눈, 분홍 볼.
+## 9. 캐릭터: 뭉게 — SVG 예비 그림
+몽실몽실한 하늘색 구름 몸체에 까만 점 눈, 복숭아빛 분홍 볼, 짧고 통통한 팔다리와 두꺼운 흰색 스티커 테두리를 가진 캐릭터.
 아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).
 
 ### 기본 (basic)
@@ -119,9 +169,9 @@
 ## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
-  --bg:#FFFDF7; --card:#FFFFFF; --primary:#FF7A7A; --primary-ink:#FFFFFF; --primary-dark:#E65F5F;
-  --secondary:#FFD86E; --accent:#8FC1E3; --ink:#3D3D3D; --line:#DDEBF5; --good:#6CC08B; --bad:#FF7A7A;
-  --r:10px; --bw:2px; --shadow:2px 4px 0 rgba(61,61,61,.12); --btn-shadow:2px 4px 0 rgba(61,61,61,.25);
+  --bg:#FFF8EB; --card:#FFFFFF; --primary:#A8DCF5; --primary-ink:#34313D; --primary-dark:#6FB6DC;
+  --secondary:#FFE38A; --accent:#FF9D98; --ink:#34313D; --line:#55515B; --good:#79C99A; --bad:#E8737E;
+  --r:10px; --bw:2px; --shadow:2px 4px 0 rgba(52,49,61,.12); --btn-shadow:2px 4px 0 #6FB6DC;
   --fh:'Gaegu', 'Gowun Dodum', sans-serif; --fb:'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
@@ -148,7 +198,7 @@
 @keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .char{animation:t-float 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.t-title{font-weight:700;font-size:1.25em}.t-card{position:relative;transform:rotate(-.6deg)}.t-card::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(255,216,110,.85) 0 8px,rgba(255,232,160,.85) 8px 16px);}.t-choice{border-style:dashed}
+.t-title{font-weight:700;font-size:1.25em}.t-card{position:relative;transform:rotate(-.6deg)}.t-card::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(255,227,138,.85) 0 8px,rgba(255,240,190,.85) 8px 16px);}.t-choice{border-style:dashed}
 ```
 
 ## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)

@@ -2,57 +2,57 @@
  "id": "diary-deco",
  "order": 4,
  "name": "다꾸 다이어리",
- "short": "모눈 종이, 마스킹테이프, 구름 스티커",
- "concept": "다이어리를 꾸미듯 문제를 푼다. 모눈 종이 위에 카드가 살짝 기울어 붙어 있고, 마스킹테이프와 스티커가 포인트. 정답을 맞히면 스티커를 모은다.",
+ "short": "수학 문제를 풀고 나만의 다이어리를 귀여운 스티커로 채워 보자!",
+ "concept": "아직 꾸며지지 않은 다이어리 속에 작은 구름 친구 뭉게가 살고 있다. 수학 문제를 해결할 때마다 새로운 스티커와 꾸미기 아이템을 얻으며, 친구들과 함께 세상에 하나뿐인 수학 다이어리를 완성한다.",
  "palette": [
   {
    "role": "배경",
-   "name": "모눈 종이",
-   "hex": "#FFFDF7"
+   "name": "크림 모눈 종이",
+   "hex": "#FFF8EB"
   },
   {
    "role": "카드",
-   "name": "화이트",
+   "name": "스티커 화이트",
    "hex": "#FFFFFF"
   },
   {
    "role": "주색",
-   "name": "코랄",
-   "hex": "#FF7A7A"
+   "name": "솜사탕 하늘색",
+   "hex": "#A8DCF5"
   },
   {
    "role": "보조",
-   "name": "레몬",
-   "hex": "#FFD86E"
+   "name": "레몬 옐로",
+   "hex": "#FFE38A"
   },
   {
    "role": "강조",
-   "name": "하늘",
-   "hex": "#8FC1E3"
+   "name": "피치 코랄",
+   "hex": "#FF9D98"
   },
   {
    "role": "글자",
-   "name": "연필 먹색",
-   "hex": "#3D3D3D"
+   "name": "진한 먹색",
+   "hex": "#34313D"
   },
   {
    "role": "선",
-   "name": "연한 모눈",
-   "hex": "#DDEBF5"
+   "name": "연필 먹색",
+   "hex": "#55515B"
   },
   {
    "role": "정답",
-   "name": "풀잎",
-   "hex": "#6CC08B"
+   "name": "민트 그린",
+   "hex": "#79C99A"
   },
   {
    "role": "오답",
-   "name": "코랄",
-   "hex": "#FF7A7A"
+   "name": "딸기 레드",
+   "hex": "#E8737E"
   }
  ],
- "primary_ink": "#FFFFFF",
- "primary_dark": "#E65F5F",
+ "primary_ink": "#34313D",
+ "primary_dark": "#6FB6DC",
  "fonts": {
   "head": "Gaegu",
   "body": "Gowun Dodum",
@@ -60,15 +60,15 @@
  },
  "radius": "10px",
  "bw": "2px",
- "shadow": "2px 4px 0 rgba(61,61,61,.12)",
- "btn_shadow": "2px 4px 0 rgba(61,61,61,.25)",
- "bg_css": "background-color:#FFFDF7;background-image:linear-gradient(#DDEBF5 1px, transparent 1px),linear-gradient(90deg,#DDEBF5 1px, transparent 1px);background-size:24px 24px;",
- "extra_css": ".t-title{font-weight:700;font-size:1.25em}.t-card{position:relative;transform:rotate(-.6deg)}.t-card::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(255,216,110,.85) 0 8px,rgba(255,232,160,.85) 8px 16px);}.t-choice{border-style:dashed}",
+ "shadow": "2px 4px 0 rgba(52,49,61,.12)",
+ "btn_shadow": "2px 4px 0 #6FB6DC",
+ "bg_css": "background-color:#FFF8EB;background-image:linear-gradient(#F1E2C8 1px, transparent 1px),linear-gradient(90deg,#F1E2C8 1px, transparent 1px);background-size:24px 24px;",
+ "extra_css": ".t-title{font-weight:700;font-size:1.25em}.t-card{position:relative;transform:rotate(-.6deg)}.t-card::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(255,227,138,.85) 0 8px,rgba(255,240,190,.85) 8px 16px);}.t-choice{border-style:dashed}",
  "decor": "<svg class=\"decor d1\" viewBox=\"0 0 120 60\"><path d=\"M60 8 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3z\" fill=\"#FFD86E\" stroke=\"#fff\" stroke-width=\"4\"/></svg><svg class=\"decor d2\" viewBox=\"0 0 120 40\"><path d=\"M20 30 c-10 -10 0 -24 12 -14 c12 -10 22 4 12 14 l-12 10z\" fill=\"#FF9F9F\" stroke=\"#fff\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"20\" r=\"10\" fill=\"#8FC1E3\" stroke=\"#fff\" stroke-width=\"3\"/></svg>",
  "scene": "",
  "character": {
   "name": "뭉게",
-  "desc": "하늘색 구름 모양 스티커. 흰색 두꺼운 테두리(스티커 여백)와 살짝 떨어진 그림자, 까만 점 눈, 분홍 볼.",
+  "desc": "몽실몽실한 하늘색 구름 몸체에 까만 점 눈, 복숭아빛 분홍 볼, 짧고 통통한 팔다리와 두꺼운 흰색 스티커 테두리를 가진 캐릭터.",
   "svg": {
    "basic": "<path d=\"M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z\" transform=\"translate(3 4)\" fill=\"#000\" opacity=\".12\"/><path d=\"M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z\" fill=\"#DDF0FF\" stroke=\"#8FC1E3\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"42\" cy=\"66\" rx=\"7\" ry=\"4\" fill=\"#fff\" opacity=\".9\"/><ellipse cx=\"43.0\" cy=\"80.7\" rx=\"5.7\" ry=\"3.4\" fill=\"#FF9F9F\" opacity=\".75\"/><ellipse cx=\"79.1\" cy=\"80.7\" rx=\"5.7\" ry=\"3.4\" fill=\"#FF9F9F\" opacity=\".75\"/><circle cx=\"49.6\" cy=\"74.0\" r=\"4.0\" fill=\"#3D3D3D\"/><circle cx=\"50.9\" cy=\"72.7\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"72.4\" cy=\"74.0\" r=\"4.0\" fill=\"#3D3D3D\"/><circle cx=\"73.7\" cy=\"72.7\" r=\"1.2\" fill=\"#fff\"/><path d=\"M56.2 81.6 Q61.0 86.3 65.8 81.6\" stroke=\"#3D3D3D\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>",
    "happy": "<path d=\"M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z\" transform=\"translate(3 4)\" fill=\"#000\" opacity=\".12\"/><path d=\"M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M30 92 C14 92 12 70 28 66 C26 46 50 38 60 52 C66 36 94 38 92 60 C108 60 110 92 92 92 Z\" fill=\"#DDF0FF\" stroke=\"#8FC1E3\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"42\" cy=\"66\" rx=\"7\" ry=\"4\" fill=\"#fff\" opacity=\".9\"/><ellipse cx=\"43.0\" cy=\"80.7\" rx=\"5.7\" ry=\"3.4\" fill=\"#FF9F9F\" opacity=\".75\"/><ellipse cx=\"79.1\" cy=\"80.7\" rx=\"5.7\" ry=\"3.4\" fill=\"#FF9F9F\" opacity=\".75\"/><path d=\"M44.9 75.4 Q49.6 69.2 54.4 75.4\" fill=\"none\" stroke=\"#3D3D3D\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M67.7 75.4 Q72.4 69.2 77.2 75.4\" fill=\"none\" stroke=\"#3D3D3D\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M54.4 80.7 Q61.0 92.0 67.7 80.7 Z\" fill=\"#3D3D3D\"/><ellipse cx=\"61.0\" cy=\"85.9\" rx=\"3.4\" ry=\"2.1\" fill=\"#E8616F\"/><path d=\"M100 17 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z\" fill=\"#FFD86E\"/><path d=\"M20 30 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z\" fill=\"#FFD86E\"/>",
@@ -80,32 +80,59 @@
   {
    "name": "리본 핀",
    "kind": "착용(머리)",
-   "svg": "<g transform=\"translate(76 40) rotate(12)\"><path d=\"M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z\" fill=\"#FF7A7A\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z\" fill=\"#FF7A7A\" stroke=\"#D85D5D\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle r=\"5\" fill=\"#FFD86E\" stroke=\"#D85D5D\" stroke-width=\"1.5\"/></g>"
+   "img": "item-1.webp",
+   "svg": "<g transform=\"translate(76 40) rotate(12)\"><path d=\"M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z\" fill=\"#FF7A7A\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z\" fill=\"#FF7A7A\" stroke=\"#D85D5D\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle r=\"5\" fill=\"#FFD86E\" stroke=\"#D85D5D\" stroke-width=\"1.5\"/></g>",
+   "overlay": "wear-1.webp",
+   "layer": "front"
+  },
+  {
+   "name": "하트 머리띠",
+   "kind": "착용(머리)",
+   "img": "item-2.webp",
+   "overlay": "wear-2.webp",
+   "layer": "front"
   },
   {
    "name": "하트 스티커",
    "kind": "착용(몸)",
-   "svg": "<path d=\"M90 86 c-7 -7 -17 0 -9 9 l9 9 9 -9 c8 -9 -2 -16 -9 -9z\" fill=\"#FF9F9F\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\"/><path d=\"M84 90 q2 -3 5 -2\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>"
+   "img": "item-3.webp",
+   "svg": "<path d=\"M90 86 c-7 -7 -17 0 -9 9 l9 9 9 -9 c8 -9 -2 -16 -9 -9z\" fill=\"#FF9F9F\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\"/><path d=\"M84 90 q2 -3 5 -2\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "overlay": "wear-3.webp",
+   "layer": "front"
   },
   {
    "name": "막대 사탕",
    "kind": "먹이",
+   "img": "item-4.webp",
    "svg": "<rect x=\"57\" y=\"60\" width=\"6\" height=\"48\" rx=\"3\" fill=\"#fff\" stroke=\"#C9C9C9\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"44\" r=\"28\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"44\" r=\"26\" fill=\"#FFD86E\" stroke=\"#E5B84A\" stroke-width=\"2\"/><path d=\"M60 44 m0 -20 a20 20 0 0 1 0 40 a14 14 0 0 1 0 -28 a8 8 0 0 1 0 16\" fill=\"none\" stroke=\"#FF7A7A\" stroke-width=\"5\" stroke-linecap=\"round\"/>"
   },
   {
    "name": "구름 쿠키",
    "kind": "먹이",
+   "img": "item-5.webp",
    "svg": "<path d=\"M30 92 C14 92 14 70 30 68 C28 48 52 42 60 56 C66 40 94 42 92 64 C108 64 108 92 92 92Z\" fill=\"#F3D3A2\" stroke=\"#fff\" stroke-width=\"10\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M30 92 C14 92 14 70 30 68 C28 48 52 42 60 56 C66 40 94 42 92 64 C108 64 108 92 92 92Z\" fill=\"#F3D3A2\" stroke=\"#C89A5E\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"76\" r=\"3.5\" fill=\"#8B5E34\"/><circle cx=\"64\" cy=\"70\" r=\"3.5\" fill=\"#8B5E34\"/><circle cx=\"80\" cy=\"80\" r=\"3.5\" fill=\"#8B5E34\"/>"
+  },
+  {
+   "name": "반짝 형광펜",
+   "kind": "능력",
+   "img": "item-6.webp"
   },
   {
    "name": "마스킹테이프",
    "kind": "소품",
+   "img": "item-7.webp",
    "svg": "<circle cx=\"60\" cy=\"62\" r=\"40\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"62\" r=\"38\" fill=\"#8FC1E3\" stroke=\"#6FA6CC\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"62\" r=\"18\" fill=\"#FFFDF7\" stroke=\"#6FA6CC\" stroke-width=\"2\"/><path d=\"M60 24 a38 38 0 0 1 34 22\" stroke=\"#FFD86E\" stroke-width=\"8\" fill=\"none\" stroke-dasharray=\"6 6\"/><path d=\"M96 62 L114 66 L112 80 L94 74\" fill=\"#8FC1E3\" stroke=\"#6FA6CC\" stroke-width=\"2\"/>"
   },
   {
    "name": "별 연필",
    "kind": "소품",
+   "img": "item-8.webp",
    "svg": "<g transform=\"rotate(-35 60 60)\"><rect x=\"52\" y=\"22\" width=\"16\" height=\"70\" fill=\"#FFD86E\" stroke=\"#fff\" stroke-width=\"7\" paint-order=\"stroke\"/><rect x=\"52\" y=\"22\" width=\"16\" height=\"70\" fill=\"#FFD86E\" stroke=\"#3D3D3D\" stroke-width=\"2\"/><rect x=\"52\" y=\"14\" width=\"16\" height=\"10\" rx=\"3\" fill=\"#FF9F9F\" stroke=\"#3D3D3D\" stroke-width=\"2\"/><path d=\"M52 92 L60 108 L68 92Z\" fill=\"#F3D3A2\" stroke=\"#3D3D3D\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M57 102 L60 108 L63 102Z\" fill=\"#3D3D3D\"/></g><polygon points=\"92.0,16.0 94.6,22.4 101.5,22.9 96.3,27.4 97.9,34.1 92.0,30.5 86.1,34.1 87.7,27.4 82.5,22.9 89.4,22.4\" fill=\"#FF7A7A\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/>"
+  },
+  {
+   "name": "꽃 도장",
+   "kind": "보상",
+   "img": "item-9.webp"
   }
  ],
  "vocab": [
@@ -153,5 +180,33 @@
   "본문까지 손글씨체로 써서 읽기 어렵게 하기",
   "너무 많이 기울여 문제를 읽기 힘들게 하기",
   "어두운 색 종이"
+ ],
+ "images": {
+  "character": {
+   "basic": "char-basic.webp",
+   "happy": "char-happy.webp",
+   "confused": "char-confused.webp",
+   "cheer": "char-cheer.webp"
+  },
+  "dressed": "dressed.webp",
+  "scene": "scene.webp"
+ },
+ "cast": [
+  {
+   "name": "냥냥이",
+   "role": "친구(크림색 고양이)",
+   "img": {
+    "기본": "friend-1-basic.webp",
+    "기쁨": "friend-1-happy.webp"
+   }
+  },
+  {
+   "name": "콩콩이",
+   "role": "친구(캐러멜색 강아지)",
+   "img": {
+    "기본": "friend-2-basic.webp",
+    "기쁨": "friend-2-happy.webp"
+   }
+  }
  ]
 }
