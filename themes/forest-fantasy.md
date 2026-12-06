@@ -6,26 +6,77 @@
 - 미리보기 페이지: https://heewonsong1114.github.io/math-app-prompt-maker/themes/forest-fantasy.html
 
 ## 1. 콘셉트
-양피지 지도를 펼쳐 숲속 왕국을 모험한다. 문제는 ‘퀘스트’, 정답을 맞히면 금화와 경험치를 얻고 다음 지역이 열린다. 따뜻한 종이색 바탕에 숲 초록과 금색.
+오래된 양피지 지도 속에 펼쳐진 신비로운 숲속 왕국. 학생은 말랑과 함께 수학 퀘스트를 해결하고, 금화와 마법 아이템을 모으며 새로운 지역을 발견한다. 숲속 친구들과 함께 모험하며 왕국 곳곳에 숨겨진 수학의 비밀을 찾아간다.
+
+## 그림 파일 (가장 먼저 사용)
+이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
+그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
+그림 파일이 없는 아이템이나 소품만 테마 분위기에 맞게 새로 그린다.
+
+### 말랑 표정 (512×512, 투명 배경. 4장의 크기·위치가 같아서 src만 바꾸면 표정이 바뀜)
+- 기본(basic): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/char-basic.webp
+- 정답·기쁨(happy): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/char-happy.webp
+- 오답·갸웃(confused): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/char-confused.webp
+- 응원(cheer): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/char-cheer.webp
+
+### 착용 레이어 (512×512, 투명 배경)
+캐릭터 이미지와 같은 크기·같은 위치로 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
+‘앞 레이어’는 캐릭터 이미지 위(z-index 높게), ‘뒤 레이어’는 캐릭터 이미지 아래(z-index 낮게)에 깐다.
+- 금빛 왕관 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-1.webp
+- 꽃잎 화관 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-2.webp
+- 나뭇잎 망토 (앞 레이어, 표정마다 다른 파일): 기본 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-3-basic.webp / 정답·기쁨 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-3-happy.webp / 오답·갸웃 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-3-confused.webp / 응원 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-3-cheer.webp
+‘표정마다 다른 파일’인 레이어는 지금 보여 주는 캐릭터 표정과 같은 이름의 파일을 겹친다(손이 앞에 보이도록 표정별로 잘라 둠).
+착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+
+### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/dressed.webp
+
+### 아이템 아이콘 (정사각형, 투명 배경)
+- 금빛 왕관 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-1.webp
+- 꽃잎 화관 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-2.webp
+- 나뭇잎 망토 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-3.webp
+- 빨간 사과 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-4.webp
+- 회복 물약 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-5.webp
+- 보물 지도 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-6.webp
+- 보물상자 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-7.webp
+- 숲 버섯 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-8.webp
+- 금화 주머니 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-9.webp
+
+### 등장인물 (정사각형, 투명 배경)
+- 포롱(친구(버섯 요정)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/friend-1-basic.webp
+- 포롱(친구(버섯 요정)) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/friend-1-happy.webp
+- 단풍(친구(아기 여우)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/friend-2-basic.webp
+- 단풍(친구(아기 여우)) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/friend-2-happy.webp
+
+### 배경 (4:3, 가운데가 비어 있음. background-size: cover): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/scene.webp
+
+### 사용 예
+```html
+<div class="hero" style="position:relative;width:200px;aspect-ratio:1">
+  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/char-basic.webp" alt="말랑" style="position:relative;z-index:1;width:100%">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-2.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/wear-3-basic.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+</div>
+```
 
 ## 2. 색상 팔레트 (역할 · 이름 · 코드)
-- 배경: 양피지 `#F7EED8`
-- 카드: 밝은 종이 `#FFFBF0`
-- 주색: 숲 초록 `#3E8E5E`
-- 보조: 단풍 적갈색 `#C8553D`
-- 강조: 금화 `#E0A526`
-- 글자: 고목 갈색 `#3B2F25`
-- 선: 낡은 테두리 `#D9C7A0`
-- 정답: 새싹 `#4FA36B`
-- 오답: 단풍 `#D0614A`
+- 배경: 따뜻한 양피지 `#F5E8CA`
+- 카드: 밝은 크림색 `#FFF9EB`
+- 주색: 숲속 초록 `#5A9865`
+- 보조: 말랑 민트 `#A4DFC0`
+- 강조: 보물 금색 `#E9B84D`
+- 글자: 짙은 숲색 `#293D2B`
+- 선: 진한 나뭇잎색 `#355B43`
+- 정답: 새싹 초록 `#65B76D`
+- 오답: 단풍 적갈색 `#C76A55`
 
 ## 3. 글꼴
 - 제목: Gowun Batang / 본문: Gowun Dodum
 - 불러오기: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">`
 
 ## 4. 모양 규칙
-- 모서리 둥글기 12px, 테두리 2px, 카드 그림자 `0 4px 0 #E3D3AE`, 버튼 그림자 `0 4px 0 #2A5E3E`
-- 배경: `background-color:#F7EED8;background-image:radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 60%),radial-gradient(ellipse at 80% 90%, rgba(201,168,110,.18), transparent 55%);`
+- 모서리 둥글기 12px, 테두리 2px, 카드 그림자 `0 4px 0 #E3D3AE`, 버튼 그림자 `0 4px 0 #355B43`
+- 배경: `background-color:#F5E8CA;background-image:radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 60%),radial-gradient(ellipse at 80% 90%, rgba(201,168,110,.18), transparent 55%);`
 
 ## 5. 꼭 지킬 것
 - 양피지색 바탕과 안쪽 이중 테두리 카드
@@ -52,8 +103,8 @@
 - 오답이면 슬라임이 납작하게 눌렸다 원래대로(squash)
 - 지도 위 경로 점선이 다음 지역까지 그려짐
 
-## 9. 캐릭터: 말랑
-민트색 물방울 슬라임. 머리 위에 새싹 잎 두 장, 반짝이는 하이라이트, 까만 점 눈. 숲 초록 3px 외곽선.
+## 9. 캐릭터: 말랑 — SVG 예비 그림
+머리 위에 초록색 새싹 잎 두 장이 돋아 있고, 반짝이는 하이라이트와 까만 점 눈, 복숭아빛 볼을 가진 통통한 민트색 물방울 슬라임.
 아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).
 
 ### 기본 (basic)
@@ -119,9 +170,9 @@
 ## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
-  --bg:#F7EED8; --card:#FFFBF0; --primary:#3E8E5E; --primary-ink:#FFFFFF; --primary-dark:#2E6E48;
-  --secondary:#C8553D; --accent:#E0A526; --ink:#3B2F25; --line:#D9C7A0; --good:#4FA36B; --bad:#D0614A;
-  --r:12px; --bw:2px; --shadow:0 4px 0 #E3D3AE; --btn-shadow:0 4px 0 #2A5E3E;
+  --bg:#F5E8CA; --card:#FFF9EB; --primary:#5A9865; --primary-ink:#FFFFFF; --primary-dark:#355B43;
+  --secondary:#A4DFC0; --accent:#E9B84D; --ink:#293D2B; --line:#355B43; --good:#65B76D; --bad:#C76A55;
+  --r:12px; --bw:2px; --shadow:0 4px 0 #E3D3AE; --btn-shadow:0 4px 0 #355B43;
   --fh:'Gowun Batang', 'Gowun Dodum', sans-serif; --fb:'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
