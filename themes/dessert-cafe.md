@@ -6,26 +6,76 @@
 - 미리보기 페이지: https://heewonsong1114.github.io/math-app-prompt-maker/themes/dessert-cafe.html
 
 ## 1. 콘셉트
-작은 디저트 카페에서 주문을 받듯 문제를 푼다. 정답을 맞힐 때마다 진열대에 디저트가 하나씩 채워진다. 딸기크림·캐러멜·민트의 달콤한 색감.
+햇살이 따스하게 비치는 골목의 작은 디저트 카페. 푸딩이는 친구들과 함께 손님들의 특별한 수학 주문을 해결한다. 문제를 맞힐 때마다 진열대에 맛있는 디저트가 하나씩 채워지고, 카페는 더욱 풍성하고 달콤해진다.
+
+## 그림 파일 (가장 먼저 사용)
+이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
+그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
+그림 파일이 없는 아이템이나 소품만 테마 분위기에 맞게 새로 그린다.
+
+### 푸딩이 표정 (512×512, 투명 배경. 4장의 크기·위치가 같아서 src만 바꾸면 표정이 바뀜)
+- 기본(basic): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/char-basic.webp
+- 정답·기쁨(happy): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/char-happy.webp
+- 오답·갸웃(confused): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/char-confused.webp
+- 응원(cheer): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/char-cheer.webp
+
+### 착용 레이어 (512×512, 투명 배경)
+캐릭터 이미지와 같은 크기·같은 위치로 겹치면(부모 position:relative, 레이어 position:absolute; inset:0; width:100%) 착용한 모습이 된다.
+‘앞 레이어’는 캐릭터 이미지 위(z-index 높게), ‘뒤 레이어’는 캐릭터 이미지 아래(z-index 낮게)에 깐다.
+- 셰프 모자 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/wear-1.webp
+- 체리 머리핀 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/wear-2.webp
+- 딸기 리본 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/wear-3.webp
+착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+
+### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/dressed.webp
+
+### 아이템 아이콘 (정사각형, 투명 배경)
+- 셰프 모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-1.webp
+- 체리 머리핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-2.webp
+- 딸기 리본 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-3.webp
+- 마카롱 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-4.webp
+- 딸기 컵케이크 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-5.webp
+- 레시피 카드 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-6.webp
+- 찻잔 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-7.webp
+- 케이크 진열대 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-8.webp
+- 황금 거품기 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-9.webp
+
+### 등장인물 (정사각형, 투명 배경)
+- 마카롱이(친구) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/friend-1-basic.webp
+- 마카롱이(친구) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/friend-1-happy.webp
+- 쿠키콩(친구) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/friend-2-basic.webp
+- 쿠키콩(친구) 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/friend-2-happy.webp
+
+### 배경 (4:3, 가운데가 비어 있음. background-size: cover): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/scene.webp
+
+### 사용 예
+```html
+<div class="hero" style="position:relative;width:200px;aspect-ratio:1">
+  <img id="heroFace" src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/char-basic.webp" alt="푸딩이" style="position:relative;z-index:1;width:100%">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/wear-1.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/wear-2.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+  <img src="https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/wear-3.webp" alt="" style="position:absolute;inset:0;width:100%;z-index:2">
+</div>
+```
 
 ## 2. 색상 팔레트 (역할 · 이름 · 코드)
-- 배경: 딸기우유 `#FFF4F0`
-- 카드: 생크림 `#FFFFFF`
-- 주색: 캐러멜 `#D98E5B`
-- 보조: 딸기 `#F7B8C4`
-- 강조: 민트 `#A8DCC9`
-- 글자: 초콜릿 `#5A3E36`
-- 선: 크림 테두리 `#F1D6CB`
-- 정답: 민트 `#5FB89A`
-- 오답: 라즈베리 `#E86A7E`
+- 배경: 바닐라 크림 `#FFF4E8`
+- 카드: 생크림 화이트 `#FFFCF7`
+- 주색: 딸기 크림 `#F5A6B8`
+- 보조: 민트 크림 `#A8DCC6`
+- 강조: 커스터드 옐로 `#F5C568`
+- 글자: 다크 초콜릿 `#51342B`
+- 선: 캐러멜 브라운 `#895437`
+- 정답: 피스타치오 그린 `#65B88B`
+- 오답: 체리 레드 `#DE6269`
 
 ## 3. 글꼴
 - 제목: Sunflower / 본문: Gowun Dodum
 - 불러오기: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@500;700&family=Gowun+Dodum&display=swap">`
 
 ## 4. 모양 규칙
-- 모서리 둥글기 26px, 테두리 2px, 카드 그림자 `0 8px 0 #F6DDD3`, 버튼 그림자 `0 5px 0 #B8703F`
-- 배경: `background-color:#FFF4F0;background-image:repeating-linear-gradient(90deg,#FFEAE3 0 18px,#FFF4F0 18px 36px);`
+- 모서리 둥글기 26px, 테두리 2px, 카드 그림자 `0 8px 0 #F6DDD3`, 버튼 그림자 `0 5px 0 #D9849A`
+- 배경: `background-color:#FFF4E8;background-image:repeating-linear-gradient(90deg,#FFEBDD 0 18px,#FFF4E8 18px 36px);`
 
 ## 5. 꼭 지킬 것
 - 카드 위쪽에 딸기색 두꺼운 띠(케이크 크림)
@@ -52,8 +102,8 @@
 - 버튼은 누르면 쿠키처럼 살짝 눌림
 - 결과 화면에서 디저트가 하나씩 차례로 등장
 
-## 9. 캐릭터: 푸딩이
-캐러멜 소스가 흘러내린 노란 푸딩. 머리 위에 체리, 흰 접시 위에 앉아 있음, 까만 점 눈, 분홍 볼. 갈색 3px 외곽선.
+## 9. 캐릭터: 푸딩이 — SVG 예비 그림
+윤기 나는 캐러멜 소스가 흘러내린 통통한 노란 푸딩 몸에 생크림과 빨간 체리 하나를 얹고, 까만 점 눈과 딸기우유빛 볼, 앙증맞은 팔을 가진 채 하얀 접시 위에 앉아 있는 캐릭터.
 아래 SVG를 그대로 사용한다. 상황에 따라 표정을 바꿔 끼운다(기본 / 정답·기쁨 / 오답·갸웃 / 응원).
 
 ### 기본 (basic)
@@ -119,9 +169,9 @@
 ## 11. CSS (그대로 복사해서 사용)
 ```css
 :root{
-  --bg:#FFF4F0; --card:#FFFFFF; --primary:#D98E5B; --primary-ink:#FFFFFF; --primary-dark:#B8703F;
-  --secondary:#F7B8C4; --accent:#A8DCC9; --ink:#5A3E36; --line:#F1D6CB; --good:#5FB89A; --bad:#E86A7E;
-  --r:26px; --bw:2px; --shadow:0 8px 0 #F6DDD3; --btn-shadow:0 5px 0 #B8703F;
+  --bg:#FFF4E8; --card:#FFFCF7; --primary:#F5A6B8; --primary-ink:#51342B; --primary-dark:#D9849A;
+  --secondary:#A8DCC6; --accent:#F5C568; --ink:#51342B; --line:#895437; --good:#65B88B; --bad:#DE6269;
+  --r:26px; --bw:2px; --shadow:0 8px 0 #F6DDD3; --btn-shadow:0 5px 0 #D9849A;
   --fh:'Sunflower', 'Gowun Dodum', sans-serif; --fb:'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
@@ -148,7 +198,7 @@
 @keyframes t-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .char{animation:t-float 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.t-title{font-weight:700}.t-card{border-top:10px solid #F7B8C4}.t-btn{border-radius:999px}
+.t-title{font-weight:700}.t-card{border-top:10px solid #F5A6B8;border-color:#F1D6CB}.t-choice,.t-chip,.t-bubble{border-color:#F1D6CB}.t-btn{border-radius:999px}.t-progress{background:#F6E3DA}
 ```
 
 ## 12. 배경 장식 SVG (문제 영역 밖, 화면 모서리에 배치)
