@@ -82,53 +82,62 @@
    "kind": "착용(머리)",
    "svg": "<circle cx=\"43.0\" cy=\"40.0\" r=\"5.2\" fill=\"#FFFFFF\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"49.7\" cy=\"44.8\" r=\"5.2\" fill=\"#FFFFFF\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"47.1\" cy=\"52.7\" r=\"5.2\" fill=\"#FFFFFF\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"38.9\" cy=\"52.7\" r=\"5.2\" fill=\"#FFFFFF\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"36.3\" cy=\"44.8\" r=\"5.2\" fill=\"#FFFFFF\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"43\" cy=\"47\" r=\"4.2\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><path d=\"M50 52 l6 -2\" stroke=\"#7CC6B8\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
    "img": "item-1.webp",
-   "overlay": "wear-1.webp"
+   "overlay": "wear-1.webp",
+   "use": "머리에 다는 꾸미기 아이템"
   },
   {
    "name": "밀짚모자",
    "kind": "착용(머리)",
    "img": "item-2.webp",
-   "overlay": "wear-2.webp"
+   "overlay": "wear-2.webp",
+   "use": "머리에 쓰는 꾸미기 아이템"
   },
   {
    "name": "민트 스카프",
    "kind": "착용(몸)",
    "svg": "<path d=\"M28 88 Q60 100 92 88 L93 97 Q60 110 27 97Z\" fill=\"#7CC6B8\" stroke=\"#6B4F4F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M74 96 l-4 16 9 -3 3 -12z\" fill=\"#7CC6B8\" stroke=\"#6B4F4F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M34 92 h6 M46 96 h6 M58 98 h6 M70 96 h6\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>",
-   "img": "item-3.webp"
+   "img": "item-3.webp",
+   "use": "몸에 두르는 꾸미기 아이템"
   },
   {
    "name": "아기 당근",
    "kind": "먹이",
    "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M60 104 L42 46 Q60 36 78 46 Z\" fill=\"#FF9F43\" stroke=\"#6B4F4F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M50 60 h8 M54 74 h7 M57 88 h5\" stroke=\"#E57E25\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M60 42 Q52 20 44 18 Q56 24 60 40 Q62 16 70 12 Q66 28 62 42 Q72 26 82 24 Q72 34 64 44Z\" fill=\"#7CC6B8\" stroke=\"#6B4F4F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>",
-   "img": "item-4.webp"
+   "img": "item-4.webp",
+   "use": "먹이: 주면 기뻐하고 경험치 조금"
   },
   {
    "name": "딸기우유",
    "kind": "먹이",
    "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M38 40 L60 24 L82 40 L82 104 L38 104Z\" fill=\"#FFE0E8\" stroke=\"#6B4F4F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M38 40 L82 40\" stroke=\"#6B4F4F\" stroke-width=\"3\"/><path d=\"M60 24 L60 40\" stroke=\"#6B4F4F\" stroke-width=\"2\"/><rect x=\"44\" y=\"54\" width=\"32\" height=\"30\" rx=\"8\" fill=\"#FF8FAB\"/><path d=\"M60 64 c-5 -6 -12 0 -6 6 l6 6 6 -6 c6 -6 -1 -12 -6 -6z\" fill=\"#fff\"/><path d=\"M70 24 L76 6\" stroke=\"#6B4F4F\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
-   "img": "item-5.webp"
+   "img": "item-5.webp",
+   "use": "먹이: 주면 경험치 조금"
   },
   {
    "name": "네잎클로버",
    "kind": "능력",
-   "img": "item-6.webp"
+   "img": "item-6.webp",
+   "use": "힌트 1회"
   },
   {
    "name": "버섯 집",
    "kind": "소품",
    "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><rect x=\"40\" y=\"58\" width=\"40\" height=\"46\" rx=\"8\" fill=\"#FFF7EC\" stroke=\"#6B4F4F\" stroke-width=\"3\"/><rect x=\"54\" y=\"78\" width=\"13\" height=\"26\" rx=\"6\" fill=\"#F2D9C9\" stroke=\"#6B4F4F\" stroke-width=\"2.5\"/><circle cx=\"49\" cy=\"70\" r=\"5\" fill=\"#BDE6F0\" stroke=\"#6B4F4F\" stroke-width=\"2\"/><path d=\"M18 62 Q22 22 60 18 Q98 22 102 62 Z\" fill=\"#FF8FAB\" stroke=\"#6B4F4F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"40\" r=\"6\" fill=\"#fff\"/><circle cx=\"72\" cy=\"32\" r=\"5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"50\" r=\"4\" fill=\"#fff\"/>",
-   "img": "item-7.webp"
+   "img": "item-7.webp",
+   "use": "마을에 놓는 소품"
   },
   {
    "name": "꽃 화분",
    "kind": "소품",
    "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M36 72 H84 L78 104 H42Z\" fill=\"#F2B38B\" stroke=\"#6B4F4F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"32\" y=\"66\" width=\"56\" height=\"10\" rx=\"4\" fill=\"#E89C70\" stroke=\"#6B4F4F\" stroke-width=\"3\"/><path d=\"M60 66 V40 M48 66 Q46 52 40 46 M72 66 Q74 52 80 46\" stroke=\"#5DBB8A\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"60.0\" cy=\"27.0\" r=\"5.2\" fill=\"#FF8FAB\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"66.7\" cy=\"31.8\" r=\"5.2\" fill=\"#FF8FAB\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"64.1\" cy=\"39.7\" r=\"5.2\" fill=\"#FF8FAB\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"55.9\" cy=\"39.7\" r=\"5.2\" fill=\"#FF8FAB\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"53.3\" cy=\"31.8\" r=\"5.2\" fill=\"#FF8FAB\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"60\" cy=\"34\" r=\"4.2\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"38.0\" cy=\"38.5\" r=\"4.1\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"43.2\" cy=\"42.3\" r=\"4.1\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"41.2\" cy=\"48.4\" r=\"4.1\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"34.8\" cy=\"48.4\" r=\"4.1\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"32.8\" cy=\"42.3\" r=\"4.1\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"38\" cy=\"44\" r=\"3.3\" fill=\"#fff\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"82.0\" cy=\"38.5\" r=\"4.1\" fill=\"#B9E3D9\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"87.2\" cy=\"42.3\" r=\"4.1\" fill=\"#B9E3D9\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"85.2\" cy=\"48.4\" r=\"4.1\" fill=\"#B9E3D9\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"78.8\" cy=\"48.4\" r=\"4.1\" fill=\"#B9E3D9\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"76.8\" cy=\"42.3\" r=\"4.1\" fill=\"#B9E3D9\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/><circle cx=\"82\" cy=\"44\" r=\"3.3\" fill=\"#FFC94D\" stroke=\"#6B4F4F\" stroke-width=\"1.8\"/>",
-   "img": "item-8.webp"
+   "img": "item-8.webp",
+   "use": "마을에 놓는 소품"
   },
   {
    "name": "도토리 배지",
    "kind": "보상",
-   "img": "item-9.webp"
+   "img": "item-9.webp",
+   "use": "단원을 마치면 받는 보상"
   }
  ],
  "vocab": [
@@ -204,5 +213,36 @@
     "기쁨": "friend-2-happy.webp"
    }
   }
- ]
+ ],
+ "game": {
+  "genre": "growth",
+  "label": "키우기·꾸미기",
+  "emoji": "🌱",
+  "pitch": "문제를 풀어 코인을 모으고, 먹이와 옷으로 캐릭터를 키우며 마을을 꾸미는 게임",
+  "loop": [
+   "문제를 풀어 코인과 경험치를 얻는다",
+   "코인으로 상점에서 먹이·옷·소품을 산다",
+   "먹이를 주고 옷을 입히면 표정이 바뀌고 레벨이 오른다",
+   "레벨이 오를 때마다 마을이 한 곳씩 밝아진다"
+  ],
+  "layout": [
+   "위: 레벨·경험치 막대·코인",
+   "가운데: 마을 배경 위의 캐릭터(입힌 옷 그대로)와 놓은 소품",
+   "아래: 고정 탭(캐릭터 / 미션 / 상점 / 꾸미기)"
+  ],
+  "math": "미션 탭의 문제 카드. 한 번에 한 문제씩, 풀면 코인이 캐릭터 쪽으로 날아간다",
+  "rules": [
+   "정답: 코인과 경험치를 얻고 캐릭터가 기뻐한다",
+   "오답: 잃는 것 없이 힌트와 함께 다시 풀 수 있다",
+   "오래 쉬어도 벌칙 없이 이어 하기"
+  ],
+  "rewards": [
+   "코인",
+   "레벨업",
+   "새 옷·소품 해금",
+   "마을 건물이 하나씩 밝아짐"
+  ],
+  "extra_art": [],
+  "fits": "장기간 복습, 개별 맞춤 연습, 수업 외 시간 활용"
+ }
 }

@@ -71,7 +71,8 @@ python3 tools/make_thumbs.py      # 미리보기 이미지 (pip install playwrig
 | `decor` | 화면 모서리에 놓는 작은 장식 SVG 2개 (`class="decor d1"`, `class="decor d2"`) |
 | `scene` | **(선택) 배경 장면 SVG**, `viewBox="0 0 400 300"`. 시작 화면·캐릭터 화면 전체 배경. 가운데는 글자가 올라가므로 차분하게 비워 둘 것. 있으면 `decor` 대신 시작 화면에 쓰임 |
 | `character` | `{name, desc, svg:{basic, happy, confused, cheer}}` |
-| `items` | `{name, kind, svg}` 6개 이상. kind는 `착용(머리)`, `착용(몸)`, `먹이`, `소품` 중 하나. 착용 2개 이상 권장 |
+| `items` | `{name, kind, svg 또는 img, use}` 6개 이상. kind는 `착용(머리)`, `착용(몸)`, `먹이`, `능력`, `소품`, `보상` 중 하나. `use`는 대표 게임 속 쓰임(예: “생명 1 회복”) |
+| `game` | 대표 게임 형태. `genre`(영문 id), `label`, `emoji`, `pitch`(한 줄 소개), `loop`(게임 방법 단계), `layout`(화면 구성), `math`(문제가 들어가는 자리), `rules`, `rewards`, `extra_art`(그림 파일에 없어 AI가 그릴 것), `fits`(잘 맞는 수업). 테마마다 서로 다른 장르로 |
 | `vocab` | `{from, to}` 목록. from에 반드시 `점수, 단계·레벨, 시작하기, 다음 문제, 정답, 오답, 결과 화면` 포함 |
 | `motion`, `dos`, `donts` | 움직임 설명, 꼭 지킬 것, 피할 것 (문장 목록) |
 

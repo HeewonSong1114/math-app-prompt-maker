@@ -105,6 +105,54 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
   .screen{min-height:0}
   .choices{grid-template-columns:1fr}
 }
+
+.gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
+.gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
+.gm-q{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .9em;font-size:clamp(12px,2.6cqw,20px);flex:1;text-align:center}
+.gm-at,.gm-tag,.gm-ans{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.gm-bubble{font-size:clamp(11px,2.2cqw,16px);white-space:nowrap}
+.gm-ans{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;min-width:2.4em;text-align:center;padding:.1em .5em;font-size:clamp(13px,3cqw,22px)}
+.gm-ans.ok{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-laser{position:absolute;width:6px;transform:translateX(-50%);background:linear-gradient(var(--accent),var(--secondary));border-radius:4px;box-shadow:0 0 12px var(--accent);z-index:2}
+.gm-pad{position:absolute;right:3%;bottom:4%;display:flex;gap:8px;z-index:3}
+.gm-pad span{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:.3em .8em;font-size:clamp(11px,2.2cqw,16px)}
+.gm-pad .fire{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-dark)}
+.gm-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,var(--primary) 0 8%,var(--primary-dark) 8% 8.6%);border-top:6px solid var(--primary-dark)}
+.gm-block{position:absolute;transform:translate(-50%,-50%);width:10%;aspect-ratio:1;display:grid;place-items:center;font-family:var(--fh);font-size:clamp(13px,3cqw,22px);background:var(--accent);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15);z-index:2}
+.gm-grid{position:absolute;left:6%;top:16%;width:66%;height:76%;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;z-index:2}
+.gm-card{border-radius:calc(var(--r)*.6);border:var(--bw) solid var(--line);background:repeating-linear-gradient(45deg,var(--secondary) 0 8px,color-mix(in srgb,var(--secondary) 60%,white) 8px 16px);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.3cqw,17px);box-shadow:var(--shadow)}
+.gm-card.open{background:var(--card)}
+.gm-card.pair{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-wait{position:absolute;transform:translateX(-50%);width:16%;height:10px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden;z-index:3}
+.gm-wait span{display:block;height:100%;background:var(--good)}
+.gm-counter{position:absolute;left:0;right:0;bottom:0;height:24%;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(2px);border-top:var(--bw) solid var(--line);z-index:1}
+.gm-answer{position:absolute;left:4%;bottom:4%;display:flex;gap:8px;align-items:center;z-index:3}
+.gm-answer .gm-q{flex:none}.gm-answer .t-btn{font-size:clamp(11px,2.2cqw,16px);padding:.3em .9em}
+.gm-input{font-family:var(--fh);background:#fff;border:var(--bw) solid var(--line);border-radius:8px;padding:.2em 1em;font-size:clamp(12px,2.6cqw,20px)}
+.gm-hp{position:absolute;z-index:3;width:30%;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:.3em .6em;font-size:clamp(11px,2.2cqw,15px)}
+.gm-meter{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin-top:4px}.gm-meter span{display:block;height:100%;background:var(--good)}.gm-meter.bad span{background:var(--bad)}
+.gm-spell{position:absolute;left:34%;top:40%;width:30%;height:6px;background:linear-gradient(90deg,transparent,var(--accent));border-radius:6px;box-shadow:0 0 14px var(--accent);transform:rotate(-12deg);z-index:2}
+.gm-panel{position:absolute;left:3%;right:3%;bottom:3%;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:2%;z-index:3}
+.gm-panel .gm-q{border:0;padding:0 0 .3em}
+.gm-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.gm-choices span{text-align:center;font-family:var(--fh);border:var(--bw) solid var(--line);border-radius:10px;padding:.2em;font-size:clamp(12px,2.5cqw,18px)}
+.gm-choices .ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,white)}
+.gm-tile{position:absolute;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:var(--card);border:var(--bw) solid var(--line);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.4cqw,18px);z-index:2;box-shadow:var(--shadow)}
+.gm-tile.q{background:var(--accent)}.gm-tile.gold{background:var(--secondary)}
+.gm-quest{position:absolute;left:66%;top:74%;transform:translate(-50%,-50%);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.5em .9em;font-size:clamp(11px,2.3cqw,17px);z-index:3;box-shadow:var(--shadow)}
+.gm-dice{position:absolute;left:6%;bottom:5%;font-size:clamp(26px,7cqw,54px);line-height:1;background:var(--card);border:var(--bw) solid var(--line);border-radius:14px;padding:0 .15em;z-index:3}
+.gm-lock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .8em;z-index:3}
+.gm-lock span{font-family:var(--fh);width:1.8em;text-align:center;border:var(--bw) solid var(--line);border-radius:8px;font-size:clamp(14px,3.2cqw,24px);background:#fff}
+.gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
+.gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
+.gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
+.genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
+@media (max-width:760px){.game-info{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body style="background-color:#F3EDFF;background-image:radial-gradient(#E2D7FB 1.4px, transparent 1.6px);background-size:24px 24px;">
@@ -124,9 +172,22 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 
   <div class="ai-note"><b>AI에게:</b> 이 페이지는 수학 수업 웹앱의 디자인 레퍼런스입니다. 아래 색상 코드, 글꼴, 구성 요소 CSS, 캐릭터 SVG 코드를 그대로 사용해 같은 분위기로 만들어 주세요. 같은 내용을 텍스트로 정리한 사양은 <a href="magic-academy.md">https://heewonsong1114.github.io/math-app-prompt-maker/themes/magic-academy.md</a> 에 있습니다. 화면 구성과 기능은 사용자의 프롬프트를 따릅니다.</div>
 
-  <h2>미리보기</h2>
   
-<div class="mock" id="preview">
+  <h2>🎮 대표 게임 형태 · ⚔️ 턴제 RPG 배틀</h2>
+  <p>주문(문제)을 맞혀 어둠의 마법사와 차례대로 싸우는 턴제 배틀 게임. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
+  <div class="t-app gm gm-rpg" id="preview" style="background:url(assets/magic-academy/scene.webp) center/cover;"><div class="gm-hp" style="right:4%;top:6%"><b>그늘몽</b><div class="gm-meter bad"><span style="width:60%"></span></div></div><img class="gm-s" src="assets/magic-academy/enemy-2-basic.webp" alt="" loading="lazy" style="left:76%;top:34%;width:20%;"><img class="gm-s" src="assets/magic-academy/char-cheer.webp" alt="" loading="lazy" style="left:24%;top:50%;width:22%;"><div class="gm-hp" style="left:4%;top:68%"><b>루미</b><div class="gm-meter"><span style="width:85%"></span></div></div><div class="gm-spell"></div><div class="gm-panel"><div class="gm-q">log₂ 8 의 값은?</div><div class="gm-choices"><span>2</span><span class="ok">3</span><span>4</span><span>8</span></div></div></div>
+  <div class="game-info">
+    <div class="box"><b>게임 방법</b><ol><li>어둠의 마법사가 나타나고 체력 막대가 보인다</li><li>학생 차례: 문제를 풀어 주문을 완성하면 마력만큼 상대 체력이 깎인다</li><li>상대 차례: 틀렸으면 상대의 공격으로 주인공 체력이 줄고(보호막이 막아 줌), 맞혔으면 공격을 피한다</li><li>상대 체력이 0이 되면 승리. 코인으로 장비를 사서 다음 상대에게 도전</li></ol></div>
+    <div class="box"><b>화면 구성</b><ul><li>위: 상대 이름·체력 막대, 상대 그림(오른쪽)</li><li>가운데: 주인공 그림(왼쪽)과 체력·마력·보호막</li><li>아래: 문제 상자와 보기 버튼(또는 입력칸), 아이템 사용 버튼</li></ul><b>수학 문제가 들어가는 자리</b><p style="margin:4px 0 0">아래 문제 상자. 정답이면 주인공 쪽에서 주문 효과가 날아가고, 틀리면 상대 쪽에서 공격 효과</p></div>
+    <div class="box"><b>규칙</b><ul><li>주인공 체력이 0이면 물약을 쓰거나 같은 유형 새 문제로 재도전(벌점 없음)</li><li>상대마다 문제 유형을 다르게(예: 첫 상대는 기본, 마지막 상대는 응용)</li><li>데미지·체력 수치는 교사가 바꾸기 쉽게 위쪽 설정에</li></ul><b>보상</b><ul><li>코인</li><li>승급(견습 → 정식 → 대마법사)</li><li>물리친 상대 도감</li></ul></div>
+    <div class="box"><b>아이템의 게임 속 쓰임</b><ul><li><b>별빛 고깔모자</b> — 지혜+(힌트 횟수)</li><li><b>초승달 머리핀</b> — 마력 조금+</li><li><b>별자리 망토</b> — 보호막+</li><li><b>마법 쿠키</b> — 체력 조금 회복</li><li><b>무지개 물약</b> — 체력 회복</li><li><b>수정 지팡이</b> — 마력+(주는 피해 증가)</li><li><b>주문서</b> — 힌트 1회</li><li><b>수정 구슬</b> — 방 꾸미기 소품</li><li><b>별 배지</b> — 도전 과제 보상</li></ul></div>
+    <div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul><li>주문 효과(별빛 마법탄)</li><li>상대의 공격 효과(보랏빛 연기)</li></ul></div>
+    <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">개념 학습 뒤 적용 문제, 단원 마무리 평가형 활동</p></div>
+  </div>
+
+  <h2>꾸미기·문제 화면 미리보기</h2>
+  
+<div class="mock" id="preview-ui">
   <div class="t-app screen start" style="background-color:#F3EDFF;background-image:radial-gradient(#E2D7FB 1.4px, transparent 1.6px);background-size:24px 24px;background:url(assets/magic-academy/scene.webp) center/cover;">
     
     <div class="start-inner">

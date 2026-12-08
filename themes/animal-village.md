@@ -8,6 +8,27 @@
 ## 1. 콘셉트
 작은 동물 마을을 여행하며 문제를 풀면 마을이 하나씩 밝아지는 세계. 모든 것이 말랑하고 둥글며, 따뜻한 크림색 바탕에 딸기우유·민트·꿀색이 포인트가 된다.
 
+## 대표 게임 형태: 키우기·꾸미기
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 문제를 풀어 코인을 모으고, 먹이와 옷으로 캐릭터를 키우며 마을을 꾸미는 게임
+- 게임 방법:
+  1. 문제를 풀어 코인과 경험치를 얻는다
+  2. 코인으로 상점에서 먹이·옷·소품을 산다
+  3. 먹이를 주고 옷을 입히면 표정이 바뀌고 레벨이 오른다
+  4. 레벨이 오를 때마다 마을이 한 곳씩 밝아진다
+- 화면 구성:
+  - 위: 레벨·경험치 막대·코인
+  - 가운데: 마을 배경 위의 캐릭터(입힌 옷 그대로)와 놓은 소품
+  - 아래: 고정 탭(캐릭터 / 미션 / 상점 / 꾸미기)
+- 수학 문제가 들어가는 자리: 미션 탭의 문제 카드. 한 번에 한 문제씩, 풀면 코인이 캐릭터 쪽으로 날아간다
+- 규칙:
+  - 정답: 코인과 경험치를 얻고 캐릭터가 기뻐한다
+  - 오답: 잃는 것 없이 힌트와 함께 다시 풀 수 있다
+  - 오래 쉬어도 벌칙 없이 이어 하기
+- 보상: 코인, 레벨업, 새 옷·소품 해금, 마을 건물이 하나씩 밝아짐
+- 아이템의 게임 속 쓰임: 꽃 머리핀(머리에 다는 꾸미기 아이템), 밀짚모자(머리에 쓰는 꾸미기 아이템), 민트 스카프(몸에 두르는 꾸미기 아이템), 아기 당근(먹이: 주면 기뻐하고 경험치 조금), 딸기우유(먹이: 주면 경험치 조금), 네잎클로버(힌트 1회), 버섯 집(마을에 놓는 소품), 꽃 화분(마을에 놓는 소품), 도토리 배지(단원을 마치면 받는 보상)
+- 잘 맞는 수업: 장기간 복습, 개별 맞춤 연습, 수업 외 시간 활용
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -29,15 +50,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 꽃 머리핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-1.webp
-- 밀짚모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-2.webp
-- 민트 스카프 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-3.webp
-- 아기 당근 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-4.webp
-- 딸기우유 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-5.webp
-- 네잎클로버 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-6.webp
-- 버섯 집 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-7.webp
-- 꽃 화분 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-8.webp
-- 도토리 배지 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-9.webp
+- 꽃 머리핀 · 착용(머리) · 게임 속 쓰임: 머리에 다는 꾸미기 아이템: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-1.webp
+- 밀짚모자 · 착용(머리) · 게임 속 쓰임: 머리에 쓰는 꾸미기 아이템: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-2.webp
+- 민트 스카프 · 착용(몸) · 게임 속 쓰임: 몸에 두르는 꾸미기 아이템: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-3.webp
+- 아기 당근 · 먹이 · 게임 속 쓰임: 먹이: 주면 기뻐하고 경험치 조금: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-4.webp
+- 딸기우유 · 먹이 · 게임 속 쓰임: 먹이: 주면 경험치 조금: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-5.webp
+- 네잎클로버 · 능력 · 게임 속 쓰임: 힌트 1회: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-6.webp
+- 버섯 집 · 소품 · 게임 속 쓰임: 마을에 놓는 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-7.webp
+- 꽃 화분 · 소품 · 게임 속 쓰임: 마을에 놓는 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-8.webp
+- 도토리 배지 · 보상 · 게임 속 쓰임: 단원을 마치면 받는 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 다람쥐 친구(친구) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/animal-village/friend-1-basic.webp

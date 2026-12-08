@@ -23,6 +23,7 @@ ROLES = ["배경", "카드", "주색", "보조", "강조", "글자", "선", "정
 VOCAB_KEYS = ["점수", "단계·레벨", "시작하기", "다음 문제", "정답", "오답", "결과 화면"]
 KINDS = ["착용(머리)", "착용(몸)", "먹이", "능력", "소품", "보상"]
 
+
 def svg_wrap(inner, label):
     return f'<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>'
 
@@ -76,6 +77,11 @@ def load_theme(path):
     for k in VOCAB_KEYS:
         if k not in vk: errs.append(f"세계관 표현 없음: {k}")
     if len(d["items"]) < 4: warns.append("아이템이 4개 미만이에요")
+    g = d.get("game")
+    if not g: warns.append("대표 게임 형태(game)가 없어요")
+    else:
+        for k in GAME_KEYS:
+            if k not in g: errs.append(f"game.{k} 없음")
     adir = os.path.join(OUT, "assets", d["id"])
     def need_file(f, what):
         if f and not os.path.isfile(os.path.join(adir, f)): errs.append(f"그림 파일 없음({what}): themes/assets/{d['id']}/{f}")
@@ -103,6 +109,7 @@ def load_theme(path):
     t["item_list"] = [(it["name"], it["kind"], strip_svg(it["svg"])) for it in d["items"] if it.get("svg")]
     t["items_full"] = d["items"]; t["images"] = d.get("images") or {}; t["cast"] = d.get("cast", [])
     t["has_img"] = bool(t["images"].get("character"))
+    t["game"] = d.get("game")
     return t, errs, warns
 
 def load_all():
@@ -188,7 +195,7 @@ def char_view(t, sv, k):
 def mock(t, sv):
     v = dict(t["vocab"])
     return f"""
-<div class="mock" id="preview">
+<div class="mock" id="{'preview-ui' if t.get('game') else 'preview'}">
   <div class="t-app screen start" style="{t['bg_css']}{f"background:url({rel(t, t['images']['scene'])}) center/cover;" if t['images'].get('scene') else ''}">
     {'' if t['images'].get('scene') else (f'<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{t["scene"]}</svg>' if t.get("scene") else t['decor'])}
     <div class="start-inner">
@@ -292,6 +299,175 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 }
 """.strip()
 
+GAME_KEYS = ["genre", "label", "emoji", "pitch", "loop", "layout", "math", "rules", "rewards", "extra_art", "fits"]
+
+def g_img(t, f, cls="", style="", alt=""):
+    return f'<img class="{cls}" src="{rel(t, f)}" alt="{html.escape(alt)}" style="{style}" loading="lazy">'
+
+def item_img(t, name):
+    for it in t["items_full"]:
+        if it["name"] == name and it.get("img"): return it["img"]
+    return None
+
+def cast_img(t, i, k="기본"):
+    if i < len(t["cast"]):
+        c = t["cast"][i]["img"]; return c.get(k) or next(iter(c.values()))
+    return None
+
+def char_img(t, k):
+    return (t["images"].get("character") or {}).get(k)
+
+def spr(t, f, x, y, w, extra=""):
+    """f: 파일 이름, x·y: 가운데 기준 %, w: 너비 %"""
+    if not f: return ""
+    return f'<img class="gm-s" src="{rel(t, f)}" alt="" loading="lazy" style="left:{x}%;top:{y}%;width:{w}%;{extra}">'
+
+def tag(x, y, text, cls="gm-tag", extra=""):
+    return f'<div class="{cls}" style="left:{x}%;top:{y}%;{extra}">{text}</div>'
+
+def game_mock(t):
+    g = t["game"]; im = t["images"]; v = dict(t["vocab"])
+    bg = f"background:url({rel(t, im['scene'])}) center/cover;" if im.get("scene") else t["bg_css"]
+    items = [it.get("img") for it in t["items_full"]]
+    I = lambda n: item_img(t, n)
+    body = ""
+    gn = g["genre"]
+    if gn == "growth":
+        body = (f'<div class="gm-bar"><span class="t-chip">Lv.3</span><div class="t-progress" style="flex:1"><span style="width:55%"></span></div><span class="t-chip">🪙 42</span></div>'
+                + spr(t, char_img(t, "happy"), 50, 52, 34)
+                + spr(t, items[7] if len(items) > 7 else None, 20, 62, 16) + spr(t, items[6] if len(items) > 6 else None, 80, 60, 18)
+                + tag(50, 24, f'<div class="t-bubble gm-bubble">{html.escape(v["정답"])}</div>', "gm-at")
+                + '<div class="gm-tabs"><span>🏠 캐릭터</span><span class="on">📝 미션</span><span>🛍️ 상점</span><span>🎨 꾸미기</span></div>')
+    elif gn == "shooter":
+        body = ('<div class="gm-bar"><div class="gm-q">2x + 1 = 7 일 때, x의 값은?</div><span class="t-chip">❤️❤️❤️</span><span class="t-chip">★ 120</span></div>'
+                + spr(t, cast_img(t, 0), 22, 36, 15) + tag(22, 50, "4", "gm-ans")
+                + spr(t, cast_img(t, 1), 50, 30, 15) + tag(50, 44, "3", "gm-ans ok")
+                + spr(t, cast_img(t, 0), 78, 40, 15) + tag(78, 54, "6", "gm-ans")
+                + '<div class="gm-laser" style="left:50%;top:50%;height:28%"></div>'
+                + spr(t, char_img(t, "cheer"), 50, 85, 17)
+                + '<div class="gm-pad"><span>◀</span><span class="fire">발사</span><span>▶</span></div>')
+    elif gn == "platformer":
+        blocks = "".join(f'<div class="gm-block" style="left:{x}%;top:{y}%">{n}</div>' for x, y, n in [(46, 44, "9"), (62, 34, "11"), (78, 44, "14")])
+        body = ('<div class="gm-bar"><span class="t-chip">WORLD 1-2</span><div class="gm-q">첫째항 2, 공차 3인 등차수열의 제4항은?</div><span class="t-chip">❤️×3</span></div>'
+                + '<div class="gm-ground"></div>' + blocks
+                + spr(t, char_img(t, "basic"), 20, 72, 15) + spr(t, I("스테이지 깃발") or (items[7] if len(items) > 7 else None), 92, 70, 11)
+                + spr(t, I("골드 코인"), 62, 22, 7) + '<div class="gm-pad"><span>◀</span><span>▶</span><span class="fire">점프</span></div>')
+    elif gn == "puzzle":
+        cards = [("", 0), ("(x+1)(x−1)", 1), ("", 0), ("", 0), ("2³", 2), ("", 0), ("x² − 1", 1), ("", 0), ("", 0), ("8", 2), ("", 0), ("", 0)]
+        grid = "".join(f'<div class="gm-card{" open" if s else ""}{" pair" if p == 1 else ""}">{html.escape(s)}</div>' for s, p in cards)
+        body = ('<div class="gm-bar"><span class="t-chip">페이지 2</span><span class="t-chip">찾은 짝 1 / 6</span><span class="t-chip">뒤집기 9번</span></div>'
+                + f'<div class="gm-grid">{grid}</div>' + spr(t, char_img(t, "cheer"), 88, 74, 20)
+                + tag(84, 46, f'<div class="t-bubble gm-bubble">짝을 찾았어요!</div>', "gm-at"))
+    elif gn == "tycoon":
+        body = ('<div class="gm-bar"><span class="t-chip">3일째 영업</span><span class="t-chip">🪙 85</span><span class="t-chip">목표 5 / 8</span></div>'
+                + spr(t, cast_img(t, 0), 24, 42, 17) + tag(24, 20, '<div class="t-bubble gm-bubble">컵케이크 (2 + 3) × 4 개 주세요!</div>', "gm-at")
+                + '<div class="gm-wait" style="left:24%;top:58%"><span style="width:70%"></span></div>'
+                + spr(t, cast_img(t, 1), 52, 46, 13)
+                + '<div class="gm-counter"></div>' + spr(t, char_img(t, "basic"), 80, 62, 18)
+                + spr(t, I("딸기 컵케이크"), 18, 79, 9) + spr(t, I("마카롱"), 30, 79, 9)
+                + '<div class="gm-answer"><span class="gm-q">답:</span><span class="gm-input">20</span><span class="t-btn">내어 주기</span></div>')
+    elif gn == "rpg":
+        body = ('<div class="gm-hp" style="right:4%;top:6%"><b>그늘몽</b><div class="gm-meter bad"><span style="width:60%"></span></div></div>'
+                + spr(t, cast_img(t, 1) or cast_img(t, 0), 76, 34, 20)
+                + spr(t, char_img(t, "cheer"), 24, 50, 22)
+                + '<div class="gm-hp" style="left:4%;top:68%"><b>' + html.escape(t["char"]["name"]) + '</b><div class="gm-meter"><span style="width:85%"></span></div></div>'
+                + '<div class="gm-spell"></div>'
+                + '<div class="gm-panel"><div class="gm-q">log₂ 8 의 값은?</div><div class="gm-choices"><span>2</span><span class="ok">3</span><span>4</span><span>8</span></div></div>')
+    elif gn == "board":
+        pts = [(10, 78), (20, 70), (30, 76), (40, 68), (50, 62), (58, 52), (66, 58), (74, 50), (82, 44), (88, 34)]
+        path = "".join(f'<div class="gm-tile{" q" if i in (3, 6) else ""}{" gold" if i == 8 else ""}" style="left:{x}%;top:{y}%">{"?" if i in (3, 6) else ""}</div>' for i, (x, y) in enumerate(pts))
+        body = ('<div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 6칸</span></div>'
+                + path + spr(t, char_img(t, "basic"), 40, 58, 11) + spr(t, I("보물상자"), 82, 36, 10)
+                + '<div class="gm-quest"><b>퀘스트 칸!</b><br>√49 의 값은?</div><div class="gm-dice">⚂</div>')
+    elif gn == "escape":
+        body = ('<div class="gm-bar"><span class="t-chip">첫째 방</span><span class="t-chip">단서 2 / 3</span><span class="t-chip">⏱ 04:12</span></div>'
+                + spr(t, I("서책"), 22, 42, 12, "filter:drop-shadow(0 0 10px #fff6a8)") + spr(t, I("산가지 묶음"), 70, 38, 11, "filter:drop-shadow(0 0 10px #fff6a8)")
+                + spr(t, char_img(t, "confused"), 46, 56, 18)
+                + '<div class="gm-quest" style="left:60%;top:52%"><b>둘째 자리 단서</b><br>15 ÷ 5 의 값</div>'
+                + '<div class="gm-lock"><span>4</span><span>3</span><span>?</span><b>🔒</b></div>')
+    return f'<div class="t-app gm gm-{gn}" id="preview" style="{bg}">{body}</div>'
+
+GAME_CSS = """
+.gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
+.gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
+.gm-q{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .9em;font-size:clamp(12px,2.6cqw,20px);flex:1;text-align:center}
+.gm-at,.gm-tag,.gm-ans{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.gm-bubble{font-size:clamp(11px,2.2cqw,16px);white-space:nowrap}
+.gm-ans{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;min-width:2.4em;text-align:center;padding:.1em .5em;font-size:clamp(13px,3cqw,22px)}
+.gm-ans.ok{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-laser{position:absolute;width:6px;transform:translateX(-50%);background:linear-gradient(var(--accent),var(--secondary));border-radius:4px;box-shadow:0 0 12px var(--accent);z-index:2}
+.gm-pad{position:absolute;right:3%;bottom:4%;display:flex;gap:8px;z-index:3}
+.gm-pad span{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:.3em .8em;font-size:clamp(11px,2.2cqw,16px)}
+.gm-pad .fire{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-dark)}
+.gm-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,var(--primary) 0 8%,var(--primary-dark) 8% 8.6%);border-top:6px solid var(--primary-dark)}
+.gm-block{position:absolute;transform:translate(-50%,-50%);width:10%;aspect-ratio:1;display:grid;place-items:center;font-family:var(--fh);font-size:clamp(13px,3cqw,22px);background:var(--accent);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15);z-index:2}
+.gm-grid{position:absolute;left:6%;top:16%;width:66%;height:76%;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;z-index:2}
+.gm-card{border-radius:calc(var(--r)*.6);border:var(--bw) solid var(--line);background:repeating-linear-gradient(45deg,var(--secondary) 0 8px,color-mix(in srgb,var(--secondary) 60%,white) 8px 16px);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.3cqw,17px);box-shadow:var(--shadow)}
+.gm-card.open{background:var(--card)}
+.gm-card.pair{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-wait{position:absolute;transform:translateX(-50%);width:16%;height:10px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden;z-index:3}
+.gm-wait span{display:block;height:100%;background:var(--good)}
+.gm-counter{position:absolute;left:0;right:0;bottom:0;height:24%;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(2px);border-top:var(--bw) solid var(--line);z-index:1}
+.gm-answer{position:absolute;left:4%;bottom:4%;display:flex;gap:8px;align-items:center;z-index:3}
+.gm-answer .gm-q{flex:none}.gm-answer .t-btn{font-size:clamp(11px,2.2cqw,16px);padding:.3em .9em}
+.gm-input{font-family:var(--fh);background:#fff;border:var(--bw) solid var(--line);border-radius:8px;padding:.2em 1em;font-size:clamp(12px,2.6cqw,20px)}
+.gm-hp{position:absolute;z-index:3;width:30%;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:.3em .6em;font-size:clamp(11px,2.2cqw,15px)}
+.gm-meter{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin-top:4px}.gm-meter span{display:block;height:100%;background:var(--good)}.gm-meter.bad span{background:var(--bad)}
+.gm-spell{position:absolute;left:34%;top:40%;width:30%;height:6px;background:linear-gradient(90deg,transparent,var(--accent));border-radius:6px;box-shadow:0 0 14px var(--accent);transform:rotate(-12deg);z-index:2}
+.gm-panel{position:absolute;left:3%;right:3%;bottom:3%;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:2%;z-index:3}
+.gm-panel .gm-q{border:0;padding:0 0 .3em}
+.gm-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.gm-choices span{text-align:center;font-family:var(--fh);border:var(--bw) solid var(--line);border-radius:10px;padding:.2em;font-size:clamp(12px,2.5cqw,18px)}
+.gm-choices .ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,white)}
+.gm-tile{position:absolute;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:var(--card);border:var(--bw) solid var(--line);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.4cqw,18px);z-index:2;box-shadow:var(--shadow)}
+.gm-tile.q{background:var(--accent)}.gm-tile.gold{background:var(--secondary)}
+.gm-quest{position:absolute;left:66%;top:74%;transform:translate(-50%,-50%);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.5em .9em;font-size:clamp(11px,2.3cqw,17px);z-index:3;box-shadow:var(--shadow)}
+.gm-dice{position:absolute;left:6%;bottom:5%;font-size:clamp(26px,7cqw,54px);line-height:1;background:var(--card);border:var(--bw) solid var(--line);border-radius:14px;padding:0 .15em;z-index:3}
+.gm-lock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .8em;z-index:3}
+.gm-lock span{font-family:var(--fh);width:1.8em;text-align:center;border:var(--bw) solid var(--line);border-radius:8px;font-size:clamp(14px,3.2cqw,24px);background:#fff}
+.gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
+.gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
+.gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
+.genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
+@media (max-width:760px){.game-info{grid-template-columns:1fr}}
+"""
+
+def game_section(t):
+    g = t.get("game")
+    if not g: return ""
+    li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
+    uses = "".join(f"<li><b>{html.escape(it['name'])}</b> — {html.escape(it['use'])}</li>" for it in t["items_full"] if it.get("use"))
+    art = f'<div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul>{li(g["extra_art"])}</ul></div>' if g["extra_art"] else ""
+    return f"""
+  <h2>🎮 대표 게임 형태 · {html.escape(g['emoji'])} {html.escape(g['label'])}</h2>
+  <p>{html.escape(g['pitch'])}. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
+  {game_mock(t)}
+  <div class="game-info">
+    <div class="box"><b>게임 방법</b><ol>{li(g['loop'])}</ol></div>
+    <div class="box"><b>화면 구성</b><ul>{li(g['layout'])}</ul><b>수학 문제가 들어가는 자리</b><p style="margin:4px 0 0">{html.escape(g['math'])}</p></div>
+    <div class="box"><b>규칙</b><ul>{li(g['rules'])}</ul><b>보상</b><ul>{li(g['rewards'])}</ul></div>
+    <div class="box"><b>아이템의 게임 속 쓰임</b><ul>{uses}</ul></div>
+    {art}
+    <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">{html.escape(g['fits'])}</p></div>
+  </div>"""
+
+def game_md(t):
+    g = t.get("game")
+    if not g: return []
+    L = [f"## 대표 게임 형태: {g['label']}",
+         "사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.",
+         f"- 한 줄 소개: {g['pitch']}", "- 게임 방법:"] + [f"  {i+1}. {x}" for i, x in enumerate(g["loop"])]
+    L += ["- 화면 구성:"] + [f"  - {x}" for x in g["layout"]]
+    L += [f"- 수학 문제가 들어가는 자리: {g['math']}", "- 규칙:"] + [f"  - {x}" for x in g["rules"]]
+    L += ["- 보상: " + ", ".join(g["rewards"]), "- 아이템의 게임 속 쓰임: " + ", ".join(f"{it['name']}({it['use']})" for it in t["items_full"] if it.get("use"))]
+    if g["extra_art"]: L += ["- 그림 파일에 없어 테마 그림체로 직접 그릴 것: " + ", ".join(g["extra_art"])]
+    L += [f"- 잘 맞는 수업: {g['fits']}", ""]
+    return L
+
 def item_svgs(t):
     return [(n, k, svg_wrap(inner, n)) for n, k, inner in t["item_list"]]
 
@@ -325,7 +501,7 @@ def image_md(t):
         L += ["착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다."]
     if im.get("dressed"): L += ["", f"### 꾸민 모습: {url(t, im['dressed'])}"]
     L += ["", "### 아이템 아이콘 (정사각형, 투명 배경)"]
-    L += [f"- {it['name']} · {it['kind']}: {url(t, it['img'])}" for it in t["items_full"] if it.get("img")]
+    L += [f"- {it['name']} · {it['kind']}{(' · 게임 속 쓰임: ' + it['use']) if it.get('use') else ''}: {url(t, it['img'])}" for it in t["items_full"] if it.get("img")]
     if t["cast"]:
         L += ["", "### 등장인물 (정사각형, 투명 배경)"]
         for c in t["cast"]:
@@ -347,7 +523,7 @@ def spec_md(t, sv, compact=False):
       "이 문서는 수학 수업 웹앱을 만들 때 쓰는 디자인 사양이다. 아래 색, 글꼴, 구성 요소 CSS, 캐릭터 SVG를 그대로 가져다 쓰고,",
       "문제 내용과 기능은 사용자의 프롬프트를 따른다.", "",
       f"- 미리보기 페이지: {BASE_URL}{t['id']}.html", "",
-      "## 1. 콘셉트", t["concept"], ""] + image_md(t) + [
+      "## 1. 콘셉트", t["concept"], ""] + game_md(t) + image_md(t) + [
       "## 2. 색상 팔레트 (역할 · 이름 · 코드)"]
     lines += [f"- {r}: {n} `{h}`" for r, n, h in p]
     lines += ["", "## 3. 글꼴",
@@ -428,6 +604,7 @@ def page(t):
 {COMPONENT_CSS}
 {t['extra_css']}
 {PAGE_CSS}
+{GAME_CSS}
 </style>
 </head>
 <body style="{t['bg_css']}">
@@ -447,7 +624,9 @@ def page(t):
 
   <div class="ai-note"><b>AI에게:</b> 이 페이지는 수학 수업 웹앱의 디자인 레퍼런스입니다. 아래 색상 코드, 글꼴, 구성 요소 CSS, 캐릭터 SVG 코드를 그대로 사용해 같은 분위기로 만들어 주세요. 같은 내용을 텍스트로 정리한 사양은 <a href="{t['id']}.md">{BASE_URL}{t['id']}.md</a> 에 있습니다. 화면 구성과 기능은 사용자의 프롬프트를 따릅니다.</div>
 
-  <h2>미리보기</h2>
+  {game_section(t)}
+
+  <h2>꾸미기·문제 화면 미리보기</h2>
   {mock(t, sv)}
 
   {image_section(t)}
@@ -511,7 +690,7 @@ def gallery():
     cards = "".join(f"""
     <a class="card" href="{t['id']}.html">
       <img src="thumbs/{t['id']}.png" alt="{html.escape(t['name'])} 미리보기" loading="lazy" onerror="this.style.visibility='hidden'">
-      <div><b>{html.escape(t['name'])}</b><span>{html.escape(t['short'])}</span></div>
+      <div>{f'<em class="genre">{html.escape(t["game"]["emoji"])} {html.escape(t["game"]["label"])}</em>' if t.get("game") else ''}<b>{html.escape(t['name'])}</b><span>{html.escape(t['short'])}</span></div>
     </a>""" for t in THEMES_)
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -534,6 +713,7 @@ a{{color:#1A3F8F}}
 .card div{{padding:14px 16px}}
 .card b{{display:block;font-size:18px}}
 .card span{{color:#5D6472;font-size:14px}}
+.card em.genre{{display:inline-block;font-style:normal;font-size:13px;font-weight:700;background:#FFF5CC;border:1px solid #E0C46A;border-radius:999px;padding:1px 10px;margin-bottom:6px;color:#6A4A00}}
 </style>
 </head>
 <body>
@@ -579,7 +759,8 @@ def main():
                                   f"캐릭터 {t['char']['name']}: {t['char']['desc']}",
                                   f"{t['char']['name']} 전용 아이템: " + ", ".join(f"{it['name']}({it['kind']})" for it in t['items_full']),
                                   "세계관 표현: " + ", ".join(f"{a}→{b}" for a, b in t["vocab"])] + image_summary(t),
-                         hasImages=t["has_img"]))
+                         hasImages=t["has_img"],
+                         game=(dict(t["game"], items=[f"{it['name']}: {it['use']}" for it in t["items_full"] if it.get("use")]) if t.get("game") else None)))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(gallery())
     open(os.path.join(OUT, "themes.json"), "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1))
     open(os.path.join(OUT, "themes.js"), "w", encoding="utf-8").write(

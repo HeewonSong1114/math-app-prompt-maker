@@ -10,7 +10,7 @@ const blank = () => ({
   school:"", grade:"", subject:"", units:[], unitCustom:"",
   n1:"", n2:"", forms:[], n3:"", level:"", devices:[], grouping:"", duration:"", n4:"",
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
-  appType:"single", storage:"none", gasMode:"later", features:["mobile","feedback"], style:"clean",
+  appType:"single", storage:"none", gasMode:"later", gameMode:"follow", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
   theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"link",
   prompt:"", edited:false, maxStep:0
@@ -90,10 +90,15 @@ function themePeek(L){
   const concept = pick("콘셉트:").replace(/^콘셉트:\s*/,"");
   const items = (th.summary||[]).find(x=>/전용 아이템:/.test(x)) || "";
   const vocab = pick("세계관 표현:");
+  const g = th.game;
+  const game = !g ? "" : S.gameMode==="own"
+    ? `<p><b>🎮 게임 형태:</b> 겉모습만 써요 (대표 게임 형태 ${esc(g.emoji)} ${esc(g.label)}는 따르지 않음)</p>`
+    : `<p><b>🎮 게임 형태: ${esc(g.emoji)} ${esc(g.label)}</b> — ${esc(g.pitch)}</p><ol class="peek-loop">${g.loop.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted">잘 맞는 수업: ${esc(g.fits)}</p>`;
   return `<div class="theme-peek">
       <img src="themes/thumbs/${esc(th.v)}.png" alt="" loading="lazy" onerror="this.remove()">
       <div><div class="glabel">${esc(L.themePeek)}: <b>${esc(th.label)}</b> · ${esc(th.character||"")}</div>
         ${concept?`<p>${esc(concept)}</p>`:""}
+        ${game}
         ${items?`<p class="muted">${esc(items)}</p>`:""}
         ${vocab?`<p class="muted">${esc(vocab)}</p>`:""}
         <p class="hint">${esc(L.themePeekTip)} <a href="themes/${esc(th.v)}.html" target="_blank" rel="noopener">${esc(th.label)} ↗</a></p></div>
@@ -161,18 +166,22 @@ function renderStep(){
   }
   if(sid==="theme"){
     const list = (typeof THEMES!=="undefined" ? THEMES : []);
-    const card = (v, label, desc, img, link) => `<div class="theme-card" aria-pressed="${S.theme===v}">
+    const card = (v, label, desc, img, link, g) => `<div class="theme-card" aria-pressed="${S.theme===v}">
         <button type="button" class="theme-pick" data-theme="${esc(v)}">
           ${img ? `<img src="${esc(img)}" alt="${esc(label)} 미리보기" loading="lazy" onerror="this.style.visibility='hidden'">` : `<div class="theme-blank">${v==="attach"?"📎":"Aa"}</div>`}
-          <b>${esc(label)}</b><span>${esc(desc)}</span></button>
+          ${g ? `<em class="genre">${esc(g.emoji)} ${esc(g.label)}</em>` : ""}<b>${esc(label)}</b><span>${esc(desc)}</span></button>
         ${link ? `<a class="theme-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(L.themeOpen)}</a>` : ""}
       </div>`;
     body += group(L.theme, `<div class="theme-grid">${
-        list.map(t => card(t.v, t.label, t.desc, `themes/thumbs/${t.v}.png`, `themes/${t.v}.html`)).join("")
+        list.map(t => card(t.v, t.label, t.desc, `themes/thumbs/${t.v}.png`, `themes/${t.v}.html`, t.game)).join("")
         + card("attach", L.themeAttach, L.themeAttachDesc, "", "")
         + card("none", L.themeNone, L.themeNoneDesc, "", "")}</div>
       <p class="hint"><a href="themes/" target="_blank" rel="noopener">${esc(L.gallery)}</a></p>
       <div class="notice info" style="margin-top:8px">${L.themeTip}</div>`, L.themeNote);
+    if(themeOf() && themeOf().game){
+      const g = themeOf().game;
+      body += group(L.gameMode, optButtons("gameMode", GAMEMODES.map(m => ({...m, desc: m.desc.replace("{GENRE}", `${g.emoji} ${g.label} · ${g.pitch}`)}))), L.gameModeNote);
+    }
     if(themeOf()){
       body += group(L.specMode, optButtons("specMode", SPECMODES), L.specModeNote);
       if(S.specMode==="file") body += `<div class="notice info" style="margin-top:10px"><button class="btn small specDl" type="button">${esc(L.specDownload)}</button> ${esc(L.specFileTip)}</div>`;
@@ -289,7 +298,7 @@ function bindStep(){
       const k=b.dataset.key, v=b.dataset.v, multi=b.dataset.multi==="true";
       if(multi){ S[k] = S[k].includes(v) ? S[k].filter(x=>x!==v) : [...S[k], v]; }
       else {
-        const keep = ["mode","appType","storage","gasMode","style","refMode","charMode","art","specMode"].includes(k);
+        const keep = ["mode","appType","storage","gasMode","gameMode","style","refMode","charMode","art","specMode"].includes(k);
         S[k] = (S[k]===v && !keep) ? "" : v;
         if(k==="school"){ S.grade=""; S.subject=""; S.units=[]; }
         if(k==="grade" && S.school!=="high"){ S.units=[]; }
@@ -406,6 +415,23 @@ function buildPrompt(){
     if(S.grouping==="whole") line(`- ${PROMPT.env.whole}`);
     if(S.duration) line(`- ${PROMPT.env.duration.replace("{TIME}", find(DURATION,S.duration).label)}`);
     if(S.n4.trim()) line(`- 추가 정보: ${S.n4.trim()}`);
+    line("");
+  }
+
+  if(th && th.game){
+    const g = th.game;
+    if(S.gameMode==="own"){
+      line(`# 게임 형태`);
+      line(`- ${PROMPT.gameOwn.replace("{THEME}", th.label).replace("{GENRE}", g.label)}`);
+    } else {
+      line(`# 게임 형태: ${g.label} (테마 ‘${th.label}’의 대표 게임 형태)`);
+      bullets([...PROMPT.gameFollow, `한 줄 소개: ${g.pitch}`]);
+      line(`## 게임 방법`); g.loop.forEach((x,i)=>line(`${i+1}. ${x}`));
+      line(`## 화면 구성`); bullets([...g.layout, `수학 문제가 들어가는 자리: ${g.math}`]);
+      line(`## 규칙과 보상`); bullets([...g.rules, `보상: ${g.rewards.join(", ")}`]);
+      if(g.items && g.items.length){ line(`## 아이템의 게임 속 쓰임`); bullets(g.items); }
+      if(g.extra_art && g.extra_art.length) line(`- ${PROMPT.gameArt.replace("{LIST}", g.extra_art.join(", "))}`);
+    }
     line("");
   }
 

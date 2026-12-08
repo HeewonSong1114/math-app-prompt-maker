@@ -105,6 +105,54 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
   .screen{min-height:0}
   .choices{grid-template-columns:1fr}
 }
+
+.gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
+.gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
+.gm-q{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .9em;font-size:clamp(12px,2.6cqw,20px);flex:1;text-align:center}
+.gm-at,.gm-tag,.gm-ans{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.gm-bubble{font-size:clamp(11px,2.2cqw,16px);white-space:nowrap}
+.gm-ans{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;min-width:2.4em;text-align:center;padding:.1em .5em;font-size:clamp(13px,3cqw,22px)}
+.gm-ans.ok{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-laser{position:absolute;width:6px;transform:translateX(-50%);background:linear-gradient(var(--accent),var(--secondary));border-radius:4px;box-shadow:0 0 12px var(--accent);z-index:2}
+.gm-pad{position:absolute;right:3%;bottom:4%;display:flex;gap:8px;z-index:3}
+.gm-pad span{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:.3em .8em;font-size:clamp(11px,2.2cqw,16px)}
+.gm-pad .fire{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-dark)}
+.gm-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,var(--primary) 0 8%,var(--primary-dark) 8% 8.6%);border-top:6px solid var(--primary-dark)}
+.gm-block{position:absolute;transform:translate(-50%,-50%);width:10%;aspect-ratio:1;display:grid;place-items:center;font-family:var(--fh);font-size:clamp(13px,3cqw,22px);background:var(--accent);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15);z-index:2}
+.gm-grid{position:absolute;left:6%;top:16%;width:66%;height:76%;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;z-index:2}
+.gm-card{border-radius:calc(var(--r)*.6);border:var(--bw) solid var(--line);background:repeating-linear-gradient(45deg,var(--secondary) 0 8px,color-mix(in srgb,var(--secondary) 60%,white) 8px 16px);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.3cqw,17px);box-shadow:var(--shadow)}
+.gm-card.open{background:var(--card)}
+.gm-card.pair{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-wait{position:absolute;transform:translateX(-50%);width:16%;height:10px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden;z-index:3}
+.gm-wait span{display:block;height:100%;background:var(--good)}
+.gm-counter{position:absolute;left:0;right:0;bottom:0;height:24%;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(2px);border-top:var(--bw) solid var(--line);z-index:1}
+.gm-answer{position:absolute;left:4%;bottom:4%;display:flex;gap:8px;align-items:center;z-index:3}
+.gm-answer .gm-q{flex:none}.gm-answer .t-btn{font-size:clamp(11px,2.2cqw,16px);padding:.3em .9em}
+.gm-input{font-family:var(--fh);background:#fff;border:var(--bw) solid var(--line);border-radius:8px;padding:.2em 1em;font-size:clamp(12px,2.6cqw,20px)}
+.gm-hp{position:absolute;z-index:3;width:30%;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:.3em .6em;font-size:clamp(11px,2.2cqw,15px)}
+.gm-meter{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin-top:4px}.gm-meter span{display:block;height:100%;background:var(--good)}.gm-meter.bad span{background:var(--bad)}
+.gm-spell{position:absolute;left:34%;top:40%;width:30%;height:6px;background:linear-gradient(90deg,transparent,var(--accent));border-radius:6px;box-shadow:0 0 14px var(--accent);transform:rotate(-12deg);z-index:2}
+.gm-panel{position:absolute;left:3%;right:3%;bottom:3%;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:2%;z-index:3}
+.gm-panel .gm-q{border:0;padding:0 0 .3em}
+.gm-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.gm-choices span{text-align:center;font-family:var(--fh);border:var(--bw) solid var(--line);border-radius:10px;padding:.2em;font-size:clamp(12px,2.5cqw,18px)}
+.gm-choices .ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,white)}
+.gm-tile{position:absolute;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:var(--card);border:var(--bw) solid var(--line);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.4cqw,18px);z-index:2;box-shadow:var(--shadow)}
+.gm-tile.q{background:var(--accent)}.gm-tile.gold{background:var(--secondary)}
+.gm-quest{position:absolute;left:66%;top:74%;transform:translate(-50%,-50%);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.5em .9em;font-size:clamp(11px,2.3cqw,17px);z-index:3;box-shadow:var(--shadow)}
+.gm-dice{position:absolute;left:6%;bottom:5%;font-size:clamp(26px,7cqw,54px);line-height:1;background:var(--card);border:var(--bw) solid var(--line);border-radius:14px;padding:0 .15em;z-index:3}
+.gm-lock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .8em;z-index:3}
+.gm-lock span{font-family:var(--fh);width:1.8em;text-align:center;border:var(--bw) solid var(--line);border-radius:8px;font-size:clamp(14px,3.2cqw,24px);background:#fff}
+.gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
+.gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
+.gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
+.genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
+@media (max-width:760px){.game-info{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body style="background-color:#FFF1E6;background-image:radial-gradient(#FFE0CC 1.6px, transparent 1.8px),radial-gradient(#E3F5F1 1.6px, transparent 1.8px);background-size:28px 28px,28px 28px;background-position:0 0,14px 14px;">
@@ -124,9 +172,22 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 
   <div class="ai-note"><b>AI에게:</b> 이 페이지는 수학 수업 웹앱의 디자인 레퍼런스입니다. 아래 색상 코드, 글꼴, 구성 요소 CSS, 캐릭터 SVG 코드를 그대로 사용해 같은 분위기로 만들어 주세요. 같은 내용을 텍스트로 정리한 사양은 <a href="space-voyage.md">https://heewonsong1114.github.io/math-app-prompt-maker/themes/space-voyage.md</a> 에 있습니다. 화면 구성과 기능은 사용자의 프롬프트를 따릅니다.</div>
 
-  <h2>미리보기</h2>
   
-<div class="mock" id="preview">
+  <h2>🎮 대표 게임 형태 · 🚀 슈팅 아케이드</h2>
+  <p>정답이 적힌 외계인과 운석을 쏘아 맞히며 우주를 나아가는 아케이드 게임. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
+  <div class="t-app gm gm-shooter" id="preview" style="background:url(assets/space-voyage/scene.webp) center/cover;"><div class="gm-bar"><div class="gm-q">2x + 1 = 7 일 때, x의 값은?</div><span class="t-chip">❤️❤️❤️</span><span class="t-chip">★ 120</span></div><img class="gm-s" src="assets/space-voyage/enemy-1-basic.webp" alt="" loading="lazy" style="left:22%;top:36%;width:15%;"><div class="gm-ans" style="left:22%;top:50%;">4</div><img class="gm-s" src="assets/space-voyage/enemy-2-basic.webp" alt="" loading="lazy" style="left:50%;top:30%;width:15%;"><div class="gm-ans ok" style="left:50%;top:44%;">3</div><img class="gm-s" src="assets/space-voyage/enemy-1-basic.webp" alt="" loading="lazy" style="left:78%;top:40%;width:15%;"><div class="gm-ans" style="left:78%;top:54%;">6</div><div class="gm-laser" style="left:50%;top:50%;height:28%"></div><img class="gm-s" src="assets/space-voyage/char-cheer.webp" alt="" loading="lazy" style="left:50%;top:85%;width:17%;"><div class="gm-pad"><span>◀</span><span class="fire">발사</span><span>▶</span></div></div>
+  <div class="game-info">
+    <div class="box"><b>게임 방법</b><ol><li>화면 위쪽에 문제가 뜨고, 보기 숫자를 단 외계인·운석이 위에서 천천히 내려온다</li><li>학생은 아래쪽 우주선을 좌우로 움직여(방향키·버튼·터치) 정답이 적힌 대상을 쏜다</li><li>정답을 맞히면 폭발 효과와 함께 점수, 오답을 맞히거나 정답을 놓치면 생명이 하나 준다</li><li>몇 문제를 맞히면 웨이브를 넘기고 다음 행성으로 간다. 마지막에 보스 외계인</li></ol></div>
+    <div class="box"><b>화면 구성</b><ul><li>위: 문제 띠(크게), 점수, 남은 생명(하트 3개), 웨이브 번호</li><li>가운데: 보기를 단 외계인·운석이 내려오는 공간(보기 3~4개)</li><li>아래: 주인공 우주선과 좌우 이동·발사 버튼(터치 화면용)</li></ul><b>수학 문제가 들어가는 자리</b><p style="margin:4px 0 0">화면 위 문제 띠에 문제, 내려오는 외계인·운석에 보기(수·식). 보기는 겹치지 않게 간격을 두고 충분히 크게</p></div>
+    <div class="box"><b>규칙</b><ul><li>내려오는 속도는 느리게 시작해 웨이브마다 조금씩 빨라지게, 교사 설정으로 속도 조절</li><li>생명 3개, 다 잃으면 같은 웨이브를 다시 도전(벌점 없음)</li><li>정답을 놓쳐 바닥에 닿으면 생명 1 감소</li><li>손이 느린 학생을 위해 ‘일시정지’와 ‘느리게’ 버튼</li></ul><b>보상</b><ul><li>점수</li><li>웨이브 클리어 별 1~3개</li><li>보스를 물리치면 행성 배지</li></ul></div>
+    <div class="box"><b>아이템의 게임 속 쓰임</b><ul><li><b>별 고글</b> — 꾸미기(머리)</li><li><b>안테나 머리띠</b> — 꾸미기(머리)</li><li><b>제트팩</b> — 우주선 이동 속도 증가</li><li><b>우주식 튜브</b> — 생명 1 회복</li><li><b>별사탕 젤리</b> — 생명 1 회복</li><li><b>방어막 비눗방울</b> — 오답 1회 막기</li><li><b>순간이동 부스터</b> — 보기 하나를 지워 주는 힌트</li><li><b>미니 우주선 장난감</b> — 우주선 모양 바꾸기</li><li><b>행성 배지</b> — 보스를 물리치면 받는 보상</li></ul></div>
+    <div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul><li>주인공이 타는 작은 우주선(아래쪽에서 위를 향함)</li><li>레이저·별빛 총알</li><li>맞혔을 때 터지는 별 폭발 효과</li><li>보기를 적을 운석 2종</li></ul></div>
+    <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">계산·공식 적용 연습, 빠른 판단이 필요한 반복 연습, 수업 마무리 5~10분</p></div>
+  </div>
+
+  <h2>꾸미기·문제 화면 미리보기</h2>
+  
+<div class="mock" id="preview-ui">
   <div class="t-app screen start" style="background-color:#FFF1E6;background-image:radial-gradient(#FFE0CC 1.6px, transparent 1.8px),radial-gradient(#E3F5F1 1.6px, transparent 1.8px);background-size:28px 28px,28px 28px;background-position:0 0,14px 14px;background:url(assets/space-voyage/scene.webp) center/cover;">
     
     <div class="start-inner">

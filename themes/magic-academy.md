@@ -8,6 +8,28 @@
 ## 1. 콘셉트
 햇살과 별빛 마법이 가득한 학교에서는 수학의 원리가 특별한 마법 주문이 된다. 장난꾸러기 어둠의 마법사들이 학교 곳곳에 마법을 걸어 놓자, 학생은 견습 마법사가 되어 수학 문제를 풀고 올바른 주문을 완성해 학교의 평화를 되찾는다.
 
+## 대표 게임 형태: 턴제 RPG 배틀
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 주문(문제)을 맞혀 어둠의 마법사와 차례대로 싸우는 턴제 배틀 게임
+- 게임 방법:
+  1. 어둠의 마법사가 나타나고 체력 막대가 보인다
+  2. 학생 차례: 문제를 풀어 주문을 완성하면 마력만큼 상대 체력이 깎인다
+  3. 상대 차례: 틀렸으면 상대의 공격으로 주인공 체력이 줄고(보호막이 막아 줌), 맞혔으면 공격을 피한다
+  4. 상대 체력이 0이 되면 승리. 코인으로 장비를 사서 다음 상대에게 도전
+- 화면 구성:
+  - 위: 상대 이름·체력 막대, 상대 그림(오른쪽)
+  - 가운데: 주인공 그림(왼쪽)과 체력·마력·보호막
+  - 아래: 문제 상자와 보기 버튼(또는 입력칸), 아이템 사용 버튼
+- 수학 문제가 들어가는 자리: 아래 문제 상자. 정답이면 주인공 쪽에서 주문 효과가 날아가고, 틀리면 상대 쪽에서 공격 효과
+- 규칙:
+  - 주인공 체력이 0이면 물약을 쓰거나 같은 유형 새 문제로 재도전(벌점 없음)
+  - 상대마다 문제 유형을 다르게(예: 첫 상대는 기본, 마지막 상대는 응용)
+  - 데미지·체력 수치는 교사가 바꾸기 쉽게 위쪽 설정에
+- 보상: 코인, 승급(견습 → 정식 → 대마법사), 물리친 상대 도감
+- 아이템의 게임 속 쓰임: 별빛 고깔모자(지혜+(힌트 횟수)), 초승달 머리핀(마력 조금+), 별자리 망토(보호막+), 마법 쿠키(체력 조금 회복), 무지개 물약(체력 회복), 수정 지팡이(마력+(주는 피해 증가)), 주문서(힌트 1회), 수정 구슬(방 꾸미기 소품), 별 배지(도전 과제 보상)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 주문 효과(별빛 마법탄), 상대의 공격 효과(보랏빛 연기)
+- 잘 맞는 수업: 개념 학습 뒤 적용 문제, 단원 마무리 평가형 활동
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -29,15 +51,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 별빛 고깔모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-1.webp
-- 초승달 머리핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-2.webp
-- 별자리 망토 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-3.webp
-- 마법 쿠키 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-4.webp
-- 무지개 물약 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-5.webp
-- 수정 지팡이 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-6.webp
-- 주문서 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-7.webp
-- 수정 구슬 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-8.webp
-- 별 배지 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-9.webp
+- 별빛 고깔모자 · 착용(머리) · 게임 속 쓰임: 지혜+(힌트 횟수): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-1.webp
+- 초승달 머리핀 · 착용(머리) · 게임 속 쓰임: 마력 조금+: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-2.webp
+- 별자리 망토 · 착용(몸) · 게임 속 쓰임: 보호막+: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-3.webp
+- 마법 쿠키 · 먹이 · 게임 속 쓰임: 체력 조금 회복: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-4.webp
+- 무지개 물약 · 먹이 · 게임 속 쓰임: 체력 회복: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-5.webp
+- 수정 지팡이 · 능력 · 게임 속 쓰임: 마력+(주는 피해 증가): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-6.webp
+- 주문서 · 능력 · 게임 속 쓰임: 힌트 1회: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-7.webp
+- 수정 구슬 · 소품 · 게임 속 쓰임: 방 꾸미기 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-8.webp
+- 별 배지 · 보상 · 게임 속 쓰임: 도전 과제 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 심술콩(어둠의 마법사) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/enemy-1-basic.webp

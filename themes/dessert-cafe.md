@@ -8,6 +8,28 @@
 ## 1. 콘셉트
 햇살이 따스하게 비치는 골목의 작은 디저트 카페. 푸딩이는 친구들과 함께 손님들의 특별한 수학 주문을 해결한다. 문제를 맞힐 때마다 진열대에 맛있는 디저트가 하나씩 채워지고, 카페는 더욱 풍성하고 달콤해진다.
 
+## 대표 게임 형태: 가게 운영 (주문 처리)
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 손님의 주문(문제)을 시간 안에 알맞게 만들어 팁을 받고 가게를 키우는 운영 게임
+- 게임 방법:
+  1. 손님이 카운터에 와서 말풍선으로 주문한다(주문 = 문제)
+  2. 학생은 재료·수량(보기 또는 입력)을 골라 디저트를 만든다(답 입력)
+  3. 맞으면 손님이 기뻐하며 값과 팁을 내고, 틀리면 손님이 갸웃하며 다시 주문한다
+  4. 하루 영업이 끝나면 번 돈으로 새 메뉴·가게 장식을 사서 가게를 키운다
+- 화면 구성:
+  - 위: 영업 일차, 번 돈, 오늘의 목표, 손님 대기 줄
+  - 가운데: 카운터 앞 손님과 주문 말풍선, 손님마다 기다림 막대
+  - 아래: 재료·답 입력 판과 ‘내어 주기’ 버튼, 진열대
+- 수학 문제가 들어가는 자리: 주문 말풍선에 문제(예: 공식에 값을 넣어 만들 개수), 학생은 아래 판에서 답을 입력. 실생활 맥락은 수학적으로 정확하게
+- 규칙:
+  - 기다림 막대는 넉넉하게, 시간이 지나도 손님이 떠나지 않고 팁만 줄어듦
+  - 한 번에 손님 1~2명, 날이 지날수록 손님과 메뉴가 늘어남
+  - 하루는 5~8문제
+- 보상: 돈과 팁, 하루 정산 별, 새 메뉴·가게 장식 해금
+- 아이템의 게임 속 쓰임: 셰프 모자(꾸미기(머리)), 체리 머리핀(꾸미기(머리)), 딸기 리본(꾸미기(몸)), 마카롱(메뉴), 딸기 컵케이크(메뉴), 레시피 카드(주문 하나의 풀이 첫 단계를 보여 주는 힌트), 찻잔(가게 장식), 케이크 진열대(가게 장식(놓으면 손님 증가)), 황금 거품기(하루 목표를 달성하면 받는 보상)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 손님 2~3명(기본·기쁨·갸웃), 주문 말풍선 틀, 카운터와 진열대가 있는 가게 안 배경
+- 잘 맞는 수업: 공식 적용, 실생활 문제, 비율·단위 계산, 연습 문제 반복
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -30,15 +52,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 셰프 모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-1.webp
-- 체리 머리핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-2.webp
-- 딸기 리본 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-3.webp
-- 마카롱 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-4.webp
-- 딸기 컵케이크 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-5.webp
-- 레시피 카드 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-6.webp
-- 찻잔 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-7.webp
-- 케이크 진열대 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-8.webp
-- 황금 거품기 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-9.webp
+- 셰프 모자 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-1.webp
+- 체리 머리핀 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-2.webp
+- 딸기 리본 · 착용(몸) · 게임 속 쓰임: 꾸미기(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-3.webp
+- 마카롱 · 먹이 · 게임 속 쓰임: 메뉴: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-4.webp
+- 딸기 컵케이크 · 먹이 · 게임 속 쓰임: 메뉴: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-5.webp
+- 레시피 카드 · 능력 · 게임 속 쓰임: 주문 하나의 풀이 첫 단계를 보여 주는 힌트: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-6.webp
+- 찻잔 · 소품 · 게임 속 쓰임: 가게 장식: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-7.webp
+- 케이크 진열대 · 소품 · 게임 속 쓰임: 가게 장식(놓으면 손님 증가): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-8.webp
+- 황금 거품기 · 보상 · 게임 속 쓰임: 하루 목표를 달성하면 받는 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 마카롱이(친구) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/friend-1-basic.webp

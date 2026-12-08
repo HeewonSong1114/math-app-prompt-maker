@@ -8,6 +8,29 @@
 ## 1. 콘셉트
 학생은 우주복을 입은 꼬마 우주비행사가 되어, 장난꾸러기 외계인들이 쏘는 젤리 광선과 운석을 피하며 수학 문제를 풀고 우주선을 다음 행성으로 보낸다. 밝은 낮의 우주, 레트로 장난감 우주선 느낌의 민트·코랄·크림색 세계.
 
+## 대표 게임 형태: 슈팅 아케이드
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 정답이 적힌 외계인과 운석을 쏘아 맞히며 우주를 나아가는 아케이드 게임
+- 게임 방법:
+  1. 화면 위쪽에 문제가 뜨고, 보기 숫자를 단 외계인·운석이 위에서 천천히 내려온다
+  2. 학생은 아래쪽 우주선을 좌우로 움직여(방향키·버튼·터치) 정답이 적힌 대상을 쏜다
+  3. 정답을 맞히면 폭발 효과와 함께 점수, 오답을 맞히거나 정답을 놓치면 생명이 하나 준다
+  4. 몇 문제를 맞히면 웨이브를 넘기고 다음 행성으로 간다. 마지막에 보스 외계인
+- 화면 구성:
+  - 위: 문제 띠(크게), 점수, 남은 생명(하트 3개), 웨이브 번호
+  - 가운데: 보기를 단 외계인·운석이 내려오는 공간(보기 3~4개)
+  - 아래: 주인공 우주선과 좌우 이동·발사 버튼(터치 화면용)
+- 수학 문제가 들어가는 자리: 화면 위 문제 띠에 문제, 내려오는 외계인·운석에 보기(수·식). 보기는 겹치지 않게 간격을 두고 충분히 크게
+- 규칙:
+  - 내려오는 속도는 느리게 시작해 웨이브마다 조금씩 빨라지게, 교사 설정으로 속도 조절
+  - 생명 3개, 다 잃으면 같은 웨이브를 다시 도전(벌점 없음)
+  - 정답을 놓쳐 바닥에 닿으면 생명 1 감소
+  - 손이 느린 학생을 위해 ‘일시정지’와 ‘느리게’ 버튼
+- 보상: 점수, 웨이브 클리어 별 1~3개, 보스를 물리치면 행성 배지
+- 아이템의 게임 속 쓰임: 별 고글(꾸미기(머리)), 안테나 머리띠(꾸미기(머리)), 제트팩(우주선 이동 속도 증가), 우주식 튜브(생명 1 회복), 별사탕 젤리(생명 1 회복), 방어막 비눗방울(오답 1회 막기), 순간이동 부스터(보기 하나를 지워 주는 힌트), 미니 우주선 장난감(우주선 모양 바꾸기), 행성 배지(보스를 물리치면 받는 보상)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 주인공이 타는 작은 우주선(아래쪽에서 위를 향함), 레이저·별빛 총알, 맞혔을 때 터지는 별 폭발 효과, 보기를 적을 운석 2종
+- 잘 맞는 수업: 계산·공식 적용 연습, 빠른 판단이 필요한 반복 연습, 수업 마무리 5~10분
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -30,15 +53,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 별 고글 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-1.webp
-- 안테나 머리띠 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-2.webp
-- 제트팩 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-3.webp
-- 우주식 튜브 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-4.webp
-- 별사탕 젤리 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-5.webp
-- 방어막 비눗방울 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-6.webp
-- 순간이동 부스터 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-7.webp
-- 미니 우주선 장난감 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-8.webp
-- 행성 배지 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-9.webp
+- 별 고글 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-1.webp
+- 안테나 머리띠 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-2.webp
+- 제트팩 · 착용(몸) · 게임 속 쓰임: 우주선 이동 속도 증가: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-3.webp
+- 우주식 튜브 · 먹이 · 게임 속 쓰임: 생명 1 회복: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-4.webp
+- 별사탕 젤리 · 먹이 · 게임 속 쓰임: 생명 1 회복: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-5.webp
+- 방어막 비눗방울 · 능력 · 게임 속 쓰임: 오답 1회 막기: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-6.webp
+- 순간이동 부스터 · 능력 · 게임 속 쓰임: 보기 하나를 지워 주는 힌트: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-7.webp
+- 미니 우주선 장난감 · 소품 · 게임 속 쓰임: 우주선 모양 바꾸기: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-8.webp
+- 행성 배지 · 보상 · 게임 속 쓰임: 보스를 물리치면 받는 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 젤리 외계인(장난꾸러기 외계인) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/enemy-1-basic.webp

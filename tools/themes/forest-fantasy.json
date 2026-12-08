@@ -83,14 +83,16 @@
    "img": "item-1.webp",
    "svg": "<path d=\"M42 50 L40 30 L50 40 L60 26 L70 40 L80 30 L78 50 Z\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"42\" r=\"3.5\" fill=\"#C8553D\"/><circle cx=\"48\" cy=\"45\" r=\"2.5\" fill=\"#6CC28B\"/><circle cx=\"72\" cy=\"45\" r=\"2.5\" fill=\"#6CC28B\"/>",
    "overlay": "wear-1.webp",
-   "layer": "front"
+   "layer": "front",
+   "use": "꾸미기(머리)"
   },
   {
    "name": "꽃잎 화관",
    "kind": "착용(머리)",
    "img": "item-2.webp",
    "overlay": "wear-2.webp",
-   "layer": "front"
+   "layer": "front",
+   "use": "꾸미기(머리)"
   },
   {
    "name": "나뭇잎 망토",
@@ -103,41 +105,48 @@
     "confused": "wear-3-confused.webp",
     "cheer": "wear-3-cheer.webp"
    },
-   "layer": "front"
+   "layer": "front",
+   "use": "꾸미기(몸)"
   },
   {
    "name": "빨간 사과",
    "kind": "먹이",
    "img": "item-4.webp",
-   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M60 40 C40 26 22 44 28 70 C34 96 50 104 60 98 C70 104 86 96 92 70 C98 44 80 26 60 40Z\" fill=\"#D0614A\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M60 40 Q58 28 64 18\" stroke=\"#3B2F25\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M64 26 Q78 16 84 26 Q74 34 64 26Z\" fill=\"#6CC28B\" stroke=\"#3B2F25\" stroke-width=\"2\"/><ellipse cx=\"42\" cy=\"56\" rx=\"5\" ry=\"9\" fill=\"#fff\" opacity=\".45\"/>"
+   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M60 40 C40 26 22 44 28 70 C34 96 50 104 60 98 C70 104 86 96 92 70 C98 44 80 26 60 40Z\" fill=\"#D0614A\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M60 40 Q58 28 64 18\" stroke=\"#3B2F25\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M64 26 Q78 16 84 26 Q74 34 64 26Z\" fill=\"#6CC28B\" stroke=\"#3B2F25\" stroke-width=\"2\"/><ellipse cx=\"42\" cy=\"56\" rx=\"5\" ry=\"9\" fill=\"#fff\" opacity=\".45\"/>",
+   "use": "한 칸 더 이동"
   },
   {
    "name": "회복 물약",
    "kind": "먹이",
    "img": "item-5.webp",
-   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M50 30 H70 V48 Q90 58 88 80 Q86 104 60 104 Q34 104 32 80 Q30 58 50 48Z\" fill=\"#FFFBF0\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M35 74 Q60 66 85 74 Q86 102 60 102 Q34 102 35 74Z\" fill=\"#7DD3A8\"/><rect x=\"47\" y=\"20\" width=\"26\" height=\"12\" rx=\"4\" fill=\"#C8A06A\" stroke=\"#3B2F25\" stroke-width=\"2.5\"/><circle cx=\"50\" cy=\"84\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"66\" cy=\"90\" r=\"2\" fill=\"#fff\" opacity=\".8\"/>"
+   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M50 30 H70 V48 Q90 58 88 80 Q86 104 60 104 Q34 104 32 80 Q30 58 50 48Z\" fill=\"#FFFBF0\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M35 74 Q60 66 85 74 Q86 102 60 102 Q34 102 35 74Z\" fill=\"#7DD3A8\"/><rect x=\"47\" y=\"20\" width=\"26\" height=\"12\" rx=\"4\" fill=\"#C8A06A\" stroke=\"#3B2F25\" stroke-width=\"2.5\"/><circle cx=\"50\" cy=\"84\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"66\" cy=\"90\" r=\"2\" fill=\"#fff\" opacity=\".8\"/>",
+   "use": "틀린 퀘스트 한 번 다시 풀기"
   },
   {
    "name": "보물 지도",
    "kind": "능력",
-   "img": "item-6.webp"
+   "img": "item-6.webp",
+   "use": "다음 보물 칸 위치 보기(힌트)"
   },
   {
    "name": "보물상자",
    "kind": "소품",
    "img": "item-7.webp",
-   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><rect x=\"24\" y=\"56\" width=\"72\" height=\"46\" rx=\"6\" fill=\"#B07A47\" stroke=\"#3B2F25\" stroke-width=\"3\"/><path d=\"M24 58 Q24 32 60 32 Q96 32 96 58Z\" fill=\"#C98D55\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 58 H96\" stroke=\"#3B2F25\" stroke-width=\"3\"/><rect x=\"38\" y=\"32\" width=\"8\" height=\"70\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2\"/><rect x=\"74\" y=\"32\" width=\"8\" height=\"70\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2\"/><rect x=\"53\" y=\"52\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2.5\"/>"
+   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><rect x=\"24\" y=\"56\" width=\"72\" height=\"46\" rx=\"6\" fill=\"#B07A47\" stroke=\"#3B2F25\" stroke-width=\"3\"/><path d=\"M24 58 Q24 32 60 32 Q96 32 96 58Z\" fill=\"#C98D55\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 58 H96\" stroke=\"#3B2F25\" stroke-width=\"3\"/><rect x=\"38\" y=\"32\" width=\"8\" height=\"70\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2\"/><rect x=\"74\" y=\"32\" width=\"8\" height=\"70\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2\"/><rect x=\"53\" y=\"52\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#E0A526\" stroke=\"#3B2F25\" stroke-width=\"2.5\"/>",
+   "use": "보물 칸"
   },
   {
    "name": "숲 버섯",
    "kind": "소품",
    "img": "item-8.webp",
-   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M48 70 Q46 92 44 104 H76 Q74 92 72 70Z\" fill=\"#FFFBF0\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M20 72 Q20 30 60 28 Q100 30 100 72 Q60 80 20 72Z\" fill=\"#C8553D\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"54\" r=\"6\" fill=\"#FFFBF0\"/><circle cx=\"64\" cy=\"44\" r=\"7\" fill=\"#FFFBF0\"/><circle cx=\"84\" cy=\"60\" r=\"5\" fill=\"#FFFBF0\"/>"
+   "svg": "<ellipse cx=\"60\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".08\"/><path d=\"M48 70 Q46 92 44 104 H76 Q74 92 72 70Z\" fill=\"#FFFBF0\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M20 72 Q20 30 60 28 Q100 30 100 72 Q60 80 20 72Z\" fill=\"#C8553D\" stroke=\"#3B2F25\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"54\" r=\"6\" fill=\"#FFFBF0\"/><circle cx=\"64\" cy=\"44\" r=\"7\" fill=\"#FFFBF0\"/><circle cx=\"84\" cy=\"60\" r=\"5\" fill=\"#FFFBF0\"/>",
+   "use": "쉼터 칸 표시"
   },
   {
    "name": "금화 주머니",
    "kind": "보상",
-   "img": "item-9.webp"
+   "img": "item-9.webp",
+   "use": "성에 도착하면 받는 보상"
   }
  ],
  "vocab": [
@@ -213,5 +222,39 @@
     "기쁨": "friend-2-happy.webp"
    }
   }
- ]
+ ],
+ "game": {
+  "genre": "board",
+  "label": "보드게임·지도 탐험",
+  "emoji": "🗺️",
+  "pitch": "양피지 지도 위 칸을 따라 이동하며 퀘스트를 풀고 보물을 찾는 보드게임",
+  "loop": [
+   "지도 위 출발 칸에서 시작해 주사위를 굴리거나(1~3) 정답 수만큼 칸을 이동한다",
+   "도착한 칸의 종류에 따라 퀘스트 문제, 보물상자, 갈림길, 휴식이 나온다",
+   "퀘스트를 맞히면 금화와 앞으로 이동, 틀리면 그 칸에 머물며 힌트를 받는다",
+   "성에 도착하면 탐험 완료. 모둠은 차례대로 말을 움직이며 함께 할 수 있다"
+  ],
+  "layout": [
+   "위: 금화, 지금 지역 이름, 남은 칸 수",
+   "가운데: 칸이 구불구불 이어진 양피지 지도와 캐릭터 말(모둠이면 말 여러 개)",
+   "아래: 주사위 버튼, 도착한 칸의 퀘스트 카드"
+  ],
+  "math": "칸에 도착하면 열리는 퀘스트 카드. 갈림길 칸은 두 문제 중 하나를 골라 쉬운 길·어려운 길 선택",
+  "rules": [
+   "칸 종류: 퀘스트(문제), 보물(보너스 문제), 갈림길, 쉼터(문제 없음)",
+   "혼자 하기와 모둠(2~4명 차례대로) 모두 지원",
+   "지도와 칸 수, 문제 목록은 교사가 바꾸기 쉽게"
+  ],
+  "rewards": [
+   "금화",
+   "지역마다 깃발",
+   "보물상자 속 꾸미기 아이템"
+  ],
+  "extra_art": [
+   "지도 위 칸 타일(퀘스트·보물·갈림길·쉼터 4종)",
+   "주사위",
+   "갈림길 표지판"
+  ],
+  "fits": "단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습"
+ }
 }

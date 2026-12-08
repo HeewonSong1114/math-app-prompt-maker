@@ -8,6 +8,28 @@
 ## 1. 콘셉트
 작은 휴대용 게임기 속에 펼쳐진 초록빛 픽셀 세계. 주인공 픽셀이와 함께 수학 문제를 해결하고, 코인과 아이템을 모으며 새로운 스테이지로 나아간다. 다양한 아이템으로 픽셀이를 꾸미고 친구들과 모험할 수 있다.
 
+## 대표 게임 형태: 스테이지 클리어 (점프 게임)
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 1-1, 1-2… 스테이지마다 정답 블록을 밟고 깃발까지 달려가는 점프 게임
+- 게임 방법:
+  1. 스테이지 맵(1-1, 1-2, 1-3…)에서 열린 스테이지를 고른다
+  2. 캐릭터가 오른쪽으로 나아가다 갈림길에서 문제가 뜨고, 보기가 적힌 블록 위로 점프해 고른다
+  3. 정답 블록이면 다음 구간이 열리고, 오답 블록이면 블록이 무너져 아래 발판으로 떨어진 뒤 다시 고른다
+  4. 끝의 깃발에 닿으면 스테이지 클리어. 다음 스테이지는 조금 더 어려운 문제
+- 화면 구성:
+  - 위: 스테이지 번호(예: 1-2), 코인 수, 생명 하트
+  - 가운데: 옆으로 스크롤되는 픽셀 지형, 캐릭터, 보기가 적힌 블록 2~4개
+  - 아래: 왼쪽·오른쪽·점프 버튼(터치용), 키보드는 방향키와 스페이스
+- 수학 문제가 들어가는 자리: 갈림길마다 화면 위쪽에 문제 상자, 블록에 보기. 블록 글씨는 크게 하고 수식은 블록 밖 말풍선에 써도 됨
+- 규칙:
+  - 조작이 서툰 학생을 위해 블록을 눌러도 점프해 가도록 할 것
+  - 오답이면 생명 1 감소, 다 잃으면 스테이지 처음부터(앞 구간 문제는 바뀜)
+  - 스테이지 3개마다 월드 하나, 월드마다 하위 개념 하나
+- 보상: 코인, 스테이지 별 1~3개(오답 횟수 기준), 월드 클리어 왕관
+- 아이템의 게임 속 쓰임: 픽셀 왕관(꾸미기(머리)), 모험가 고글 모자(꾸미기(머리)), 픽셀 스카프(꾸미기(몸)), 픽셀 사과(생명 1 회복), 픽셀 우유(생명 1 회복), 생명 하트(최대 생명 +1), 픽셀 보물상자(스테이지 중간 보너스 상자), 스테이지 깃발(스테이지 끝 지점), 골드 코인(보상·상점 화폐)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 지형 블록(잔디 위 블록, 벽돌 블록), 보기를 적을 빈 블록과 물음표 블록, 오답 블록이 무너지는 조각, 느리게 왔다 갔다 하는 귀여운 장애물 1종
+- 잘 맞는 수업: 단계별 난이도 연습, 하위 개념을 차례로 쌓는 단원
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -30,15 +52,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 픽셀 왕관 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-1.webp
-- 모험가 고글 모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-2.webp
-- 픽셀 스카프 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-3.webp
-- 픽셀 사과 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-4.webp
-- 픽셀 우유 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-5.webp
-- 생명 하트 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-6.webp
-- 픽셀 보물상자 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-7.webp
-- 스테이지 깃발 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-8.webp
-- 골드 코인 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-9.webp
+- 픽셀 왕관 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-1.webp
+- 모험가 고글 모자 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-2.webp
+- 픽셀 스카프 · 착용(몸) · 게임 속 쓰임: 꾸미기(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-3.webp
+- 픽셀 사과 · 먹이 · 게임 속 쓰임: 생명 1 회복: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-4.webp
+- 픽셀 우유 · 먹이 · 게임 속 쓰임: 생명 1 회복: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-5.webp
+- 생명 하트 · 능력 · 게임 속 쓰임: 최대 생명 +1: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-6.webp
+- 픽셀 보물상자 · 소품 · 게임 속 쓰임: 스테이지 중간 보너스 상자: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-7.webp
+- 스테이지 깃발 · 소품 · 게임 속 쓰임: 스테이지 끝 지점: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-8.webp
+- 골드 코인 · 보상 · 게임 속 쓰임: 보상·상점 화폐: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 냥픽(친구(픽셀 고양이)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/friend-1-basic.webp

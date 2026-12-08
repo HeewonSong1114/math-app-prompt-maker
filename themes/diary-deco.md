@@ -8,6 +8,28 @@
 ## 1. 콘셉트
 아직 꾸며지지 않은 다이어리 속에 작은 구름 친구 뭉게가 살고 있다. 수학 문제를 해결할 때마다 새로운 스티커와 꾸미기 아이템을 얻으며, 친구들과 함께 세상에 하나뿐인 수학 다이어리를 완성한다.
 
+## 대표 게임 형태: 퍼즐 (짝 맞추기·조각 맞추기)
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 뒤집힌 카드를 열어 같은 값끼리 짝을 맞추고, 스티커 조각을 제자리에 붙이는 퍼즐 게임
+- 게임 방법:
+  1. 다이어리 페이지에 뒤집힌 카드 8~12장이 놓인다
+  2. 두 장씩 뒤집어 같은 값을 나타내는 짝(식↔값, 식↔그래프, 용어↔뜻)을 찾는다
+  3. 짝이 맞으면 두 카드가 스티커가 되어 페이지에 붙고, 틀리면 잠시 보여 준 뒤 다시 뒤집힌다
+  4. 모든 짝을 찾으면 페이지 완성. 다음 페이지는 조각 맞추기(빈칸에 알맞은 식 조각 끌어다 놓기)
+- 화면 구성:
+  - 위: 페이지 번호, 찾은 짝 수, 뒤집은 횟수
+  - 가운데: 모눈 종이 위 카드 격자(3×4 또는 4×4)
+  - 아래: 완성한 스티커가 붙는 스티커 띠, 다시 섞기 버튼
+- 수학 문제가 들어가는 자리: 카드 앞면의 수·식·그래프·용어. 짝을 이루는 두 카드는 서로 다른 표현(예: 식과 그 값)으로
+- 규칙:
+  - 시간 제한 없이 생각할 수 있게, 대신 뒤집은 횟수로 별을 매김
+  - 같은 카드 세트라도 다시 하면 배치와 수를 바꿈
+  - 틀린 짝은 왜 다른지 한 줄 설명을 짧게 보여 줌
+- 보상: 완성한 페이지마다 칭찬 도장, 모은 스티커로 다이어리 표지 꾸미기
+- 아이템의 게임 속 쓰임: 리본 핀(꾸미기(머리)), 하트 머리띠(꾸미기(머리)), 하트 스티커(꾸미기(몸)), 막대 사탕(카드 한 장 미리 보기), 구름 쿠키(카드 한 장 미리 보기), 반짝 형광펜(아직 못 찾은 짝 하나를 잠깐 반짝여 주는 힌트), 마스킹테이프(페이지 꾸미기 소품), 별 연필(페이지 꾸미기 소품), 꽃 도장(페이지를 완성하면 찍어 주는 보상)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 카드 뒷면 2종(무늬만, 글자 없이), 카드 앞면 빈 틀(수식을 적을 흰 칸), 조각 맞추기용 빈 퍼즐 조각 틀
+- 잘 맞는 수업: 개념 연결·정리, 여러 표현(식·값·그래프) 사이 연결, 복습
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -30,15 +52,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 리본 핀 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-1.webp
-- 하트 머리띠 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-2.webp
-- 하트 스티커 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-3.webp
-- 막대 사탕 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-4.webp
-- 구름 쿠키 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-5.webp
-- 반짝 형광펜 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-6.webp
-- 마스킹테이프 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-7.webp
-- 별 연필 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-8.webp
-- 꽃 도장 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-9.webp
+- 리본 핀 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-1.webp
+- 하트 머리띠 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-2.webp
+- 하트 스티커 · 착용(몸) · 게임 속 쓰임: 꾸미기(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-3.webp
+- 막대 사탕 · 먹이 · 게임 속 쓰임: 카드 한 장 미리 보기: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-4.webp
+- 구름 쿠키 · 먹이 · 게임 속 쓰임: 카드 한 장 미리 보기: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-5.webp
+- 반짝 형광펜 · 능력 · 게임 속 쓰임: 아직 못 찾은 짝 하나를 잠깐 반짝여 주는 힌트: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-6.webp
+- 마스킹테이프 · 소품 · 게임 속 쓰임: 페이지 꾸미기 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-7.webp
+- 별 연필 · 소품 · 게임 속 쓰임: 페이지 꾸미기 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-8.webp
+- 꽃 도장 · 보상 · 게임 속 쓰임: 페이지를 완성하면 찍어 주는 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 냥냥이(친구(크림색 고양이)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/friend-1-basic.webp

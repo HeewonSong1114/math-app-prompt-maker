@@ -83,14 +83,16 @@
    "img": "item-1.webp",
    "svg": "<g transform=\"translate(76 40) rotate(12)\"><path d=\"M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z\" fill=\"#FF7A7A\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M0 0 L-16 -9 L-16 9Z M0 0 L16 -9 L16 9Z\" fill=\"#FF7A7A\" stroke=\"#D85D5D\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle r=\"5\" fill=\"#FFD86E\" stroke=\"#D85D5D\" stroke-width=\"1.5\"/></g>",
    "overlay": "wear-1.webp",
-   "layer": "front"
+   "layer": "front",
+   "use": "꾸미기(머리)"
   },
   {
    "name": "하트 머리띠",
    "kind": "착용(머리)",
    "img": "item-2.webp",
    "overlay": "wear-2.webp",
-   "layer": "front"
+   "layer": "front",
+   "use": "꾸미기(머리)"
   },
   {
    "name": "하트 스티커",
@@ -98,41 +100,48 @@
    "img": "item-3.webp",
    "svg": "<path d=\"M90 86 c-7 -7 -17 0 -9 9 l9 9 9 -9 c8 -9 -2 -16 -9 -9z\" fill=\"#FF9F9F\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\"/><path d=\"M84 90 q2 -3 5 -2\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>",
    "overlay": "wear-3.webp",
-   "layer": "front"
+   "layer": "front",
+   "use": "꾸미기(몸)"
   },
   {
    "name": "막대 사탕",
    "kind": "먹이",
    "img": "item-4.webp",
-   "svg": "<rect x=\"57\" y=\"60\" width=\"6\" height=\"48\" rx=\"3\" fill=\"#fff\" stroke=\"#C9C9C9\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"44\" r=\"28\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"44\" r=\"26\" fill=\"#FFD86E\" stroke=\"#E5B84A\" stroke-width=\"2\"/><path d=\"M60 44 m0 -20 a20 20 0 0 1 0 40 a14 14 0 0 1 0 -28 a8 8 0 0 1 0 16\" fill=\"none\" stroke=\"#FF7A7A\" stroke-width=\"5\" stroke-linecap=\"round\"/>"
+   "svg": "<rect x=\"57\" y=\"60\" width=\"6\" height=\"48\" rx=\"3\" fill=\"#fff\" stroke=\"#C9C9C9\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"44\" r=\"28\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"44\" r=\"26\" fill=\"#FFD86E\" stroke=\"#E5B84A\" stroke-width=\"2\"/><path d=\"M60 44 m0 -20 a20 20 0 0 1 0 40 a14 14 0 0 1 0 -28 a8 8 0 0 1 0 16\" fill=\"none\" stroke=\"#FF7A7A\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+   "use": "카드 한 장 미리 보기"
   },
   {
    "name": "구름 쿠키",
    "kind": "먹이",
    "img": "item-5.webp",
-   "svg": "<path d=\"M30 92 C14 92 14 70 30 68 C28 48 52 42 60 56 C66 40 94 42 92 64 C108 64 108 92 92 92Z\" fill=\"#F3D3A2\" stroke=\"#fff\" stroke-width=\"10\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M30 92 C14 92 14 70 30 68 C28 48 52 42 60 56 C66 40 94 42 92 64 C108 64 108 92 92 92Z\" fill=\"#F3D3A2\" stroke=\"#C89A5E\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"76\" r=\"3.5\" fill=\"#8B5E34\"/><circle cx=\"64\" cy=\"70\" r=\"3.5\" fill=\"#8B5E34\"/><circle cx=\"80\" cy=\"80\" r=\"3.5\" fill=\"#8B5E34\"/>"
+   "svg": "<path d=\"M30 92 C14 92 14 70 30 68 C28 48 52 42 60 56 C66 40 94 42 92 64 C108 64 108 92 92 92Z\" fill=\"#F3D3A2\" stroke=\"#fff\" stroke-width=\"10\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M30 92 C14 92 14 70 30 68 C28 48 52 42 60 56 C66 40 94 42 92 64 C108 64 108 92 92 92Z\" fill=\"#F3D3A2\" stroke=\"#C89A5E\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"76\" r=\"3.5\" fill=\"#8B5E34\"/><circle cx=\"64\" cy=\"70\" r=\"3.5\" fill=\"#8B5E34\"/><circle cx=\"80\" cy=\"80\" r=\"3.5\" fill=\"#8B5E34\"/>",
+   "use": "카드 한 장 미리 보기"
   },
   {
    "name": "반짝 형광펜",
    "kind": "능력",
-   "img": "item-6.webp"
+   "img": "item-6.webp",
+   "use": "아직 못 찾은 짝 하나를 잠깐 반짝여 주는 힌트"
   },
   {
    "name": "마스킹테이프",
    "kind": "소품",
    "img": "item-7.webp",
-   "svg": "<circle cx=\"60\" cy=\"62\" r=\"40\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"62\" r=\"38\" fill=\"#8FC1E3\" stroke=\"#6FA6CC\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"62\" r=\"18\" fill=\"#FFFDF7\" stroke=\"#6FA6CC\" stroke-width=\"2\"/><path d=\"M60 24 a38 38 0 0 1 34 22\" stroke=\"#FFD86E\" stroke-width=\"8\" fill=\"none\" stroke-dasharray=\"6 6\"/><path d=\"M96 62 L114 66 L112 80 L94 74\" fill=\"#8FC1E3\" stroke=\"#6FA6CC\" stroke-width=\"2\"/>"
+   "svg": "<circle cx=\"60\" cy=\"62\" r=\"40\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"62\" r=\"38\" fill=\"#8FC1E3\" stroke=\"#6FA6CC\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"62\" r=\"18\" fill=\"#FFFDF7\" stroke=\"#6FA6CC\" stroke-width=\"2\"/><path d=\"M60 24 a38 38 0 0 1 34 22\" stroke=\"#FFD86E\" stroke-width=\"8\" fill=\"none\" stroke-dasharray=\"6 6\"/><path d=\"M96 62 L114 66 L112 80 L94 74\" fill=\"#8FC1E3\" stroke=\"#6FA6CC\" stroke-width=\"2\"/>",
+   "use": "페이지 꾸미기 소품"
   },
   {
    "name": "별 연필",
    "kind": "소품",
    "img": "item-8.webp",
-   "svg": "<g transform=\"rotate(-35 60 60)\"><rect x=\"52\" y=\"22\" width=\"16\" height=\"70\" fill=\"#FFD86E\" stroke=\"#fff\" stroke-width=\"7\" paint-order=\"stroke\"/><rect x=\"52\" y=\"22\" width=\"16\" height=\"70\" fill=\"#FFD86E\" stroke=\"#3D3D3D\" stroke-width=\"2\"/><rect x=\"52\" y=\"14\" width=\"16\" height=\"10\" rx=\"3\" fill=\"#FF9F9F\" stroke=\"#3D3D3D\" stroke-width=\"2\"/><path d=\"M52 92 L60 108 L68 92Z\" fill=\"#F3D3A2\" stroke=\"#3D3D3D\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M57 102 L60 108 L63 102Z\" fill=\"#3D3D3D\"/></g><polygon points=\"92.0,16.0 94.6,22.4 101.5,22.9 96.3,27.4 97.9,34.1 92.0,30.5 86.1,34.1 87.7,27.4 82.5,22.9 89.4,22.4\" fill=\"#FF7A7A\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/>"
+   "svg": "<g transform=\"rotate(-35 60 60)\"><rect x=\"52\" y=\"22\" width=\"16\" height=\"70\" fill=\"#FFD86E\" stroke=\"#fff\" stroke-width=\"7\" paint-order=\"stroke\"/><rect x=\"52\" y=\"22\" width=\"16\" height=\"70\" fill=\"#FFD86E\" stroke=\"#3D3D3D\" stroke-width=\"2\"/><rect x=\"52\" y=\"14\" width=\"16\" height=\"10\" rx=\"3\" fill=\"#FF9F9F\" stroke=\"#3D3D3D\" stroke-width=\"2\"/><path d=\"M52 92 L60 108 L68 92Z\" fill=\"#F3D3A2\" stroke=\"#3D3D3D\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M57 102 L60 108 L63 102Z\" fill=\"#3D3D3D\"/></g><polygon points=\"92.0,16.0 94.6,22.4 101.5,22.9 96.3,27.4 97.9,34.1 92.0,30.5 86.1,34.1 87.7,27.4 82.5,22.9 89.4,22.4\" fill=\"#FF7A7A\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/>",
+   "use": "페이지 꾸미기 소품"
   },
   {
    "name": "꽃 도장",
    "kind": "보상",
-   "img": "item-9.webp"
+   "img": "item-9.webp",
+   "use": "페이지를 완성하면 찍어 주는 보상"
   }
  ],
  "vocab": [
@@ -208,5 +217,38 @@
     "기쁨": "friend-2-happy.webp"
    }
   }
- ]
+ ],
+ "game": {
+  "genre": "puzzle",
+  "label": "퍼즐 (짝 맞추기·조각 맞추기)",
+  "emoji": "🧩",
+  "pitch": "뒤집힌 카드를 열어 같은 값끼리 짝을 맞추고, 스티커 조각을 제자리에 붙이는 퍼즐 게임",
+  "loop": [
+   "다이어리 페이지에 뒤집힌 카드 8~12장이 놓인다",
+   "두 장씩 뒤집어 같은 값을 나타내는 짝(식↔값, 식↔그래프, 용어↔뜻)을 찾는다",
+   "짝이 맞으면 두 카드가 스티커가 되어 페이지에 붙고, 틀리면 잠시 보여 준 뒤 다시 뒤집힌다",
+   "모든 짝을 찾으면 페이지 완성. 다음 페이지는 조각 맞추기(빈칸에 알맞은 식 조각 끌어다 놓기)"
+  ],
+  "layout": [
+   "위: 페이지 번호, 찾은 짝 수, 뒤집은 횟수",
+   "가운데: 모눈 종이 위 카드 격자(3×4 또는 4×4)",
+   "아래: 완성한 스티커가 붙는 스티커 띠, 다시 섞기 버튼"
+  ],
+  "math": "카드 앞면의 수·식·그래프·용어. 짝을 이루는 두 카드는 서로 다른 표현(예: 식과 그 값)으로",
+  "rules": [
+   "시간 제한 없이 생각할 수 있게, 대신 뒤집은 횟수로 별을 매김",
+   "같은 카드 세트라도 다시 하면 배치와 수를 바꿈",
+   "틀린 짝은 왜 다른지 한 줄 설명을 짧게 보여 줌"
+  ],
+  "rewards": [
+   "완성한 페이지마다 칭찬 도장",
+   "모은 스티커로 다이어리 표지 꾸미기"
+  ],
+  "extra_art": [
+   "카드 뒷면 2종(무늬만, 글자 없이)",
+   "카드 앞면 빈 틀(수식을 적을 흰 칸)",
+   "조각 맞추기용 빈 퍼즐 조각 틀"
+  ],
+  "fits": "개념 연결·정리, 여러 표현(식·값·그래프) 사이 연결, 복습"
+ }
 }

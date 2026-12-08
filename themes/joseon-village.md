@@ -8,6 +8,28 @@
 ## 1. 콘셉트
 학생은 조선시대 마을에 간 꼬마 학동이 되어 서당, 장터, 논밭을 다니며 수학 문제로 곤란한 마을 사람들을 돕는다. 문제를 해결할 때마다 엽전을 받고, 마을 사람들에게 수학을 전한다.
 
+## 대표 게임 형태: 방탈출·암호 풀기
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 잠긴 서고에서 수학 단서를 풀어 자물쇠 숫자를 맞히고 탈출하는 방탈출 게임
+- 게임 방법:
+  1. 학동이 잠긴 서고에 들어서고, 문에 숫자 자물쇠(3~4자리)가 걸려 있다
+  2. 서고 곳곳(서책, 두루마리, 산가지)을 눌러 단서 문제를 찾는다
+  3. 단서 문제의 답이 자물쇠의 한 자리 숫자가 된다. 모든 단서를 풀어 자물쇠에 입력한다
+  4. 맞으면 문이 열리고 다음 방으로. 마지막 방을 나오면 탈출 성공
+- 화면 구성:
+  - 위: 방 번호, 찾은 단서 수(예: 2/3), 걸린 시간
+  - 가운데: 서고 장면 그림과 누를 수 있는 사물(반짝임 표시)
+  - 아래: 자물쇠 숫자 다이얼과 찾은 단서 목록
+- 수학 문제가 들어가는 자리: 사물을 누르면 열리는 단서 카드에 문제. 답은 자연수 한 자리가 되게 만들거나, 답의 일의 자리를 쓰게 안내
+- 규칙:
+  - 자물쇠 숫자는 단서 순서대로, 각 단서 카드에 몇 번째 자리인지 표시
+  - 틀린 번호를 넣으면 어느 자리가 틀렸는지 알려 줌
+  - 모둠이 함께 풀 수 있게 큰 화면에서도 보기 좋게
+- 보상: 방마다 엽전, 탈출 시간 기록, 마지막 방에서 받는 어사화
+- 아이템의 게임 속 쓰임: 어사화 모자(꾸미기(머리)), 꽃 댕기(꾸미기(머리)), 쾌자 조끼(꾸미기(몸)), 약과(단서 하나의 힌트), 꿀떡(단서 하나의 힌트), 산가지 묶음(자물쇠 한 자리 확인), 붓과 벼루(메모장 열기), 서책(단서가 숨어 있는 사물), 엽전 꾸러미(탈출 보상)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 숫자 자물쇠가 걸린 궤짝·문(잠김·열림), 단서 두루마리 빈 틀, 서고 안 배경(책장, 등잔, 창살 문)
+- 잘 맞는 수업: 추론·여러 단계 문제, 모둠 협력, 단원 마무리
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -31,15 +53,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 어사화 모자 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-1.webp
-- 꽃 댕기 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-2.webp
-- 쾌자 조끼 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-3.webp
-- 약과 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-4.webp
-- 꿀떡 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-5.webp
-- 산가지 묶음 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-6.webp
-- 붓과 벼루 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-7.webp
-- 서책 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-8.webp
-- 엽전 꾸러미 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-9.webp
+- 어사화 모자 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-1.webp
+- 꽃 댕기 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-2.webp
+- 쾌자 조끼 · 착용(몸) · 게임 속 쓰임: 꾸미기(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-3.webp
+- 약과 · 먹이 · 게임 속 쓰임: 단서 하나의 힌트: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-4.webp
+- 꿀떡 · 먹이 · 게임 속 쓰임: 단서 하나의 힌트: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-5.webp
+- 산가지 묶음 · 능력 · 게임 속 쓰임: 자물쇠 한 자리 확인: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-6.webp
+- 붓과 벼루 · 소품 · 게임 속 쓰임: 메모장 열기: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-7.webp
+- 서책 · 소품 · 게임 속 쓰임: 단서가 숨어 있는 사물: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-8.webp
+- 엽전 꾸러미 · 보상 · 게임 속 쓰임: 탈출 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 장터 상인(마을 사람) 고민: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/npc-1-worry.webp

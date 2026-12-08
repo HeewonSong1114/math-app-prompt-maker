@@ -105,6 +105,54 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
   .screen{min-height:0}
   .choices{grid-template-columns:1fr}
 }
+
+.gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
+.gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
+.gm-q{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .9em;font-size:clamp(12px,2.6cqw,20px);flex:1;text-align:center}
+.gm-at,.gm-tag,.gm-ans{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.gm-bubble{font-size:clamp(11px,2.2cqw,16px);white-space:nowrap}
+.gm-ans{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;min-width:2.4em;text-align:center;padding:.1em .5em;font-size:clamp(13px,3cqw,22px)}
+.gm-ans.ok{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-laser{position:absolute;width:6px;transform:translateX(-50%);background:linear-gradient(var(--accent),var(--secondary));border-radius:4px;box-shadow:0 0 12px var(--accent);z-index:2}
+.gm-pad{position:absolute;right:3%;bottom:4%;display:flex;gap:8px;z-index:3}
+.gm-pad span{font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:.3em .8em;font-size:clamp(11px,2.2cqw,16px)}
+.gm-pad .fire{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-dark)}
+.gm-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,var(--primary) 0 8%,var(--primary-dark) 8% 8.6%);border-top:6px solid var(--primary-dark)}
+.gm-block{position:absolute;transform:translate(-50%,-50%);width:10%;aspect-ratio:1;display:grid;place-items:center;font-family:var(--fh);font-size:clamp(13px,3cqw,22px);background:var(--accent);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15);z-index:2}
+.gm-grid{position:absolute;left:6%;top:16%;width:66%;height:76%;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;z-index:2}
+.gm-card{border-radius:calc(var(--r)*.6);border:var(--bw) solid var(--line);background:repeating-linear-gradient(45deg,var(--secondary) 0 8px,color-mix(in srgb,var(--secondary) 60%,white) 8px 16px);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.3cqw,17px);box-shadow:var(--shadow)}
+.gm-card.open{background:var(--card)}
+.gm-card.pair{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 35%,transparent)}
+.gm-wait{position:absolute;transform:translateX(-50%);width:16%;height:10px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden;z-index:3}
+.gm-wait span{display:block;height:100%;background:var(--good)}
+.gm-counter{position:absolute;left:0;right:0;bottom:0;height:24%;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(2px);border-top:var(--bw) solid var(--line);z-index:1}
+.gm-answer{position:absolute;left:4%;bottom:4%;display:flex;gap:8px;align-items:center;z-index:3}
+.gm-answer .gm-q{flex:none}.gm-answer .t-btn{font-size:clamp(11px,2.2cqw,16px);padding:.3em .9em}
+.gm-input{font-family:var(--fh);background:#fff;border:var(--bw) solid var(--line);border-radius:8px;padding:.2em 1em;font-size:clamp(12px,2.6cqw,20px)}
+.gm-hp{position:absolute;z-index:3;width:30%;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:.3em .6em;font-size:clamp(11px,2.2cqw,15px)}
+.gm-meter{height:10px;border-radius:99px;background:#eee;overflow:hidden;margin-top:4px}.gm-meter span{display:block;height:100%;background:var(--good)}.gm-meter.bad span{background:var(--bad)}
+.gm-spell{position:absolute;left:34%;top:40%;width:30%;height:6px;background:linear-gradient(90deg,transparent,var(--accent));border-radius:6px;box-shadow:0 0 14px var(--accent);transform:rotate(-12deg);z-index:2}
+.gm-panel{position:absolute;left:3%;right:3%;bottom:3%;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:2%;z-index:3}
+.gm-panel .gm-q{border:0;padding:0 0 .3em}
+.gm-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.gm-choices span{text-align:center;font-family:var(--fh);border:var(--bw) solid var(--line);border-radius:10px;padding:.2em;font-size:clamp(12px,2.5cqw,18px)}
+.gm-choices .ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,white)}
+.gm-tile{position:absolute;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:var(--card);border:var(--bw) solid var(--line);display:grid;place-items:center;font-family:var(--fh);font-size:clamp(11px,2.4cqw,18px);z-index:2;box-shadow:var(--shadow)}
+.gm-tile.q{background:var(--accent)}.gm-tile.gold{background:var(--secondary)}
+.gm-quest{position:absolute;left:66%;top:74%;transform:translate(-50%,-50%);background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.5em .9em;font-size:clamp(11px,2.3cqw,17px);z-index:3;box-shadow:var(--shadow)}
+.gm-dice{position:absolute;left:6%;bottom:5%;font-size:clamp(26px,7cqw,54px);line-height:1;background:var(--card);border:var(--bw) solid var(--line);border-radius:14px;padding:0 .15em;z-index:3}
+.gm-lock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);padding:.4em .8em;z-index:3}
+.gm-lock span{font-family:var(--fh);width:1.8em;text-align:center;border:var(--bw) solid var(--line);border-radius:8px;font-size:clamp(14px,3.2cqw,24px);background:#fff}
+.gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
+.gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
+.gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
+.genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
+@media (max-width:760px){.game-info{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body style="background-color:#FFF8EB;background-image:linear-gradient(#F1E2C8 1px, transparent 1px),linear-gradient(90deg,#F1E2C8 1px, transparent 1px);background-size:24px 24px;">
@@ -124,9 +172,22 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 
   <div class="ai-note"><b>AI에게:</b> 이 페이지는 수학 수업 웹앱의 디자인 레퍼런스입니다. 아래 색상 코드, 글꼴, 구성 요소 CSS, 캐릭터 SVG 코드를 그대로 사용해 같은 분위기로 만들어 주세요. 같은 내용을 텍스트로 정리한 사양은 <a href="diary-deco.md">https://heewonsong1114.github.io/math-app-prompt-maker/themes/diary-deco.md</a> 에 있습니다. 화면 구성과 기능은 사용자의 프롬프트를 따릅니다.</div>
 
-  <h2>미리보기</h2>
   
-<div class="mock" id="preview">
+  <h2>🎮 대표 게임 형태 · 🧩 퍼즐 (짝 맞추기·조각 맞추기)</h2>
+  <p>뒤집힌 카드를 열어 같은 값끼리 짝을 맞추고, 스티커 조각을 제자리에 붙이는 퍼즐 게임. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
+  <div class="t-app gm gm-puzzle" id="preview" style="background:url(assets/diary-deco/scene.webp) center/cover;"><div class="gm-bar"><span class="t-chip">페이지 2</span><span class="t-chip">찾은 짝 1 / 6</span><span class="t-chip">뒤집기 9번</span></div><div class="gm-grid"><div class="gm-card"></div><div class="gm-card open pair">(x+1)(x−1)</div><div class="gm-card"></div><div class="gm-card"></div><div class="gm-card open">2³</div><div class="gm-card"></div><div class="gm-card open pair">x² − 1</div><div class="gm-card"></div><div class="gm-card"></div><div class="gm-card open">8</div><div class="gm-card"></div><div class="gm-card"></div></div><img class="gm-s" src="assets/diary-deco/char-cheer.webp" alt="" loading="lazy" style="left:88%;top:74%;width:20%;"><div class="gm-at" style="left:84%;top:46%;"><div class="t-bubble gm-bubble">짝을 찾았어요!</div></div></div>
+  <div class="game-info">
+    <div class="box"><b>게임 방법</b><ol><li>다이어리 페이지에 뒤집힌 카드 8~12장이 놓인다</li><li>두 장씩 뒤집어 같은 값을 나타내는 짝(식↔값, 식↔그래프, 용어↔뜻)을 찾는다</li><li>짝이 맞으면 두 카드가 스티커가 되어 페이지에 붙고, 틀리면 잠시 보여 준 뒤 다시 뒤집힌다</li><li>모든 짝을 찾으면 페이지 완성. 다음 페이지는 조각 맞추기(빈칸에 알맞은 식 조각 끌어다 놓기)</li></ol></div>
+    <div class="box"><b>화면 구성</b><ul><li>위: 페이지 번호, 찾은 짝 수, 뒤집은 횟수</li><li>가운데: 모눈 종이 위 카드 격자(3×4 또는 4×4)</li><li>아래: 완성한 스티커가 붙는 스티커 띠, 다시 섞기 버튼</li></ul><b>수학 문제가 들어가는 자리</b><p style="margin:4px 0 0">카드 앞면의 수·식·그래프·용어. 짝을 이루는 두 카드는 서로 다른 표현(예: 식과 그 값)으로</p></div>
+    <div class="box"><b>규칙</b><ul><li>시간 제한 없이 생각할 수 있게, 대신 뒤집은 횟수로 별을 매김</li><li>같은 카드 세트라도 다시 하면 배치와 수를 바꿈</li><li>틀린 짝은 왜 다른지 한 줄 설명을 짧게 보여 줌</li></ul><b>보상</b><ul><li>완성한 페이지마다 칭찬 도장</li><li>모은 스티커로 다이어리 표지 꾸미기</li></ul></div>
+    <div class="box"><b>아이템의 게임 속 쓰임</b><ul><li><b>리본 핀</b> — 꾸미기(머리)</li><li><b>하트 머리띠</b> — 꾸미기(머리)</li><li><b>하트 스티커</b> — 꾸미기(몸)</li><li><b>막대 사탕</b> — 카드 한 장 미리 보기</li><li><b>구름 쿠키</b> — 카드 한 장 미리 보기</li><li><b>반짝 형광펜</b> — 아직 못 찾은 짝 하나를 잠깐 반짝여 주는 힌트</li><li><b>마스킹테이프</b> — 페이지 꾸미기 소품</li><li><b>별 연필</b> — 페이지 꾸미기 소품</li><li><b>꽃 도장</b> — 페이지를 완성하면 찍어 주는 보상</li></ul></div>
+    <div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul><li>카드 뒷면 2종(무늬만, 글자 없이)</li><li>카드 앞면 빈 틀(수식을 적을 흰 칸)</li><li>조각 맞추기용 빈 퍼즐 조각 틀</li></ul></div>
+    <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">개념 연결·정리, 여러 표현(식·값·그래프) 사이 연결, 복습</p></div>
+  </div>
+
+  <h2>꾸미기·문제 화면 미리보기</h2>
+  
+<div class="mock" id="preview-ui">
   <div class="t-app screen start" style="background-color:#FFF8EB;background-image:linear-gradient(#F1E2C8 1px, transparent 1px),linear-gradient(90deg,#F1E2C8 1px, transparent 1px);background-size:24px 24px;background:url(assets/diary-deco/scene.webp) center/cover;">
     
     <div class="start-inner">

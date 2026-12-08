@@ -8,6 +8,28 @@
 ## 1. 콘셉트
 오래된 양피지 지도 속에 펼쳐진 신비로운 숲속 왕국. 학생은 말랑과 함께 수학 퀘스트를 해결하고, 금화와 마법 아이템을 모으며 새로운 지역을 발견한다. 숲속 친구들과 함께 모험하며 왕국 곳곳에 숨겨진 수학의 비밀을 찾아간다.
 
+## 대표 게임 형태: 보드게임·지도 탐험
+사용자의 프롬프트가 이 테마의 게임 형태를 따르라고 하면 아래대로 만든다. ‘겉모습만 쓰기’라고 하면 이 절은 무시하고 색·글꼴·그림만 쓴다.
+- 한 줄 소개: 양피지 지도 위 칸을 따라 이동하며 퀘스트를 풀고 보물을 찾는 보드게임
+- 게임 방법:
+  1. 지도 위 출발 칸에서 시작해 주사위를 굴리거나(1~3) 정답 수만큼 칸을 이동한다
+  2. 도착한 칸의 종류에 따라 퀘스트 문제, 보물상자, 갈림길, 휴식이 나온다
+  3. 퀘스트를 맞히면 금화와 앞으로 이동, 틀리면 그 칸에 머물며 힌트를 받는다
+  4. 성에 도착하면 탐험 완료. 모둠은 차례대로 말을 움직이며 함께 할 수 있다
+- 화면 구성:
+  - 위: 금화, 지금 지역 이름, 남은 칸 수
+  - 가운데: 칸이 구불구불 이어진 양피지 지도와 캐릭터 말(모둠이면 말 여러 개)
+  - 아래: 주사위 버튼, 도착한 칸의 퀘스트 카드
+- 수학 문제가 들어가는 자리: 칸에 도착하면 열리는 퀘스트 카드. 갈림길 칸은 두 문제 중 하나를 골라 쉬운 길·어려운 길 선택
+- 규칙:
+  - 칸 종류: 퀘스트(문제), 보물(보너스 문제), 갈림길, 쉼터(문제 없음)
+  - 혼자 하기와 모둠(2~4명 차례대로) 모두 지원
+  - 지도와 칸 수, 문제 목록은 교사가 바꾸기 쉽게
+- 보상: 금화, 지역마다 깃발, 보물상자 속 꾸미기 아이템
+- 아이템의 게임 속 쓰임: 금빛 왕관(꾸미기(머리)), 꽃잎 화관(꾸미기(머리)), 나뭇잎 망토(꾸미기(몸)), 빨간 사과(한 칸 더 이동), 회복 물약(틀린 퀘스트 한 번 다시 풀기), 보물 지도(다음 보물 칸 위치 보기(힌트)), 보물상자(보물 칸), 숲 버섯(쉼터 칸 표시), 금화 주머니(성에 도착하면 받는 보상)
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 지도 위 칸 타일(퀘스트·보물·갈림길·쉼터 4종), 주사위, 갈림길 표지판
+- 잘 맞는 수업: 단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습
+
 ## 그림 파일 (가장 먼저 사용)
 이 테마에는 그림 파일이 있다. 캐릭터·아이템·등장인물·배경은 아래 주소를 <img src="…">(배경은 CSS background)로 그대로 쓴다.
 그림은 학생 기기가 인터넷으로 불러온다. 이미지를 불러오지 못하면(onerror) 아래 ‘SVG 예비 그림’으로 바꿔 보여 준다.
@@ -31,15 +53,15 @@
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/dressed.webp
 
 ### 아이템 아이콘 (정사각형, 투명 배경)
-- 금빛 왕관 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-1.webp
-- 꽃잎 화관 · 착용(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-2.webp
-- 나뭇잎 망토 · 착용(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-3.webp
-- 빨간 사과 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-4.webp
-- 회복 물약 · 먹이: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-5.webp
-- 보물 지도 · 능력: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-6.webp
-- 보물상자 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-7.webp
-- 숲 버섯 · 소품: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-8.webp
-- 금화 주머니 · 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-9.webp
+- 금빛 왕관 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-1.webp
+- 꽃잎 화관 · 착용(머리) · 게임 속 쓰임: 꾸미기(머리): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-2.webp
+- 나뭇잎 망토 · 착용(몸) · 게임 속 쓰임: 꾸미기(몸): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-3.webp
+- 빨간 사과 · 먹이 · 게임 속 쓰임: 한 칸 더 이동: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-4.webp
+- 회복 물약 · 먹이 · 게임 속 쓰임: 틀린 퀘스트 한 번 다시 풀기: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-5.webp
+- 보물 지도 · 능력 · 게임 속 쓰임: 다음 보물 칸 위치 보기(힌트): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-6.webp
+- 보물상자 · 소품 · 게임 속 쓰임: 보물 칸: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-7.webp
+- 숲 버섯 · 소품 · 게임 속 쓰임: 쉼터 칸 표시: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-8.webp
+- 금화 주머니 · 보상 · 게임 속 쓰임: 성에 도착하면 받는 보상: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/item-9.webp
 
 ### 등장인물 (정사각형, 투명 배경)
 - 포롱(친구(버섯 요정)) 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/friend-1-basic.webp

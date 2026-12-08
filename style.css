@@ -333,3 +333,7 @@ footer{position:relative;z-index:1;background:rgba(255,252,245,.85);border-top:2
 /* 서버가 있어야 쓰는 기능(회색) */
 .opt.off{opacity:.5;cursor:not-allowed;background:#F3EFEA;border-style:dashed}
 .opt.off b::after{content:" 🔒";font-size:.85em}
+
+/* 테마 카드: 대표 게임 형태 이름표 */
+.theme-pick em.genre{display:inline-block;align-self:flex-start;font-style:normal;font-family:var(--f-display);font-size:13px;background:var(--pick-soft);border:1.5px solid var(--pick);color:#6A4A00;border-radius:999px;padding:0 9px;margin:8px 0 0 12px}
+.theme-peek ol.peek-loop{margin:4px 0 0;padding-left:1.3em;font-size:14px;line-height:1.55}
