@@ -61,6 +61,7 @@
       <a href="#g-react"><b>④ React 앱</b><span>단일 HTML로 바꾸거나 빌드 후 배포</span></a>
       <a href="#g-gas"><b>⑤ 구글 시트 + Apps Script</b><span>학생 응답을 시트로 모을 때</span></a>
       <a href="#g-firebase"><b>⑥ Firebase 등 서버</b><span>실시간 대결·로그인이 필요할 때</span></a>
+      <a href="#g-agents"><b>⑦ 배포까지 해 주는 AI</b><span>GitHub·Firebase 작업을 AI에게 맡기기</span></a>
     </div>
 
     <h3>한눈에 비교</h3>
@@ -161,6 +162,28 @@
           <li>화면 파일은 Firebase Hosting이나 GitHub Pages로 배포합니다.</li>
         </ol>
         <div class="notice warn">학생 실명, 학번, 연락처 등 개인정보는 저장하지 않는 것을 원칙으로 하세요. 학교의 개인정보 처리 지침과 외부 서비스 이용 절차도 함께 확인하세요.</div>
+      </div>
+    </details>
+
+    <details class="guide" id="g-agents" open>
+      <summary>⑦ 배포 과정을 대신 해 주는 AI <span class="tag">2026년 12월 기준</span></summary>
+      <div class="gbody">
+        <p>코드를 복사해 올리는 과정이 번거롭다면, GitHub 저장소나 Firebase에 직접 연결해 고치고 올려 주는 AI를 쓸 수 있습니다. 크게 <b>저장소를 직접 고쳐 주는 AI</b>와 <b>만들면서 바로 배포까지 해 주는 AI</b>로 나뉩니다.</p>
+        <div class="table-scroll"><table class="cmp">
+          <tr><th>AI</th><th>하는 일</th><th>좋은 점</th><th>아쉬운 점</th></tr>
+          <tr><td><b>Claude</b><br>(GitHub 연결)</td><td>저장소 파일을 고치고, 확인을 받은 뒤 바로 사이트에 반영</td><td>말로 부탁하면 수정부터 배포 확인까지 한 번에. GitHub Pages와 잘 맞음</td><td>처음 한 번 GitHub 연결이 필요</td></tr>
+          <tr><td><b>OpenAI Codex</b><br>(ChatGPT 안)</td><td>저장소를 고쳐 ‘변경 제안(pull request)’으로 올림</td><td>ChatGPT에서 바로 쓸 수 있고, 여러 작업을 함께 맡길 수 있음</td><td>ChatGPT 유료 요금제 필요. 제안을 GitHub에서 직접 ‘합치기(Merge)’해야 반영</td></tr>
+          <tr><td><b>Google Jules</b></td><td>저장소를 고치고 테스트한 뒤 변경 제안을 올림</td><td>무료로 하루 15개 작업까지. 맡겨 두고 다른 일을 해도 됨</td><td>GitHub만 연결. 느릴 수 있고, 합치기는 직접</td></tr>
+          <tr><td><b>GitHub Copilot</b></td><td>GitHub에서 할 일을 맡기면 고쳐서 변경 제안을 올림</td><td>GitHub 화면 안에서 바로 맡길 수 있음</td><td>요금제에 따라 쓸 수 있는 기능이 다름. 합치기는 직접</td></tr>
+          <tr><td><b>Google AI Studio</b></td><td>말로 앱을 만들고, 데이터베이스·로그인(Firebase)을 붙여 배포까지</td><td>로그인·결과 저장·친구 결과물 공유처럼 서버가 필요한 앱을 가장 쉽게. 구글 계정이면 시작 가능</td><td>배포(App Hosting)에 결제 계정 등록이 필요할 수 있음. 학교 계정은 막혀 있을 수 있음</td></tr>
+        </table></div>
+        <ul>
+          <li><b>GitHub Pages에 올리는 정적 앱</b>(단일 HTML 등): Claude가 가장 간단합니다.</li>
+          <li><b>서버가 필요한 앱</b>(로그인, 결과 저장, 공유): Google AI Studio가 편합니다.</li>
+          <li><b>이미 GitHub에 올린 앱을 고칠 때</b>: Codex, Jules, Copilot도 쓸 수 있습니다. 이들은 ‘변경 제안’을 올리므로, GitHub에서 내용을 확인하고 <b>Merge</b>를 눌러야 사이트에 반영됩니다.</li>
+        </ul>
+        <div class="notice warn"><b>Firebase Studio</b>는 2027년 3월 22일에 서비스가 끝나며, 이미 새 작업 공간을 만들 수 없습니다. 새로 시작한다면 Google AI Studio를 쓰세요.</div>
+        <p class="hint">AI 서비스의 요금제와 기능은 자주 바뀝니다. 연수 전에 한 번 더 확인하세요.</p>
       </div>
     </details>
 
