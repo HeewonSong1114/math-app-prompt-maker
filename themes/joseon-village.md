@@ -34,7 +34,7 @@
   - 단서 두루마리(빈칸에 단서 문제): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-scroll.webp
   - 반짝 표시(누를 수 있는 사물 위): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-sparkle.webp
   - 열린 문(탈출): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-door.webp
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 서고 안 배경(책장·서책·등잔·창살 문, 밝은 낮)
+  - 서고 안 배경(4:3, background-size:cover. 가운데 바닥이 비어 있음): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-bg.webp
 - 잘 맞는 수업: 추론·여러 단계 문제, 모둠 협력, 단원 마무리
 
 ## 그림 파일 (가장 먼저 사용)

@@ -34,6 +34,7 @@
   - 쉼터 칸: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-tile-rest.webp
   - 주사위: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-dice.webp
   - 갈림길 표지판: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-sign.webp
+  - 보드 지도 배경(4:3, background-size:cover. 집에서 성까지 이어진 길 위에 칸을 놓음): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-bg.webp
 - 잘 맞는 수업: 단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습
 
 ## 그림 파일 (가장 먼저 사용)

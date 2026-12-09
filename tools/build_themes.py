@@ -394,24 +394,33 @@ def game_mock(t):
                 + ('' if ga(t, "game-spell.webp") else '<div class="gm-spell"></div>')
                 + '<div class="gm-panel"><div class="gm-q">log₂ 8 의 값은?</div><div class="gm-choices"><span>2</span><span class="ok">3</span><span>4</span><span>8</span></div></div>')
     elif gn == "board":
-        pts = [(10, 80), (20, 72), (30, 78), (40, 70), (50, 63), (58, 53), (67, 59), (76, 51), (85, 44)]
-        kind = {0: "rest", 1: "quest", 2: "rest", 3: "quest", 4: "rest", 5: "fork", 6: "quest", 7: "rest", 8: "treasure"}
+        mapbg = ga(t, "game-bg.webp")
+        if mapbg:
+            bg = f"background:url({rel(t, mapbg)}) center/cover;"
+            pts = [(13.9,85.2),(25,79.6),(33.3,74),(34.7,64.8),(30.6,55.6),(18,53.7),(13.9,46.3),(19.4,38.9),(29.2,38.9),(37.5,42.6),(47.2,38.9),(48.6,27.8),(58.3,25.9),(66.7,33.3),(76.4,37),(86.1,35.2)]
+            kind = {i: "rest" for i in range(len(pts))}; kind.update({2: "quest", 5: "quest", 8: "fork", 10: "quest", 13: "quest", 15: "treasure"})
+            tw = 6.5; me = 5
+        else:
+            pts = [(10, 80), (20, 72), (30, 78), (40, 68), (50, 62), (58, 52), (67, 59), (76, 51), (85, 44)]
+            kind = {0: "rest", 1: "quest", 2: "rest", 3: "quest", 4: "rest", 5: "fork", 6: "quest", 7: "rest", 8: "treasure"}; tw = 9; me = 4
         def tile(i, x, y):
             f = ga(t, f"game-tile-{kind[i]}.webp") if i in kind else None
-            if f: return spr(t, f, x, y, 9)
-            return f'<div class="gm-tile{" q" if kind.get(i) == "quest" else ""}" style="left:{x}%;top:{y}%"></div>'
+            if f: return spr(t, f, x, y, tw)
+            return f'<div class="gm-tile" style="left:{x}%;top:{y}%"></div>'
         path = "".join(tile(i, x, y) for i, (x, y) in enumerate(pts))
-        body = ('<div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 5칸</span></div>'
-                + path + spr(t, char_img(t, "basic"), 40, 61, 10) + spr(t, ga(t, "game-sign.webp"), 58, 41, 9)
-                + '<div class="gm-quest" style="left:30%;top:44%"><b>퀘스트 칸!</b><br>√49 의 값은?</div>'
-                + (spr(t, ga(t, "game-dice.webp"), 9, 88, 11) if ga(t, "game-dice.webp") else '<div class="gm-dice">⚂</div>'))
+        cx, cy = pts[me]
+        body = ('<div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 10칸</span></div>'
+                + path + spr(t, char_img(t, "basic"), cx, cy - 6, 9) + spr(t, ga(t, "game-sign.webp"), 22, 34, 7)
+                + '<div class="gm-quest" style="left:60%;top:62%"><b>퀘스트 칸!</b><br>√49 의 값은?</div>'
+                + (spr(t, ga(t, "game-dice.webp"), 92, 88, 10) if ga(t, "game-dice.webp") else '<div class="gm-dice">⚂</div>'))
     elif gn == "escape":
         lock = ga(t, "game-lock.webp"); scroll = ga(t, "game-scroll.webp")
         clue = (spr(t, scroll, 72, 50, 30) + tag(72, 50, "<b>둘째 자리 단서</b><br>15 ÷ 5 의 값", "gm-txt")) if scroll else '<div class="gm-quest" style="left:60%;top:52%"><b>둘째 자리 단서</b><br>15 ÷ 5 의 값</div>'
         lk = (spr(t, lock, 50, 86, 26) + "".join(tag(x, 87.3, d, "gm-num sm") for x, d in [(48.0, "4"), (51.5, "3"), (55.1, "?")])) if lock else '<div class="gm-lock"><span>4</span><span>3</span><span>?</span><b>🔒</b></div>'
+        if ga(t, "game-bg.webp"): bg = f"background:url({rel(t, ga(t, 'game-bg.webp'))}) center/cover;"
         body = ('<div class="gm-bar"><span class="t-chip">첫째 방</span><span class="t-chip">단서 2 / 3</span><span class="t-chip">⏱ 04:12</span></div>'
-                + spr(t, ga(t, "game-chest-closed.webp"), 16, 58, 16) + spr(t, I("서책"), 30, 40, 10)
-                + spr(t, ga(t, "game-sparkle.webp"), 30, 33, 8) + spr(t, ga(t, "game-sparkle.webp"), 16, 46, 8)
+                + spr(t, ga(t, "game-chest-closed.webp"), 30, 66, 15) + spr(t, I("서책"), 64, 47, 8)
+                + spr(t, ga(t, "game-sparkle.webp"), 64, 40, 7) + spr(t, ga(t, "game-sparkle.webp"), 30, 56, 8)
                 + spr(t, char_img(t, "confused"), 44, 58, 17) + clue + lk)
     return f'<div class="t-app gm gm-{gn}" id="preview" style="{bg}">{body}</div>'
 

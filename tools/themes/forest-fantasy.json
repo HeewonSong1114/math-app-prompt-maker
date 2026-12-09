@@ -276,6 +276,10 @@
    {
     "name": "갈림길 표지판",
     "img": "game-sign.webp"
+   },
+   {
+    "name": "보드 지도 배경(4:3, background-size:cover. 집에서 성까지 이어진 길 위에 칸을 놓음)",
+    "img": "game-bg.webp"
    }
   ]
  }
