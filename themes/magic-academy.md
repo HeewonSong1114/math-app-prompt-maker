@@ -27,7 +27,11 @@
   - 데미지·체력 수치는 교사가 바꾸기 쉽게 위쪽 설정에
 - 보상: 코인, 승급(견습 → 정식 → 대마법사), 물리친 상대 도감
 - 아이템의 게임 속 쓰임: 별빛 고깔모자(지혜+(힌트 횟수)), 초승달 머리핀(마력 조금+), 별자리 망토(보호막+), 마법 쿠키(체력 조금 회복), 무지개 물약(체력 회복), 수정 지팡이(마력+(주는 피해 증가)), 주문서(힌트 1회), 수정 구슬(방 꾸미기 소품), 별 배지(도전 과제 보상)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 주문 효과(별빛 마법탄), 상대의 공격 효과(보랏빛 연기)
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 주문 효과(별빛 마법탄, 오른쪽으로): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/game-spell.webp
+  - 명중 효과: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/game-hit.webp
+  - 상대의 공격(보랏빛 연기, 왼쪽으로): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/game-attack.webp
+  - 보호막: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/magic-academy/game-shield.webp
 - 잘 맞는 수업: 개념 학습 뒤 적용 문제, 단원 마무리 평가형 활동
 
 ## 그림 파일 (가장 먼저 사용)

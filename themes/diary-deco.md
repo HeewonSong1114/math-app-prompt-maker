@@ -27,7 +27,13 @@
   - 틀린 짝은 왜 다른지 한 줄 설명을 짧게 보여 줌
 - 보상: 완성한 페이지마다 칭찬 도장, 모은 스티커로 다이어리 표지 꾸미기
 - 아이템의 게임 속 쓰임: 리본 핀(꾸미기(머리)), 하트 머리띠(꾸미기(머리)), 하트 스티커(꾸미기(몸)), 막대 사탕(카드 한 장 미리 보기), 구름 쿠키(카드 한 장 미리 보기), 반짝 형광펜(아직 못 찾은 짝 하나를 잠깐 반짝여 주는 힌트), 마스킹테이프(페이지 꾸미기 소품), 별 연필(페이지 꾸미기 소품), 꽃 도장(페이지를 완성하면 찍어 주는 보상)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 카드 뒷면 2종(무늬만, 글자 없이), 카드 앞면 빈 틀(수식을 적을 흰 칸), 조각 맞추기용 빈 퍼즐 조각 틀
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 카드 뒷면 A: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/game-card-back-a.webp
+  - 카드 뒷면 B: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/game-card-back-b.webp
+  - 카드 앞면(가운데 빈칸에 수식): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/game-card-front.webp
+  - 짝 맞춤 효과: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/game-match.webp
+  - 퍼즐 조각 한 쌍(빈칸에 수식): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/game-piece.webp
+  - 조각 빈자리(점선): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/diary-deco/game-slot.webp
 - 잘 맞는 수업: 개념 연결·정리, 여러 표현(식·값·그래프) 사이 연결, 복습
 
 ## 그림 파일 (가장 먼저 사용)

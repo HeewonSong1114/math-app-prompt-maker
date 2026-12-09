@@ -27,7 +27,14 @@
   - 모둠이 함께 풀 수 있게 큰 화면에서도 보기 좋게
 - 보상: 방마다 엽전, 탈출 시간 기록, 마지막 방에서 받는 어사화
 - 아이템의 게임 속 쓰임: 어사화 모자(꾸미기(머리)), 꽃 댕기(꾸미기(머리)), 쾌자 조끼(꾸미기(몸)), 약과(단서 하나의 힌트), 꿀떡(단서 하나의 힌트), 산가지 묶음(자물쇠 한 자리 확인), 붓과 벼루(메모장 열기), 서책(단서가 숨어 있는 사물), 엽전 꾸러미(탈출 보상)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 숫자 자물쇠가 걸린 궤짝·문(잠김·열림), 단서 두루마리 빈 틀, 서고 안 배경(책장, 등잔, 창살 문)
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 잠긴 궤짝: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-chest-closed.webp
+  - 열린 궤짝(잠긴 궤짝과 같은 크기·위치): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-chest-open.webp
+  - 숫자 다이얼 자물쇠(빈칸 3개에 숫자): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-lock.webp
+  - 단서 두루마리(빈칸에 단서 문제): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-scroll.webp
+  - 반짝 표시(누를 수 있는 사물 위): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-sparkle.webp
+  - 열린 문(탈출): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/game-door.webp
+- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 서고 안 배경(책장·서책·등잔·창살 문, 밝은 낮)
 - 잘 맞는 수업: 추론·여러 단계 문제, 모둠 협력, 단원 마무리
 
 ## 그림 파일 (가장 먼저 사용)

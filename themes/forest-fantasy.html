@@ -107,6 +107,12 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 }
 
 .gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm-num{position:absolute;transform:translate(-50%,-50%);z-index:4;font-family:var(--fh);font-size:clamp(14px,3.4cqw,26px);color:var(--ink)}
+.gm-num.ok{color:var(--good);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.gm-num.sm{font-size:clamp(11px,2.6cqw,20px)}
+.gm-txt{position:absolute;transform:translate(-50%,-50%);z-index:4;text-align:center;font-size:clamp(10px,2.1cqw,16px);line-height:1.35;white-space:nowrap}
+.gm-cardimg{position:relative;display:grid;place-items:center}.gm-cardimg img{width:100%;height:100%;object-fit:contain}.gm-cardimg span{position:absolute;font-family:var(--fh);font-size:clamp(10px,2.1cqw,16px)}
+.gm-cardimg.pair img{filter:drop-shadow(0 0 6px var(--good))}
 .gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
 .gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
 .gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
@@ -148,6 +154,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 .gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
 .gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
 .gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.gart{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.gart figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:8px;text-align:center}.gart img{width:100%;aspect-ratio:1;object-fit:contain}.gart figcaption{font-size:13px;line-height:1.35}
 .game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
 .genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
@@ -175,15 +182,16 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
   
   <h2>🎮 대표 게임 형태 · 🗺️ 보드게임·지도 탐험</h2>
   <p>양피지 지도 위 칸을 따라 이동하며 퀘스트를 풀고 보물을 찾는 보드게임. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
-  <div class="t-app gm gm-board" id="preview" style="background:url(assets/forest-fantasy/scene.webp) center/cover;"><div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 6칸</span></div><div class="gm-tile" style="left:10%;top:78%"></div><div class="gm-tile" style="left:20%;top:70%"></div><div class="gm-tile" style="left:30%;top:76%"></div><div class="gm-tile q" style="left:40%;top:68%">?</div><div class="gm-tile" style="left:50%;top:62%"></div><div class="gm-tile" style="left:58%;top:52%"></div><div class="gm-tile q" style="left:66%;top:58%">?</div><div class="gm-tile" style="left:74%;top:50%"></div><div class="gm-tile gold" style="left:82%;top:44%"></div><div class="gm-tile" style="left:88%;top:34%"></div><img class="gm-s" src="assets/forest-fantasy/char-basic.webp" alt="" loading="lazy" style="left:40%;top:58%;width:11%;"><img class="gm-s" src="assets/forest-fantasy/item-7.webp" alt="" loading="lazy" style="left:82%;top:36%;width:10%;"><div class="gm-quest"><b>퀘스트 칸!</b><br>√49 의 값은?</div><div class="gm-dice">⚂</div></div>
+  <div class="t-app gm gm-board" id="preview" style="background:url(assets/forest-fantasy/scene.webp) center/cover;"><div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 5칸</span></div><img class="gm-s" src="assets/forest-fantasy/game-tile-rest.webp" alt="" loading="lazy" style="left:10%;top:80%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-quest.webp" alt="" loading="lazy" style="left:20%;top:72%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-rest.webp" alt="" loading="lazy" style="left:30%;top:78%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-quest.webp" alt="" loading="lazy" style="left:40%;top:70%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-rest.webp" alt="" loading="lazy" style="left:50%;top:63%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-fork.webp" alt="" loading="lazy" style="left:58%;top:53%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-quest.webp" alt="" loading="lazy" style="left:67%;top:59%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-rest.webp" alt="" loading="lazy" style="left:76%;top:51%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/game-tile-treasure.webp" alt="" loading="lazy" style="left:85%;top:44%;width:9%;"><img class="gm-s" src="assets/forest-fantasy/char-basic.webp" alt="" loading="lazy" style="left:40%;top:61%;width:10%;"><img class="gm-s" src="assets/forest-fantasy/game-sign.webp" alt="" loading="lazy" style="left:58%;top:41%;width:9%;"><div class="gm-quest" style="left:30%;top:44%"><b>퀘스트 칸!</b><br>√49 의 값은?</div><img class="gm-s" src="assets/forest-fantasy/game-dice.webp" alt="" loading="lazy" style="left:9%;top:88%;width:11%;"></div>
   <div class="game-info">
     <div class="box"><b>게임 방법</b><ol><li>지도 위 출발 칸에서 시작해 주사위를 굴리거나(1~3) 정답 수만큼 칸을 이동한다</li><li>도착한 칸의 종류에 따라 퀘스트 문제, 보물상자, 갈림길, 휴식이 나온다</li><li>퀘스트를 맞히면 금화와 앞으로 이동, 틀리면 그 칸에 머물며 힌트를 받는다</li><li>성에 도착하면 탐험 완료. 모둠은 차례대로 말을 움직이며 함께 할 수 있다</li></ol></div>
     <div class="box"><b>화면 구성</b><ul><li>위: 금화, 지금 지역 이름, 남은 칸 수</li><li>가운데: 칸이 구불구불 이어진 양피지 지도와 캐릭터 말(모둠이면 말 여러 개)</li><li>아래: 주사위 버튼, 도착한 칸의 퀘스트 카드</li></ul><b>수학 문제가 들어가는 자리</b><p style="margin:4px 0 0">칸에 도착하면 열리는 퀘스트 카드. 갈림길 칸은 두 문제 중 하나를 골라 쉬운 길·어려운 길 선택</p></div>
     <div class="box"><b>규칙</b><ul><li>칸 종류: 퀘스트(문제), 보물(보너스 문제), 갈림길, 쉼터(문제 없음)</li><li>혼자 하기와 모둠(2~4명 차례대로) 모두 지원</li><li>지도와 칸 수, 문제 목록은 교사가 바꾸기 쉽게</li></ul><b>보상</b><ul><li>금화</li><li>지역마다 깃발</li><li>보물상자 속 꾸미기 아이템</li></ul></div>
     <div class="box"><b>아이템의 게임 속 쓰임</b><ul><li><b>금빛 왕관</b> — 꾸미기(머리)</li><li><b>꽃잎 화관</b> — 꾸미기(머리)</li><li><b>나뭇잎 망토</b> — 꾸미기(몸)</li><li><b>빨간 사과</b> — 한 칸 더 이동</li><li><b>회복 물약</b> — 틀린 퀘스트 한 번 다시 풀기</li><li><b>보물 지도</b> — 다음 보물 칸 위치 보기(힌트)</li><li><b>보물상자</b> — 보물 칸</li><li><b>숲 버섯</b> — 쉼터 칸 표시</li><li><b>금화 주머니</b> — 성에 도착하면 받는 보상</li></ul></div>
-    <div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul><li>지도 위 칸 타일(퀘스트·보물·갈림길·쉼터 4종)</li><li>주사위</li><li>갈림길 표지판</li></ul></div>
+    
     <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습</p></div>
   </div>
+  <h3>게임용 그림</h3><div class="gart"><figure><img src="assets/forest-fantasy/game-tile-quest.webp" alt="" loading="lazy"><figcaption>퀘스트 칸</figcaption></figure><figure><img src="assets/forest-fantasy/game-tile-treasure.webp" alt="" loading="lazy"><figcaption>보물 칸</figcaption></figure><figure><img src="assets/forest-fantasy/game-tile-fork.webp" alt="" loading="lazy"><figcaption>갈림길 칸</figcaption></figure><figure><img src="assets/forest-fantasy/game-tile-rest.webp" alt="" loading="lazy"><figcaption>쉼터 칸</figcaption></figure><figure><img src="assets/forest-fantasy/game-dice.webp" alt="" loading="lazy"><figcaption>주사위</figcaption></figure><figure><img src="assets/forest-fantasy/game-sign.webp" alt="" loading="lazy"><figcaption>갈림길 표지판</figcaption></figure></div>
 
   <h2>꾸미기·문제 화면 미리보기</h2>
   

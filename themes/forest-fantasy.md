@@ -27,7 +27,13 @@
   - 지도와 칸 수, 문제 목록은 교사가 바꾸기 쉽게
 - 보상: 금화, 지역마다 깃발, 보물상자 속 꾸미기 아이템
 - 아이템의 게임 속 쓰임: 금빛 왕관(꾸미기(머리)), 꽃잎 화관(꾸미기(머리)), 나뭇잎 망토(꾸미기(몸)), 빨간 사과(한 칸 더 이동), 회복 물약(틀린 퀘스트 한 번 다시 풀기), 보물 지도(다음 보물 칸 위치 보기(힌트)), 보물상자(보물 칸), 숲 버섯(쉼터 칸 표시), 금화 주머니(성에 도착하면 받는 보상)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 지도 위 칸 타일(퀘스트·보물·갈림길·쉼터 4종), 주사위, 갈림길 표지판
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 퀘스트 칸: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-tile-quest.webp
+  - 보물 칸: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-tile-treasure.webp
+  - 갈림길 칸: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-tile-fork.webp
+  - 쉼터 칸: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-tile-rest.webp
+  - 주사위: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-dice.webp
+  - 갈림길 표지판: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/forest-fantasy/game-sign.webp
 - 잘 맞는 수업: 단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습
 
 ## 그림 파일 (가장 먼저 사용)

@@ -107,6 +107,12 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 }
 
 .gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm-num{position:absolute;transform:translate(-50%,-50%);z-index:4;font-family:var(--fh);font-size:clamp(14px,3.4cqw,26px);color:var(--ink)}
+.gm-num.ok{color:var(--good);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.gm-num.sm{font-size:clamp(11px,2.6cqw,20px)}
+.gm-txt{position:absolute;transform:translate(-50%,-50%);z-index:4;text-align:center;font-size:clamp(10px,2.1cqw,16px);line-height:1.35;white-space:nowrap}
+.gm-cardimg{position:relative;display:grid;place-items:center}.gm-cardimg img{width:100%;height:100%;object-fit:contain}.gm-cardimg span{position:absolute;font-family:var(--fh);font-size:clamp(10px,2.1cqw,16px)}
+.gm-cardimg.pair img{filter:drop-shadow(0 0 6px var(--good))}
 .gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
 .gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
 .gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
@@ -148,6 +154,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 .gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
 .gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
 .gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.gart{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.gart figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:8px;text-align:center}.gart img{width:100%;aspect-ratio:1;object-fit:contain}.gart figcaption{font-size:13px;line-height:1.35}
 .game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
 .genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
@@ -184,6 +191,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
     
     <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">장기간 복습, 개별 맞춤 연습, 수업 외 시간 활용</p></div>
   </div>
+  
 
   <h2>꾸미기·문제 화면 미리보기</h2>
   

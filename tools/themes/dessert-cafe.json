@@ -245,11 +245,65 @@
    "하루 정산 별",
    "새 메뉴·가게 장식 해금"
   ],
-  "extra_art": [
-   "손님 2~3명(기본·기쁨·갸웃)",
-   "주문 말풍선 틀",
-   "카운터와 진열대가 있는 가게 안 배경"
-  ],
-  "fits": "공식 적용, 실생활 문제, 비율·단위 계산, 연습 문제 반복"
+  "extra_art": [],
+  "fits": "공식 적용, 실생활 문제, 비율·단위 계산, 연습 문제 반복",
+  "art": [
+   {
+    "name": "손님 곰 기본",
+    "img": "game-guest-bear-basic.webp"
+   },
+   {
+    "name": "손님 곰 기쁨",
+    "img": "game-guest-bear-happy.webp"
+   },
+   {
+    "name": "손님 곰 갸웃",
+    "img": "game-guest-bear-confused.webp"
+   },
+   {
+    "name": "손님 토끼 기본",
+    "img": "game-guest-bunny-basic.webp"
+   },
+   {
+    "name": "손님 토끼 기쁨",
+    "img": "game-guest-bunny-happy.webp"
+   },
+   {
+    "name": "손님 토끼 갸웃",
+    "img": "game-guest-bunny-confused.webp"
+   },
+   {
+    "name": "손님 펭귄 기본",
+    "img": "game-guest-penguin-basic.webp"
+   },
+   {
+    "name": "손님 펭귄 기쁨",
+    "img": "game-guest-penguin-happy.webp"
+   },
+   {
+    "name": "손님 펭귄 갸웃",
+    "img": "game-guest-penguin-confused.webp"
+   },
+   {
+    "name": "주문 말풍선(빈칸에 주문)",
+    "img": "game-bubble.webp"
+   },
+   {
+    "name": "기다림 모래시계",
+    "img": "game-hourglass.webp"
+   },
+   {
+    "name": "팁 동전",
+    "img": "game-tips.webp"
+   },
+   {
+    "name": "빈 쟁반",
+    "img": "game-tray.webp"
+   },
+   {
+    "name": "카운터 배경(4:3, background-size:cover)",
+    "img": "game-counter.webp"
+   }
+  ]
  }
 }

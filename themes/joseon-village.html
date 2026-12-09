@@ -107,6 +107,12 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 }
 
 .gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm-num{position:absolute;transform:translate(-50%,-50%);z-index:4;font-family:var(--fh);font-size:clamp(14px,3.4cqw,26px);color:var(--ink)}
+.gm-num.ok{color:var(--good);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.gm-num.sm{font-size:clamp(11px,2.6cqw,20px)}
+.gm-txt{position:absolute;transform:translate(-50%,-50%);z-index:4;text-align:center;font-size:clamp(10px,2.1cqw,16px);line-height:1.35;white-space:nowrap}
+.gm-cardimg{position:relative;display:grid;place-items:center}.gm-cardimg img{width:100%;height:100%;object-fit:contain}.gm-cardimg span{position:absolute;font-family:var(--fh);font-size:clamp(10px,2.1cqw,16px)}
+.gm-cardimg.pair img{filter:drop-shadow(0 0 6px var(--good))}
 .gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
 .gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
 .gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
@@ -148,6 +154,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
 .gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
 .gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
 .gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.gart{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.gart figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:8px;text-align:center}.gart img{width:100%;aspect-ratio:1;object-fit:contain}.gart figcaption{font-size:13px;line-height:1.35}
 .game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
 .genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
@@ -175,15 +182,16 @@ pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px
   
   <h2>🎮 대표 게임 형태 · 🔐 방탈출·암호 풀기</h2>
   <p>잠긴 서고에서 수학 단서를 풀어 자물쇠 숫자를 맞히고 탈출하는 방탈출 게임. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
-  <div class="t-app gm gm-escape" id="preview" style="background:url(assets/joseon-village/scene.webp) center/cover;"><div class="gm-bar"><span class="t-chip">첫째 방</span><span class="t-chip">단서 2 / 3</span><span class="t-chip">⏱ 04:12</span></div><img class="gm-s" src="assets/joseon-village/item-8.webp" alt="" loading="lazy" style="left:22%;top:42%;width:12%;filter:drop-shadow(0 0 10px #fff6a8)"><img class="gm-s" src="assets/joseon-village/item-6.webp" alt="" loading="lazy" style="left:70%;top:38%;width:11%;filter:drop-shadow(0 0 10px #fff6a8)"><img class="gm-s" src="assets/joseon-village/char-confused.webp" alt="" loading="lazy" style="left:46%;top:56%;width:18%;"><div class="gm-quest" style="left:60%;top:52%"><b>둘째 자리 단서</b><br>15 ÷ 5 의 값</div><div class="gm-lock"><span>4</span><span>3</span><span>?</span><b>🔒</b></div></div>
+  <div class="t-app gm gm-escape" id="preview" style="background:url(assets/joseon-village/scene.webp) center/cover;"><div class="gm-bar"><span class="t-chip">첫째 방</span><span class="t-chip">단서 2 / 3</span><span class="t-chip">⏱ 04:12</span></div><img class="gm-s" src="assets/joseon-village/game-chest-closed.webp" alt="" loading="lazy" style="left:16%;top:58%;width:16%;"><img class="gm-s" src="assets/joseon-village/item-8.webp" alt="" loading="lazy" style="left:30%;top:40%;width:10%;"><img class="gm-s" src="assets/joseon-village/game-sparkle.webp" alt="" loading="lazy" style="left:30%;top:33%;width:8%;"><img class="gm-s" src="assets/joseon-village/game-sparkle.webp" alt="" loading="lazy" style="left:16%;top:46%;width:8%;"><img class="gm-s" src="assets/joseon-village/char-confused.webp" alt="" loading="lazy" style="left:44%;top:58%;width:17%;"><img class="gm-s" src="assets/joseon-village/game-scroll.webp" alt="" loading="lazy" style="left:72%;top:50%;width:30%;"><div class="gm-txt" style="left:72%;top:50%;"><b>둘째 자리 단서</b><br>15 ÷ 5 의 값</div><img class="gm-s" src="assets/joseon-village/game-lock.webp" alt="" loading="lazy" style="left:50%;top:86%;width:26%;"><div class="gm-num sm" style="left:48.0%;top:87.3%;">4</div><div class="gm-num sm" style="left:51.5%;top:87.3%;">3</div><div class="gm-num sm" style="left:55.1%;top:87.3%;">?</div></div>
   <div class="game-info">
     <div class="box"><b>게임 방법</b><ol><li>학동이 잠긴 서고에 들어서고, 문에 숫자 자물쇠(3~4자리)가 걸려 있다</li><li>서고 곳곳(서책, 두루마리, 산가지)을 눌러 단서 문제를 찾는다</li><li>단서 문제의 답이 자물쇠의 한 자리 숫자가 된다. 모든 단서를 풀어 자물쇠에 입력한다</li><li>맞으면 문이 열리고 다음 방으로. 마지막 방을 나오면 탈출 성공</li></ol></div>
     <div class="box"><b>화면 구성</b><ul><li>위: 방 번호, 찾은 단서 수(예: 2/3), 걸린 시간</li><li>가운데: 서고 장면 그림과 누를 수 있는 사물(반짝임 표시)</li><li>아래: 자물쇠 숫자 다이얼과 찾은 단서 목록</li></ul><b>수학 문제가 들어가는 자리</b><p style="margin:4px 0 0">사물을 누르면 열리는 단서 카드에 문제. 답은 자연수 한 자리가 되게 만들거나, 답의 일의 자리를 쓰게 안내</p></div>
     <div class="box"><b>규칙</b><ul><li>자물쇠 숫자는 단서 순서대로, 각 단서 카드에 몇 번째 자리인지 표시</li><li>틀린 번호를 넣으면 어느 자리가 틀렸는지 알려 줌</li><li>모둠이 함께 풀 수 있게 큰 화면에서도 보기 좋게</li></ul><b>보상</b><ul><li>방마다 엽전</li><li>탈출 시간 기록</li><li>마지막 방에서 받는 어사화</li></ul></div>
     <div class="box"><b>아이템의 게임 속 쓰임</b><ul><li><b>어사화 모자</b> — 꾸미기(머리)</li><li><b>꽃 댕기</b> — 꾸미기(머리)</li><li><b>쾌자 조끼</b> — 꾸미기(몸)</li><li><b>약과</b> — 단서 하나의 힌트</li><li><b>꿀떡</b> — 단서 하나의 힌트</li><li><b>산가지 묶음</b> — 자물쇠 한 자리 확인</li><li><b>붓과 벼루</b> — 메모장 열기</li><li><b>서책</b> — 단서가 숨어 있는 사물</li><li><b>엽전 꾸러미</b> — 탈출 보상</li></ul></div>
-    <div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul><li>숫자 자물쇠가 걸린 궤짝·문(잠김·열림)</li><li>단서 두루마리 빈 틀</li><li>서고 안 배경(책장, 등잔, 창살 문)</li></ul></div>
+    <div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul><li>서고 안 배경(책장·서책·등잔·창살 문, 밝은 낮)</li></ul></div>
     <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">추론·여러 단계 문제, 모둠 협력, 단원 마무리</p></div>
   </div>
+  <h3>게임용 그림</h3><div class="gart"><figure><img src="assets/joseon-village/game-chest-closed.webp" alt="" loading="lazy"><figcaption>잠긴 궤짝</figcaption></figure><figure><img src="assets/joseon-village/game-chest-open.webp" alt="" loading="lazy"><figcaption>열린 궤짝(잠긴 궤짝과 같은 크기·위치)</figcaption></figure><figure><img src="assets/joseon-village/game-lock.webp" alt="" loading="lazy"><figcaption>숫자 다이얼 자물쇠(빈칸 3개에 숫자)</figcaption></figure><figure><img src="assets/joseon-village/game-scroll.webp" alt="" loading="lazy"><figcaption>단서 두루마리(빈칸에 단서 문제)</figcaption></figure><figure><img src="assets/joseon-village/game-sparkle.webp" alt="" loading="lazy"><figcaption>반짝 표시(누를 수 있는 사물 위)</figcaption></figure><figure><img src="assets/joseon-village/game-door.webp" alt="" loading="lazy"><figcaption>열린 문(탈출)</figcaption></figure></div>
 
   <h2>꾸미기·문제 화면 미리보기</h2>
   

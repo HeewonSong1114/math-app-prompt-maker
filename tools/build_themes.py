@@ -91,6 +91,7 @@ def load_theme(path):
         need_file(it.get("img"), it.get("name"))
         o = it.get("overlay")
         for f in (o.values() if isinstance(o, dict) else [o]): need_file(f, it.get("name") + " 착용 레이어")
+    for a in (d.get("game") or {}).get("art", []): need_file(a.get("img"), "게임용 그림 " + a.get("name", ""))
     im = d.get("images") or {}
     for k, f in (im.get("character") or {}).items(): need_file(f, "캐릭터 " + k)
     need_file(im.get("dressed"), "꾸민 모습"); need_file(im.get("scene"), "배경")
@@ -325,6 +326,10 @@ def spr(t, f, x, y, w, extra=""):
 def tag(x, y, text, cls="gm-tag", extra=""):
     return f'<div class="{cls}" style="left:{x}%;top:{y}%;{extra}">{text}</div>'
 
+def ga(t, f):
+    g = t.get("game") or {}
+    return f if any(a["img"] == f for a in g.get("art", [])) else None
+
 def game_mock(t):
     g = t["game"]; im = t["images"]; v = dict(t["vocab"])
     bg = f"background:url({rel(t, im['scene'])}) center/cover;" if im.get("scene") else t["bg_css"]
@@ -339,56 +344,85 @@ def game_mock(t):
                 + tag(50, 24, f'<div class="t-bubble gm-bubble">{html.escape(v["정답"])}</div>', "gm-at")
                 + '<div class="gm-tabs"><span>🏠 캐릭터</span><span class="on">📝 미션</span><span>🛍️ 상점</span><span>🎨 꾸미기</span></div>')
     elif gn == "shooter":
+        rock = lambda x, y, f, n, ok="": spr(t, f, x, y, 14) + tag(x, y, n, "gm-num" + ok)
         body = ('<div class="gm-bar"><div class="gm-q">2x + 1 = 7 일 때, x의 값은?</div><span class="t-chip">❤️❤️❤️</span><span class="t-chip">★ 120</span></div>'
-                + spr(t, cast_img(t, 0), 22, 36, 15) + tag(22, 50, "4", "gm-ans")
-                + spr(t, cast_img(t, 1), 50, 30, 15) + tag(50, 44, "3", "gm-ans ok")
-                + spr(t, cast_img(t, 0), 78, 40, 15) + tag(78, 54, "6", "gm-ans")
-                + '<div class="gm-laser" style="left:50%;top:50%;height:28%"></div>'
-                + spr(t, char_img(t, "cheer"), 50, 85, 17)
+                + spr(t, cast_img(t, 1), 84, 26, 15) + spr(t, cast_img(t, 0), 14, 28, 15)
+                + rock(28, 44, ga(t, "game-rock-a.webp"), "4") + rock(72, 46, ga(t, "game-rock-b.webp"), "6")
+                + spr(t, ga(t, "game-boom.webp"), 50, 36, 18) + tag(50, 36, "3", "gm-num ok")
+                + spr(t, ga(t, "game-bullets.webp"), 50, 60, 10)
+                + spr(t, ga(t, "game-ship-fire.webp") or char_img(t, "cheer"), 50, 82, 22)
                 + '<div class="gm-pad"><span>◀</span><span class="fire">발사</span><span>▶</span></div>')
     elif gn == "platformer":
-        blocks = "".join(f'<div class="gm-block" style="left:{x}%;top:{y}%">{n}</div>' for x, y, n in [(46, 44, "9"), (62, 34, "11"), (78, 44, "14")])
+        g_ = ga(t, "game-block-grass.webp"); ans = ga(t, "game-block-answer.webp")
+        ground = "".join(spr(t, g_, 4 + 8 * i, 92, 8.2) for i in range(13)) if g_ else '<div class="gm-ground"></div>'
+        blk = lambda x, y, n: (spr(t, ans, x, y, 10) + tag(x, y, n, "gm-num")) if ans else f'<div class="gm-block" style="left:{x}%;top:{y}%">{n}</div>'
         body = ('<div class="gm-bar"><span class="t-chip">WORLD 1-2</span><div class="gm-q">첫째항 2, 공차 3인 등차수열의 제4항은?</div><span class="t-chip">❤️×3</span></div>'
-                + '<div class="gm-ground"></div>' + blocks
-                + spr(t, char_img(t, "basic"), 20, 72, 15) + spr(t, I("스테이지 깃발") or (items[7] if len(items) > 7 else None), 92, 70, 11)
-                + spr(t, I("골드 코인"), 62, 22, 7) + '<div class="gm-pad"><span>◀</span><span>▶</span><span class="fire">점프</span></div>')
+                + ground + blk(46, 46, "9") + blk(62, 34, "11") + spr(t, ga(t, "game-block-break.webp"), 78, 46, 10)
+                + spr(t, ga(t, "game-block-brick.webp"), 30, 58, 8) + spr(t, ga(t, "game-block-star.webp"), 38, 58, 8)
+                + spr(t, char_img(t, "basic"), 18, 76, 13) + spr(t, ga(t, "game-enemy.webp"), 66, 80, 8)
+                + spr(t, I("스테이지 깃발") or (items[7] if len(items) > 7 else None), 92, 74, 10)
+                + spr(t, I("골드 코인"), 62, 22, 6) + '<div class="gm-pad" style="bottom:20%"><span>◀</span><span>▶</span><span class="fire">점프</span></div>')
     elif gn == "puzzle":
+        back = [ga(t, "game-card-back-a.webp"), ga(t, "game-card-back-b.webp")]; front = ga(t, "game-card-front.webp")
         cards = [("", 0), ("(x+1)(x−1)", 1), ("", 0), ("", 0), ("2³", 2), ("", 0), ("x² − 1", 1), ("", 0), ("", 0), ("8", 2), ("", 0), ("", 0)]
-        grid = "".join(f'<div class="gm-card{" open" if s else ""}{" pair" if p == 1 else ""}">{html.escape(s)}</div>' for s, p in cards)
+        def cd(i, s_, p):
+            f = front if s_ else back[i % 2]
+            if not f: return f'<div class="gm-card{" open" if s_ else ""}{" pair" if p == 1 else ""}">{html.escape(s_)}</div>'
+            return f'<div class="gm-cardimg{" pair" if p == 1 and s_ else ""}"><img src="{rel(t, f)}" alt="">{f"<span>{html.escape(s_)}</span>" if s_ else ""}</div>'
+        grid = "".join(cd(i, s_, p) for i, (s_, p) in enumerate(cards))
         body = ('<div class="gm-bar"><span class="t-chip">페이지 2</span><span class="t-chip">찾은 짝 1 / 6</span><span class="t-chip">뒤집기 9번</span></div>'
-                + f'<div class="gm-grid">{grid}</div>' + spr(t, char_img(t, "cheer"), 88, 74, 20)
-                + tag(84, 46, f'<div class="t-bubble gm-bubble">짝을 찾았어요!</div>', "gm-at"))
+                + f'<div class="gm-grid">{grid}</div>' + spr(t, ga(t, "game-match.webp"), 40, 50, 12)
+                + spr(t, char_img(t, "cheer"), 88, 74, 20)
+                + tag(84, 46, '<div class="t-bubble gm-bubble">짝을 찾았어요!</div>', "gm-at"))
     elif gn == "tycoon":
+        cnt = ga(t, "game-counter.webp"); bub = ga(t, "game-bubble.webp")
+        order = (spr(t, bub, 30, 22, 34) + tag(30, 21, "컵케이크<br>(2 + 3) × 4 개 주세요!", "gm-txt")) if bub else tag(30, 20, '<div class="t-bubble gm-bubble">컵케이크 (2 + 3) × 4 개 주세요!</div>', "gm-at")
         body = ('<div class="gm-bar"><span class="t-chip">3일째 영업</span><span class="t-chip">🪙 85</span><span class="t-chip">목표 5 / 8</span></div>'
-                + spr(t, cast_img(t, 0), 24, 42, 17) + tag(24, 20, '<div class="t-bubble gm-bubble">컵케이크 (2 + 3) × 4 개 주세요!</div>', "gm-at")
-                + '<div class="gm-wait" style="left:24%;top:58%"><span style="width:70%"></span></div>'
-                + spr(t, cast_img(t, 1), 52, 46, 13)
-                + '<div class="gm-counter"></div>' + spr(t, char_img(t, "basic"), 80, 62, 18)
-                + spr(t, I("딸기 컵케이크"), 18, 79, 9) + spr(t, I("마카롱"), 30, 79, 9)
+                + spr(t, ga(t, "game-guest-bear-basic.webp") or cast_img(t, 0), 30, 56, 22) + order
+                + spr(t, ga(t, "game-hourglass.webp"), 46, 50, 6)
+                + spr(t, ga(t, "game-guest-bunny-happy.webp") or cast_img(t, 1), 64, 58, 18) + spr(t, ga(t, "game-tips.webp"), 72, 66, 7)
+                + (f'' if cnt else '<div class="gm-counter"></div>') + spr(t, char_img(t, "basic"), 86, 70, 14)
+                + spr(t, ga(t, "game-tray.webp"), 50, 74, 14) + spr(t, I("딸기 컵케이크"), 47, 70, 6) + spr(t, I("마카롱"), 53, 71, 5)
                 + '<div class="gm-answer"><span class="gm-q">답:</span><span class="gm-input">20</span><span class="t-btn">내어 주기</span></div>')
+        if cnt: bg = f"background:url({rel(t, cnt)}) center/cover;"
     elif gn == "rpg":
         body = ('<div class="gm-hp" style="right:4%;top:6%"><b>그늘몽</b><div class="gm-meter bad"><span style="width:60%"></span></div></div>'
                 + spr(t, cast_img(t, 1) or cast_img(t, 0), 76, 34, 20)
-                + spr(t, char_img(t, "cheer"), 24, 50, 22)
+                + spr(t, ga(t, "game-shield.webp"), 24, 50, 26, "opacity:.75") + spr(t, char_img(t, "cheer"), 24, 50, 20)
+                + spr(t, ga(t, "game-spell.webp"), 50, 40, 18) + spr(t, ga(t, "game-hit.webp"), 74, 34, 16)
                 + '<div class="gm-hp" style="left:4%;top:68%"><b>' + html.escape(t["char"]["name"]) + '</b><div class="gm-meter"><span style="width:85%"></span></div></div>'
-                + '<div class="gm-spell"></div>'
+                + ('' if ga(t, "game-spell.webp") else '<div class="gm-spell"></div>')
                 + '<div class="gm-panel"><div class="gm-q">log₂ 8 의 값은?</div><div class="gm-choices"><span>2</span><span class="ok">3</span><span>4</span><span>8</span></div></div>')
     elif gn == "board":
-        pts = [(10, 78), (20, 70), (30, 76), (40, 68), (50, 62), (58, 52), (66, 58), (74, 50), (82, 44), (88, 34)]
-        path = "".join(f'<div class="gm-tile{" q" if i in (3, 6) else ""}{" gold" if i == 8 else ""}" style="left:{x}%;top:{y}%">{"?" if i in (3, 6) else ""}</div>' for i, (x, y) in enumerate(pts))
-        body = ('<div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 6칸</span></div>'
-                + path + spr(t, char_img(t, "basic"), 40, 58, 11) + spr(t, I("보물상자"), 82, 36, 10)
-                + '<div class="gm-quest"><b>퀘스트 칸!</b><br>√49 의 값은?</div><div class="gm-dice">⚂</div>')
+        pts = [(10, 80), (20, 72), (30, 78), (40, 70), (50, 63), (58, 53), (67, 59), (76, 51), (85, 44)]
+        kind = {0: "rest", 1: "quest", 2: "rest", 3: "quest", 4: "rest", 5: "fork", 6: "quest", 7: "rest", 8: "treasure"}
+        def tile(i, x, y):
+            f = ga(t, f"game-tile-{kind[i]}.webp") if i in kind else None
+            if f: return spr(t, f, x, y, 9)
+            return f'<div class="gm-tile{" q" if kind.get(i) == "quest" else ""}" style="left:{x}%;top:{y}%"></div>'
+        path = "".join(tile(i, x, y) for i, (x, y) in enumerate(pts))
+        body = ('<div class="gm-bar"><span class="t-chip">🪙 30</span><span class="t-chip">이끼 숲</span><span class="t-chip">성까지 5칸</span></div>'
+                + path + spr(t, char_img(t, "basic"), 40, 61, 10) + spr(t, ga(t, "game-sign.webp"), 58, 41, 9)
+                + '<div class="gm-quest" style="left:30%;top:44%"><b>퀘스트 칸!</b><br>√49 의 값은?</div>'
+                + (spr(t, ga(t, "game-dice.webp"), 9, 88, 11) if ga(t, "game-dice.webp") else '<div class="gm-dice">⚂</div>'))
     elif gn == "escape":
+        lock = ga(t, "game-lock.webp"); scroll = ga(t, "game-scroll.webp")
+        clue = (spr(t, scroll, 72, 50, 30) + tag(72, 50, "<b>둘째 자리 단서</b><br>15 ÷ 5 의 값", "gm-txt")) if scroll else '<div class="gm-quest" style="left:60%;top:52%"><b>둘째 자리 단서</b><br>15 ÷ 5 의 값</div>'
+        lk = (spr(t, lock, 50, 86, 26) + "".join(tag(x, 87.3, d, "gm-num sm") for x, d in [(48.0, "4"), (51.5, "3"), (55.1, "?")])) if lock else '<div class="gm-lock"><span>4</span><span>3</span><span>?</span><b>🔒</b></div>'
         body = ('<div class="gm-bar"><span class="t-chip">첫째 방</span><span class="t-chip">단서 2 / 3</span><span class="t-chip">⏱ 04:12</span></div>'
-                + spr(t, I("서책"), 22, 42, 12, "filter:drop-shadow(0 0 10px #fff6a8)") + spr(t, I("산가지 묶음"), 70, 38, 11, "filter:drop-shadow(0 0 10px #fff6a8)")
-                + spr(t, char_img(t, "confused"), 46, 56, 18)
-                + '<div class="gm-quest" style="left:60%;top:52%"><b>둘째 자리 단서</b><br>15 ÷ 5 의 값</div>'
-                + '<div class="gm-lock"><span>4</span><span>3</span><span>?</span><b>🔒</b></div>')
+                + spr(t, ga(t, "game-chest-closed.webp"), 16, 58, 16) + spr(t, I("서책"), 30, 40, 10)
+                + spr(t, ga(t, "game-sparkle.webp"), 30, 33, 8) + spr(t, ga(t, "game-sparkle.webp"), 16, 46, 8)
+                + spr(t, char_img(t, "confused"), 44, 58, 17) + clue + lk)
     return f'<div class="t-app gm gm-{gn}" id="preview" style="{bg}">{body}</div>'
 
 GAME_CSS = """
 .gm{position:relative;aspect-ratio:4/3;max-width:760px;margin:8px 0 14px;overflow:hidden;container-type:inline-size}
+.gm-num{position:absolute;transform:translate(-50%,-50%);z-index:4;font-family:var(--fh);font-size:clamp(14px,3.4cqw,26px);color:var(--ink)}
+.gm-num.ok{color:var(--good);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.gm-num.sm{font-size:clamp(11px,2.6cqw,20px)}
+.gm-txt{position:absolute;transform:translate(-50%,-50%);z-index:4;text-align:center;font-size:clamp(10px,2.1cqw,16px);line-height:1.35;white-space:nowrap}
+.gm-cardimg{position:relative;display:grid;place-items:center}.gm-cardimg img{width:100%;height:100%;object-fit:contain}.gm-cardimg span{position:absolute;font-family:var(--fh);font-size:clamp(10px,2.1cqw,16px)}
+.gm-cardimg.pair img{filter:drop-shadow(0 0 6px var(--good))}
 .gm .gm-s{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
 .gm-bar{position:absolute;left:3%;right:3%;top:3%;display:flex;gap:2%;align-items:center;z-index:3;flex-wrap:wrap}
 .gm-bar .t-chip{font-size:clamp(11px,2.2cqw,16px);background:var(--card)}
@@ -430,6 +464,7 @@ GAME_CSS = """
 .gm-lock b{font-size:clamp(16px,3.6cqw,28px)}
 .gm-tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:var(--bw) solid var(--line);z-index:3}
 .gm-tabs span{text-align:center;padding:.5em 0;font-family:var(--fh);font-size:clamp(11px,2.2cqw,16px)}.gm-tabs .on{color:var(--primary-dark);font-weight:700}
+.gart{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.gart figure{margin:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.6);padding:8px;text-align:center}.gart img{width:100%;aspect-ratio:1;object-fit:contain}.gart figcaption{font-size:13px;line-height:1.35}
 .game-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .game-info .box ol,.game-info .box ul{margin:6px 0 0;padding-left:1.3em}
 .genre{display:inline-block;font-family:var(--fh);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:2px 12px;margin:0 0 6px}
@@ -442,6 +477,8 @@ def game_section(t):
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
     uses = "".join(f"<li><b>{html.escape(it['name'])}</b> — {html.escape(it['use'])}</li>" for it in t["items_full"] if it.get("use"))
     art = f'<div class="box"><b>그림 파일에 없어 AI가 테마 그림체로 직접 그릴 것</b><ul>{li(g["extra_art"])}</ul></div>' if g["extra_art"] else ""
+    gart = "".join(f'<figure><img src="{rel(t, a["img"])}" alt="" loading="lazy"><figcaption>{html.escape(a["name"])}</figcaption></figure>' for a in g.get("art", []))
+    gart = f'<h3>게임용 그림</h3><div class="gart">{gart}</div>' if gart else ""
     return f"""
   <h2>🎮 대표 게임 형태 · {html.escape(g['emoji'])} {html.escape(g['label'])}</h2>
   <p>{html.escape(g['pitch'])}. <small>(프롬프트 메이커에서 ‘겉모습만 쓰기’를 고르면 이 게임 형태 대신 선생님이 구상한 활동을 따릅니다.)</small></p>
@@ -453,7 +490,8 @@ def game_section(t):
     <div class="box"><b>아이템의 게임 속 쓰임</b><ul>{uses}</ul></div>
     {art}
     <div class="box"><b>잘 맞는 수업</b><p style="margin:4px 0 0">{html.escape(g['fits'])}</p></div>
-  </div>"""
+  </div>
+  {gart}"""
 
 def game_md(t):
     g = t.get("game")
@@ -464,6 +502,7 @@ def game_md(t):
     L += ["- 화면 구성:"] + [f"  - {x}" for x in g["layout"]]
     L += [f"- 수학 문제가 들어가는 자리: {g['math']}", "- 규칙:"] + [f"  - {x}" for x in g["rules"]]
     L += ["- 보상: " + ", ".join(g["rewards"]), "- 아이템의 게임 속 쓰임: " + ", ".join(f"{it['name']}({it['use']})" for it in t["items_full"] if it.get("use"))]
+    if g.get("art"): L += ["- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):"] + [f"  - {a['name']}: {url(t, a['img'])}" for a in g["art"]]
     if g["extra_art"]: L += ["- 그림 파일에 없어 테마 그림체로 직접 그릴 것: " + ", ".join(g["extra_art"])]
     L += [f"- 잘 맞는 수업: {g['fits']}", ""]
     return L
@@ -760,7 +799,8 @@ def main():
                                   f"{t['char']['name']} 전용 아이템: " + ", ".join(f"{it['name']}({it['kind']})" for it in t['items_full']),
                                   "세계관 표현: " + ", ".join(f"{a}→{b}" for a, b in t["vocab"])] + image_summary(t),
                          hasImages=t["has_img"],
-                         game=(dict(t["game"], items=[f"{it['name']}: {it['use']}" for it in t["items_full"] if it.get("use")]) if t.get("game") else None)))
+                         game=(dict(t["game"], items=[f"{it['name']}: {it['use']}" for it in t["items_full"] if it.get("use")],
+                                    art=[f"{a['name']}: {url(t, a['img'])}" for a in t["game"].get("art", [])]) if t.get("game") else None)))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(gallery())
     open(os.path.join(OUT, "themes.json"), "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1))
     open(os.path.join(OUT, "themes.js"), "w", encoding="utf-8").write(

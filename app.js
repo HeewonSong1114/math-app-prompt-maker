@@ -430,6 +430,7 @@ function buildPrompt(){
       line(`## 화면 구성`); bullets([...g.layout, `수학 문제가 들어가는 자리: ${g.math}`]);
       line(`## 규칙과 보상`); bullets([...g.rules, `보상: ${g.rewards.join(", ")}`]);
       if(g.items && g.items.length){ line(`## 아이템의 게임 속 쓰임`); bullets(g.items); }
+      if(g.art && g.art.length){ line(`## 게임용 그림 파일`); line(`- ${PROMPT.gameArtFiles}`); bullets(g.art); }
       if(g.extra_art && g.extra_art.length) line(`- ${PROMPT.gameArt.replace("{LIST}", g.extra_art.join(", "))}`);
     }
     line("");

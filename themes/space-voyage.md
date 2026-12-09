@@ -28,7 +28,13 @@
   - 손이 느린 학생을 위해 ‘일시정지’와 ‘느리게’ 버튼
 - 보상: 점수, 웨이브 클리어 별 1~3개, 보스를 물리치면 행성 배지
 - 아이템의 게임 속 쓰임: 별 고글(꾸미기(머리)), 안테나 머리띠(꾸미기(머리)), 제트팩(우주선 이동 속도 증가), 우주식 튜브(생명 1 회복), 별사탕 젤리(생명 1 회복), 방어막 비눗방울(오답 1회 막기), 순간이동 부스터(보기 하나를 지워 주는 힌트), 미니 우주선 장난감(우주선 모양 바꾸기), 행성 배지(보스를 물리치면 받는 보상)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 주인공이 타는 작은 우주선(아래쪽에서 위를 향함), 레이저·별빛 총알, 맞혔을 때 터지는 별 폭발 효과, 보기를 적을 운석 2종
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 우주선(주인공이 탐): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/game-ship.webp
+  - 발사하는 우주선(우주선과 같은 크기·위치): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/game-ship-fire.webp
+  - 별빛 총알: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/game-bullets.webp
+  - 별 폭발 효과(명중): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/game-boom.webp
+  - 운석 A(가운데 빈칸에 보기 숫자): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/game-rock-a.webp
+  - 운석 B(가운데 빈칸에 보기 숫자): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/game-rock-b.webp
 - 잘 맞는 수업: 계산·공식 적용 연습, 빠른 판단이 필요한 반복 연습, 수업 마무리 5~10분
 
 ## 그림 파일 (가장 먼저 사용)

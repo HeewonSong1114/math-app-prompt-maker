@@ -245,12 +245,33 @@
    "스테이지 별 1~3개(오답 횟수 기준)",
    "월드 클리어 왕관"
   ],
-  "extra_art": [
-   "지형 블록(잔디 위 블록, 벽돌 블록)",
-   "보기를 적을 빈 블록과 물음표 블록",
-   "오답 블록이 무너지는 조각",
-   "느리게 왔다 갔다 하는 귀여운 장애물 1종"
-  ],
-  "fits": "단계별 난이도 연습, 하위 개념을 차례로 쌓는 단원"
+  "extra_art": [],
+  "fits": "단계별 난이도 연습, 하위 개념을 차례로 쌓는 단원",
+  "art": [
+   {
+    "name": "잔디 블록(이어 붙여 땅)",
+    "img": "game-block-grass.webp"
+   },
+   {
+    "name": "벽돌 블록(발판)",
+    "img": "game-block-brick.webp"
+   },
+   {
+    "name": "정답 블록(가운데 빈칸에 보기)",
+    "img": "game-block-answer.webp"
+   },
+   {
+    "name": "별 블록(보너스)",
+    "img": "game-block-star.webp"
+   },
+   {
+    "name": "무너지는 블록(오답)",
+    "img": "game-block-break.webp"
+   },
+   {
+    "name": "장애물",
+    "img": "game-enemy.webp"
+   }
+  ]
  }
 }

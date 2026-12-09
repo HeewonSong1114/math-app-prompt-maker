@@ -250,11 +250,33 @@
    "지역마다 깃발",
    "보물상자 속 꾸미기 아이템"
   ],
-  "extra_art": [
-   "지도 위 칸 타일(퀘스트·보물·갈림길·쉼터 4종)",
-   "주사위",
-   "갈림길 표지판"
-  ],
-  "fits": "단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습"
+  "extra_art": [],
+  "fits": "단원 전체 복습, 모둠 활동, 여러 유형을 골고루 섞은 연습",
+  "art": [
+   {
+    "name": "퀘스트 칸",
+    "img": "game-tile-quest.webp"
+   },
+   {
+    "name": "보물 칸",
+    "img": "game-tile-treasure.webp"
+   },
+   {
+    "name": "갈림길 칸",
+    "img": "game-tile-fork.webp"
+   },
+   {
+    "name": "쉼터 칸",
+    "img": "game-tile-rest.webp"
+   },
+   {
+    "name": "주사위",
+    "img": "game-dice.webp"
+   },
+   {
+    "name": "갈림길 표지판",
+    "img": "game-sign.webp"
+   }
+  ]
  }
 }

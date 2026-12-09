@@ -27,7 +27,13 @@
   - 스테이지 3개마다 월드 하나, 월드마다 하위 개념 하나
 - 보상: 코인, 스테이지 별 1~3개(오답 횟수 기준), 월드 클리어 왕관
 - 아이템의 게임 속 쓰임: 픽셀 왕관(꾸미기(머리)), 모험가 고글 모자(꾸미기(머리)), 픽셀 스카프(꾸미기(몸)), 픽셀 사과(생명 1 회복), 픽셀 우유(생명 1 회복), 생명 하트(최대 생명 +1), 픽셀 보물상자(스테이지 중간 보너스 상자), 스테이지 깃발(스테이지 끝 지점), 골드 코인(보상·상점 화폐)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 지형 블록(잔디 위 블록, 벽돌 블록), 보기를 적을 빈 블록과 물음표 블록, 오답 블록이 무너지는 조각, 느리게 왔다 갔다 하는 귀여운 장애물 1종
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 잔디 블록(이어 붙여 땅): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/game-block-grass.webp
+  - 벽돌 블록(발판): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/game-block-brick.webp
+  - 정답 블록(가운데 빈칸에 보기): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/game-block-answer.webp
+  - 별 블록(보너스): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/game-block-star.webp
+  - 무너지는 블록(오답): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/game-block-break.webp
+  - 장애물: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/retro-pixel/game-enemy.webp
 - 잘 맞는 수업: 단계별 난이도 연습, 하위 개념을 차례로 쌓는 단원
 
 ## 그림 파일 (가장 먼저 사용)

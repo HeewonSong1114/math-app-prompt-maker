@@ -27,7 +27,21 @@
   - 하루는 5~8문제
 - 보상: 돈과 팁, 하루 정산 별, 새 메뉴·가게 장식 해금
 - 아이템의 게임 속 쓰임: 셰프 모자(꾸미기(머리)), 체리 머리핀(꾸미기(머리)), 딸기 리본(꾸미기(몸)), 마카롱(메뉴), 딸기 컵케이크(메뉴), 레시피 카드(주문 하나의 풀이 첫 단계를 보여 주는 힌트), 찻잔(가게 장식), 케이크 진열대(가게 장식(놓으면 손님 증가)), 황금 거품기(하루 목표를 달성하면 받는 보상)
-- 그림 파일에 없어 테마 그림체로 직접 그릴 것: 손님 2~3명(기본·기쁨·갸웃), 주문 말풍선 틀, 카운터와 진열대가 있는 가게 안 배경
+- 게임용 그림 파일(투명 배경, 그대로 <img>로 사용. ‘빈칸’이 있는 그림은 그 위에 숫자·수식을 HTML 글자로 얹음):
+  - 손님 곰 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-bear-basic.webp
+  - 손님 곰 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-bear-happy.webp
+  - 손님 곰 갸웃: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-bear-confused.webp
+  - 손님 토끼 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-bunny-basic.webp
+  - 손님 토끼 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-bunny-happy.webp
+  - 손님 토끼 갸웃: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-bunny-confused.webp
+  - 손님 펭귄 기본: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-penguin-basic.webp
+  - 손님 펭귄 기쁨: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-penguin-happy.webp
+  - 손님 펭귄 갸웃: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-guest-penguin-confused.webp
+  - 주문 말풍선(빈칸에 주문): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-bubble.webp
+  - 기다림 모래시계: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-hourglass.webp
+  - 팁 동전: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-tips.webp
+  - 빈 쟁반: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-tray.webp
+  - 카운터 배경(4:3, background-size:cover): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/dessert-cafe/game-counter.webp
 - 잘 맞는 수업: 공식 적용, 실생활 문제, 비율·단위 계산, 연습 문제 반복
 
 ## 그림 파일 (가장 먼저 사용)
