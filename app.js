@@ -12,12 +12,12 @@ const blank = () => ({
   stages:[], n5:"", ai:"", mode:"direct", n6:"",
   appType:"single", storage:"none", gasMode:"later", gameMode:"follow", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
-  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"link",
+  theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"inline", specV:2,
   prompt:"", edited:false, maxStep:0
 });
 let S = blank();
 let step = 0;
-try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(saved) S = Object.assign(blank(), saved); } catch(e){}
+try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(saved){ S = Object.assign(blank(), saved); if(saved.specV!==2){ S.specMode="inline"; S.specV=2; } } } catch(e){}
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
 
 /* ── 유틸 ───────────────────────────────────────────────── */
