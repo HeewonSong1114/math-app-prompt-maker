@@ -796,9 +796,9 @@ def main():
     for t in THEMES_:
         sv = char_svgs(t)
         open(os.path.join(OUT, f"{t['id']}.html"), "w", encoding="utf-8").write(page(t))
-        open(os.path.join(OUT, f"{t['id']}.md"), "w", encoding="utf-8").write(spec_md(t, sv))
+        open(os.path.join(OUT, f"{t['id']}.md"), "w", encoding="utf-8").write(spec_md(t, sv).replace(' xmlns="http://www.w3.org/2000/svg"', ''))
         meta.append(dict(v=t["id"], label=t["name"], desc=t["short"], character=t["char"]["name"],
-                         specText=spec_md(t, sv, compact=True),
+                         specText=spec_md(t, sv, compact=True).replace(' xmlns="http://www.w3.org/2000/svg"', ''),
                          page=f"{BASE_URL}{t['id']}.html", spec=f"{BASE_URL}{t['id']}.md",
                          summary=[f"콘셉트: {t['concept']}",
                                   "색: " + ", ".join(f"{r} {h}" for r, _, h in t["palette"]),

@@ -13,6 +13,7 @@ const blank = () => ({
   appType:"single", storage:"none", gasMode:"later", gameMode:"follow", features:["mobile","feedback"], style:"clean",
   refMode:"none", refWhat:["mood"], refNote:"", n7:"",
   theme:"none", charMode:"none", charNote:"", n8:"", art:"draw", specMode:"inline", specV:2,
+  classMode:"none", teacherEntry:"pw", answerInput:"coef",
   prompt:"", edited:false, maxStep:0
 });
 let S = blank();
@@ -162,6 +163,9 @@ function renderStep(){
     cleanFeatures();
     body += group(L.features, optButtons("features", featureList(), {multi:true, chips:true}), TEXT.multi);
     if(!hasServer()) body += `<div class="notice info" style="margin-top:10px">${esc(L.serverOnly)} <button type="button" class="btn small" id="toGas">${esc(L.serverSwitch)}</button></div>`;
+    if(hasServer()) body += group(L.classMode, optButtons("classMode", CLASSMODES));
+    if(S.features.includes("teacher")) body += group(L.teacherEntry, optButtons("teacherEntry", TEACHERENTRY));
+    body += group(L.answerInput, optButtons("answerInput", ANSWERINPUT), L.askNote);
     body += note("n7", st.note);
   }
   if(sid==="theme"){
@@ -298,7 +302,7 @@ function bindStep(){
       const k=b.dataset.key, v=b.dataset.v, multi=b.dataset.multi==="true";
       if(multi){ S[k] = S[k].includes(v) ? S[k].filter(x=>x!==v) : [...S[k], v]; }
       else {
-        const keep = ["mode","appType","storage","gasMode","gameMode","style","refMode","charMode","art","specMode"].includes(k);
+        const keep = ["mode","appType","storage","gasMode","gameMode","style","refMode","charMode","art","specMode","classMode","teacherEntry","answerInput"].includes(k);
         S[k] = (S[k]===v && !keep) ? "" : v;
         if(k==="school"){ S.grade=""; S.subject=""; S.units=[]; }
         if(k==="grade" && S.school!=="high"){ S.units=[]; }
@@ -438,6 +442,9 @@ function buildPrompt(){
 
   line(`# 포함할 기능`);
   if(feats.length) bullets(feats.map(f=>f.req)); else line(`- 수업 목적에 꼭 필요한 기능만 넣을 것`);
+  if(hasServer()) line(`- ${(find(CLASSMODES,S.classMode)||CLASSMODES[0]).req}`);
+  if(S.features.includes("teacher")) line(`- ${(find(TEACHERENTRY,S.teacherEntry)||TEACHERENTRY[0]).req}`);
+  line(`- ${(find(ANSWERINPUT,S.answerInput)||ANSWERINPUT[0]).req}`);
   if(S.n7.trim()) line(`- 화면 구성·기능 추가 요청: ${S.n7.trim()}`);
   line("");
 
@@ -453,6 +460,8 @@ function buildPrompt(){
   if(S.storage==="local") tech.push(...PROMPT.tech.storageLocal);
   if(S.storage==="collect" && S.appType!=="gas" && !gasLater) tech.push(...PROMPT.tech.collectOnly);
   if(S.storage==="realtime") tech.push(...PROMPT.tech.realtime);
+  if(S.appType==="gas" || S.storage==="collect") tech.push(...PROMPT.tech.gasSafe);
+  if(hasServer()) tech.push(...PROMPT.tech.server);
   if(ai){
     if(S.appType==="single" || gasLater) tech.push(...ai.single);
     if(S.appType==="react" && ["claude","chatgpt","gemini"].includes(S.ai)) tech.push(PROMPT.tech.reactPreview.replace("{AI}", ai.label));
@@ -546,7 +555,9 @@ function buildPrompt(){
   else bullets(PROMPT.deliverDirect.map((t,i)=> i===0 && ref ? PROMPT.deliverDirectRef : t));
   line("");
   line(`# 완성 전 스스로 점검할 것`);
-  bullets(PROMPT.check);
+  bullets([...PROMPT.check,
+    ...((S.appType==="gas" || S.storage==="collect") ? [PROMPT.checkGas] : []),
+    ...(hasServer() ? [PROMPT.checkServer] : [])]);
 
   if(th && S.specMode==="inline" && th.specText){
     line(""); line("---"); line("");
