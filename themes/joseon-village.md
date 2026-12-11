@@ -55,7 +55,7 @@
 - 꽃 댕기 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/wear-2.webp
 - 쾌자 조끼 (앞 레이어, 표정마다 다른 파일): 기본 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/wear-3-basic.webp / 정답·기쁨 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/wear-3-happy.webp / 오답·갸웃 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/wear-3-confused.webp / 응원 https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/wear-3-cheer.webp
 ‘표정마다 다른 파일’인 레이어는 지금 보여 주는 캐릭터 표정과 같은 이름의 파일을 겹친다(손이 앞에 보이도록 표정별로 잘라 둠).
-착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+착용 레이어가 없는 착용 아이템은 옆에 아이콘으로 따로 두지 말고, ‘꾸민 모습’처럼 캐릭터의 해당 자리(머리·목·몸·손)에 크기와 위치를 맞춰 겹쳐 입힌다. 손에 드는 아이템은 손에 쥔 모습으로 놓는다.
 
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/joseon-village/dressed.webp
 

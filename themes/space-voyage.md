@@ -54,7 +54,7 @@
 - 별 고글 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/wear-1.webp
 - 안테나 머리띠 (앞 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/wear-2.webp
 - 제트팩 (뒤 레이어): https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/wear-3.webp
-착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다.
+착용 레이어가 없는 착용 아이템은 옆에 아이콘으로 따로 두지 말고, ‘꾸민 모습’처럼 캐릭터의 해당 자리(머리·목·몸·손)에 크기와 위치를 맞춰 겹쳐 입힌다. 손에 드는 아이템은 손에 쥔 모습으로 놓는다.
 
 ### 꾸민 모습: https://heewonsong1114.github.io/math-app-prompt-maker/themes/assets/space-voyage/dressed.webp
 

@@ -97,6 +97,7 @@
    "kind": "착용(몸)",
    "svg": "<path d=\"M28 88 Q60 100 92 88 L93 97 Q60 110 27 97Z\" fill=\"#7CC6B8\" stroke=\"#6B4F4F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M74 96 l-4 16 9 -3 3 -12z\" fill=\"#7CC6B8\" stroke=\"#6B4F4F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M34 92 h6 M46 96 h6 M58 98 h6 M70 96 h6\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>",
    "img": "item-3.webp",
+   "overlay": "wear-3.webp",
    "use": "몸에 두르는 꾸미기 아이템"
   },
   {

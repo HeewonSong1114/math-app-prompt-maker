@@ -546,7 +546,7 @@ def image_md(t):
         L += [f"- {it['name']} ({'뒤 레이어' if it.get('layer') == 'back' else '앞 레이어'}{', 표정마다 다른 파일' if isinstance(it['overlay'], dict) else ''}): {ov_desc(t, it)}" for it in ov]
         if any(isinstance(it["overlay"], dict) for it in ov):
             L += ["‘표정마다 다른 파일’인 레이어는 지금 보여 주는 캐릭터 표정과 같은 이름의 파일을 겹친다(손이 앞에 보이도록 표정별로 잘라 둠)."]
-        L += ["착용 레이어가 없는 착용 아이템은 아이콘으로 표시하고, 착용 상태는 ‘꾸민 모습’ 이미지로 보여 준다."]
+        L += ["착용 레이어가 없는 착용 아이템은 옆에 아이콘으로 따로 두지 말고, ‘꾸민 모습’처럼 캐릭터의 해당 자리(머리·목·몸·손)에 크기와 위치를 맞춰 겹쳐 입힌다. 손에 드는 아이템은 손에 쥔 모습으로 놓는다."]
     if im.get("dressed"): L += ["", f"### 꾸민 모습: {url(t, im['dressed'])}"]
     L += ["", "### 아이템 아이콘 (정사각형, 투명 배경)"]
     L += [f"- {it['name']} · {it['kind']}{(' · 게임 속 쓰임: ' + it['use']) if it.get('use') else ''}: {url(t, it['img'])}" for it in t["items_full"] if it.get("img")]
