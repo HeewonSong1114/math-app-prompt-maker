@@ -163,7 +163,7 @@ function renderStep(){
     body += serverBox(L.guideLink);
     cleanFeatures();
     body += group(L.features, optButtons("features", featureList(), {multi:true, chips:true}), TEXT.multi);
-    if(!hasServer()) body += `<div class="notice info" style="margin-top:10px">${esc(L.serverOnly)} <button type="button" class="btn small" id="toGas">${esc(L.serverSwitch)}</button></div>`;
+    if(!hasServer()) body += `<div class="notice info" style="margin-top:10px">${esc(L.serverOnly)} <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" id="toGas">${esc(L.serverSwitch)}</button><button type="button" class="btn small" id="toFb">${esc(L.serverSwitchFb)}</button></div></div>`;
     if(hasServer()) body += group(L.classMode, optButtons("classMode", CLASSMODES));
     if(S.features.includes("teacher")) body += group(L.teacherEntry, optButtons("teacherEntry", TEACHERENTRY));
     body += group(L.answerInput, optButtons("answerInput", ANSWERINPUT), L.askNote);
@@ -332,6 +332,7 @@ function bindStep(){
   $$("#stepCard [data-go]").forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
   $$("#stepCard .specDl").forEach(b=>b.onclick=()=>{ const th=themeOf(); if(th) saveFile(th.specText, `${th.label} 디자인 사양.txt`); });
   const toGas=$("#toGas"); if(toGas) toGas.onclick=()=>{ S.appType="gas"; if(S.storage!=="realtime") S.storage="collect"; const y=window.scrollY; save(); renderStep(); window.scrollTo(0,y); };
+  const toFb=$("#toFb"); if(toFb) toFb.onclick=()=>{ S.appType="firebase"; S.storage="realtime"; const y=window.scrollY; save(); renderStep(); window.scrollTo(0,y); };
   const prev=$("#prevBtn"), next=$("#nextBtn"), reset=$("#resetBtn");
   if(prev) prev.onclick=()=>goStep(step-1);
   if(next) next.onclick=()=>goStep(step+1);
