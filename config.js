@@ -165,7 +165,8 @@ const TEXT = {
     ok:    "서버 불필요 · 파일만 올리면 GitHub Pages 등으로 바로 배포할 수 있습니다.",
     react: "서버 불필요 · 단, 배포하려면 단일 HTML로 바꾸거나 빌드가 필요합니다.",
     gas:   "구글 Apps Script 필요 · 별도 서버 비용 없이 구글 시트에 결과를 모읍니다.",
-    hard:  "서버 필요 · 실시간 공유·로그인은 Firebase 같은 데이터베이스 서비스가 필요합니다."
+    hard:  "서버 필요 · 실시간 공유·로그인은 Firebase 같은 데이터베이스 서비스가 필요합니다.",
+    firebase: "Firebase 필요(무료 요금제로 충분) · 화면은 GitHub Pages, 저장·공유는 Firebase가 맡습니다."
   }
 };
 
@@ -326,9 +327,10 @@ const MODES = [
 // ── 결과물 형태 · 데이터 저장 방식 ─────────────────
 const APPTYPES = [
   {v:"single", label:"단일 HTML 파일", desc:"추천 · 파일 하나로 어디서나 실행"},
-  {v:"static", label:"정적 웹사이트", desc:"HTML·CSS·JS 여러 파일"},
-  {v:"react", label:"React 앱", desc:"AI 미리보기용 컴포넌트"},
-  {v:"gas", label:"구글 시트 연동 앱", desc:"Apps Script 웹앱"}
+  {v:"static", label:"GitHub Pages 웹사이트", desc:"파일을 GitHub에 올려 무료 주소로 배포"},
+  {v:"gas", label:"구글 시트 연동 앱", desc:"Apps Script 웹앱 · 결과를 구글 시트에"},
+  {v:"firebase", label:"Firebase + GitHub Pages", desc:"실시간 공유·로그인 · 학생 결과물 공유"},
+  {v:"react", label:"React 앱", desc:"AI 미리보기용 컴포넌트"}
 ];
 
 const STORAGE = [
@@ -444,7 +446,16 @@ const PROMPT = {
     // 정적 웹사이트
     static: [
       "index.html, style.css, script.js로 파일을 나누고, 각 파일의 전체 내용을 따로 제시할 것",
-      "빌드 과정 없이 GitHub Pages에 올리면 바로 실행되게 할 것"
+      "빌드 과정 없이 GitHub Pages에 올리면 바로 실행되게 할 것",
+      "코드 아래에 GitHub 저장소를 만들어 파일을 올리고 Pages로 배포하는 과정을 단계별로 안내할 것"
+    ],
+    // Firebase + GitHub Pages
+    firebase: [
+      "화면은 index.html 하나로 만들어 GitHub Pages에 올려 배포하고, 학생 기록 저장과 친구 결과물 공유는 Firebase(Firestore)로 할 것",
+      "Firebase 설정값(firebaseConfig)을 넣을 자리를 코드 위쪽 상수로 비워 두고, 비어 있으면 학생 기기 저장(localStorage)으로 동작하는 ‘미리보기 모드’로 실행할 것. 서버와 주고받는 부분은 코드 위쪽의 api 객체 한 곳에 함수로 모아 둘 것",
+      "Firebase SDK는 공식 CDN(www.gstatic.com/firebasejs)에서 설정값이 있을 때만 불러오고(동적 import), 불러오지 못해도 앱이 멈추지 않게 할 것. 외부 라이브러리 출처 제한이 있더라도 Firebase SDK만은 이 주소를 쓸 것(미리보기 모드에서는 불러오지 않음)",
+      "학생은 번호(또는 별명)와 간단한 암호로 들어가게 하고, 학생이 다른 학생의 기록을 지우거나 고칠 수 없는 Firestore 보안 규칙 예시를 함께 줄 것",
+      "코드 아래에 Firebase 프로젝트 만들기, 설정값 붙여 넣기, Firestore 만들기와 보안 규칙 적용, GitHub 저장소에 올려 Pages로 배포하기를 단계별로 안내할 것"
     ],
     // React 앱
     react: [

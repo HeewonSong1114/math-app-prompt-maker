@@ -42,12 +42,13 @@ function unitList(){
   return u;
 }
 function serverInfo(){
+  if(S.appType==="firebase") return {cls:"hard", text:TEXT.server.firebase, guide:"g-firebase"};
   if(S.storage==="realtime") return {cls:"hard", text:TEXT.server.hard, guide:"g-firebase"};
   if(S.storage==="collect" || S.appType==="gas") return {cls:"mid", text:TEXT.server.gas, guide:"g-gas"};
   if(S.appType==="react") return {cls:"mid", text:TEXT.server.react, guide:"g-react"};
   return {cls:"ok", text:TEXT.server.ok, guide:"g-pages"};
 }
-function hasServer(){ return S.appType==="gas" || S.storage==="collect" || S.storage==="realtime"; }
+function hasServer(){ return S.appType==="gas" || S.appType==="firebase" || S.storage==="collect" || S.storage==="realtime"; }
 function featureList(){ return FEATURES.map(f => (f.server && !hasServer()) ? {...f, off:"서버가 필요한 기능"} : f); }
 function cleanFeatures(){ if(!hasServer()) S.features = S.features.filter(v => !(find(FEATURES,v)||{}).server); }
 function themeOf(){ return (typeof THEMES!=="undefined" && THEMES.find(t=>t.v===S.theme)) || null; }
@@ -310,6 +311,8 @@ function bindStep(){
         if(k==="storage" && v==="collect") S.appType = "gas";
         if(k==="appType" && v!=="gas" && S.storage==="collect") S.storage = "none";
         if(k==="appType" && v==="gas" && S.storage!=="realtime") S.storage = "collect";
+        if(k==="appType" && v==="firebase") S.storage = "realtime";
+        else if(k==="appType" && S.storage==="realtime" && v!=="gas") S.storage = "local";
       }
       const y = window.scrollY; save(); renderStep(); window.scrollTo(0, y);
     };
@@ -453,17 +456,18 @@ function buildPrompt(){
   if(S.appType==="single") tech.push(...PROMPT.tech.single);
   if(S.appType==="static") tech.push(...PROMPT.tech.static);
   if(S.appType==="react") tech.push(...PROMPT.tech.react);
+  if(S.appType==="firebase") tech.push(...PROMPT.tech.firebase);
   const gasLater = (S.appType==="gas" || S.storage==="collect") && S.gasMode!=="now";
   if(gasLater) tech.push(...GAS_LATER);
   if(S.appType==="gas" && !gasLater) tech.push(...PROMPT.tech.gasNow);
   if(S.storage==="none") tech.push(...PROMPT.tech.storageNone);
   if(S.storage==="local") tech.push(...PROMPT.tech.storageLocal);
   if(S.storage==="collect" && S.appType!=="gas" && !gasLater) tech.push(...PROMPT.tech.collectOnly);
-  if(S.storage==="realtime") tech.push(...PROMPT.tech.realtime);
+  if(S.storage==="realtime" && S.appType!=="firebase") tech.push(...PROMPT.tech.realtime);
   if(S.appType==="gas" || S.storage==="collect") tech.push(...PROMPT.tech.gasSafe);
   if(hasServer()) tech.push(...PROMPT.tech.server);
   if(ai){
-    if(S.appType==="single" || gasLater) tech.push(...ai.single);
+    if(S.appType==="single" || S.appType==="firebase" || gasLater) tech.push(...ai.single);
     if(S.appType==="react" && ["claude","chatgpt","gemini"].includes(S.ai)) tech.push(PROMPT.tech.reactPreview.replace("{AI}", ai.label));
     tech.push(...ai.common);
   }
